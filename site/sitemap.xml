@@ -86,4 +86,18 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.vercel.app/ru/hiveos/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.vercel.app/hiveos/"/>
   </url>
+  <url>
+    <loc>https://aiagentterminal.vercel.app/vs-cloud/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.vercel.app/vs-cloud/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.vercel.app/ru/vs-cloud/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.vercel.app/vs-cloud/"/>
+  </url>
+  <url>
+    <loc>https://aiagentterminal.vercel.app/ru/vs-cloud/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.vercel.app/vs-cloud/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.vercel.app/ru/vs-cloud/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.vercel.app/vs-cloud/"/>
+  </url>
 </urlset>

@@ -10,6 +10,7 @@
 - [Scheduled AI Agent Reports to Telegram: Cron Setup Guide](https://aiagentterminal.vercel.app/cron/): Set up a private Telegram AI agent and automate daily reports with five-field cron. Works with Ollama or an OpenAI-compatible model, with examples.
 - [Local AI Coding Agent in Docker: Read, Patch, Test](https://aiagentterminal.vercel.app/coding/): Use Code mode as a self-hosted AI coding agent: read project files, make targeted patches, run tests and review Git changes with Ollama or your own API.
 - [Ollama on HiveOS with P106-100: Setup and nvtool Fix](https://aiagentterminal.vercel.app/hiveos/): Run Ollama on a HiveOS mining rig: clear the P106-100 overclock and nvtool memory lock, start the server in screen, and connect the agent over LAN.
+- [Local AI Agent vs Cloud Agent: Privacy, Cost, Control](https://aiagentterminal.vercel.app/vs-cloud/): Honest comparison of a local self-hosted AI agent and a cloud agent: where data lives, what it costs, what works offline, and the hybrid option.
 
 ## Русский
 
@@ -19,6 +20,7 @@
 - [ИИ-агент по расписанию: автоматические отчёты в Telegram](https://aiagentterminal.vercel.app/ru/cron/): Настройте личного ИИ-агента в Telegram и автоматические отчёты по cron. Примеры задач для Ollama и других моделей, часовые пояса и ограничения доступа.
 - [Локальный ИИ-агент для программирования в Docker](https://aiagentterminal.vercel.app/ru/coding/): ИИ-агент для кодинга в Docker: читает файлы проекта, вносит точечные правки, запускает тесты и показывает изменения Git. Работает с Ollama и своим API.
 - [Ollama на HiveOS с P106-100: установка и сброс nvtool](https://aiagentterminal.vercel.app/ru/hiveos/): Запуск Ollama на майнинг-ферме HiveOS: сброс разгона P106-100 и фиксации памяти nvtool, запуск через screen и подключение ИИ-агента по локальной сети.
+- [Локальный ИИ-агент или облачный агент: что выбрать](https://aiagentterminal.vercel.app/ru/vs-cloud/): Честное сравнение локального и облачного ИИ-агента: где хранятся данные, сколько стоит, что работает без интернета, и гибридный вариант.
 
 ## Source
 
