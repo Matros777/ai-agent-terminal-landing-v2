@@ -5,19 +5,19 @@
 
 ## Структура
 
-- `site/` — то, что деплоится на Vercel: 12 страниц (6 EN + 6 RU: `/`, `/install/`, `/ollama/`, `/cron/`, `/coding/`, `/hiveos/` и `/ru/...`), `assets/`, `vercel.json`, `sitemap.xml`, `robots.txt`, `llms.txt`, `404.html`.
-- `social/card-en.png`, `social/card-ru.png` — исходники OG/Twitter-карточек 1200×630 (в сайте используются `site/assets/og-en.jpg` и `og-ru.jpg`).
+- Корень репозитория — то, что деплоится на Vercel: 14 страниц (7 EN + 7 RU: `/`, `/install/`, `/ollama/`, `/cron/`, `/coding/`, `/hiveos/`, `/vs-cloud/` и `/ru/...`), `assets/`, `vercel.json`, `sitemap.xml`, `robots.txt`, `llms.txt`, `404.html`. Vercel Root Directory = корень репозитория (папки `site/` больше нет).
+- `social/card-en.png`, `social/card-ru.png` — исходники OG/Twitter-карточек 1200×630 (в сайте используются `assets/og-en.jpg` и `og-ru.jpg`).
 
 ## Деплой (Vercel)
 
 - Проект Vercel: **`aiagentterminal`** → https://aiagentterminal.vercel.app/
-- В `site/vercel.json` — настройки маршрутов/заголовков.
-- Через CLI: `vercel --prod` из папки `site/` (нужен вход в аккаунт Vercel).
+- В `vercel.json` в корне — настройки маршрутов/заголовков.
+- Через CLI: `vercel --prod` из корня репозитория (нужен вход в аккаунт Vercel).
 - Или git-деплой: подключить этот репозиторий к проекту Vercel → push в `main` автоматически обновляет сайт.
 
 ## Важно про OG-карточки
 
-- `site/assets/og-en.jpg`, `site/assets/og-ru.jpg` — новые карточки (скриншот интерфейса, стиль v2). На страницах `og:image` / `twitter:image` должны вести на `https://aiagentterminal.vercel.app/assets/...`.
+- `assets/og-en.jpg`, `assets/og-ru.jpg` — новые карточки (скриншот интерфейса, стиль v2). На страницах `og:image` / `twitter:image` должны вести на `https://aiagentterminal.vercel.app/assets/...`.
 - `canonical` и `hreflang` на страницах намеренно указывают на `https://aiagentterminal.space/...`.
 
 ## Прочее
