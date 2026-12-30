@@ -1,0 +1,25 @@
+# AI Agent Terminal
+
+> Free, open-source (AGPL-3.0) self-hosted AI agent in one Docker container, with 37 built-in tools, MCP, Playwright, cron and Telegram.
+
+## English
+
+- [Self-Hosted AI Agent in Docker with Ollama — AI Agent Terminal](https://aiagentterminal.space/): Run a free, open-source AI agent in one Docker container. Connect Ollama or your own API, use 37 built-in tools, and get scheduled reports in Telegram.
+- [Install AI Agent Terminal: Windows, Mac, Linux, WSL 2](https://aiagentterminal.space/install/): Install AI Agent Terminal with Docker Compose on Windows, macOS and Linux, or use the Windows installer. Requirements, updates and common fixes.
+- [Ollama AI Agent in Docker: Setup for a 4 GB GPU or CPU](https://aiagentterminal.space/ollama/): Connect Ollama to a Docker AI agent through host.docker.internal. Choose a local model for a 4 GB GPU, CPU-only PC or remote server and fix connection errors.
+- [Scheduled AI Agent Reports to Telegram: Cron Setup Guide](https://aiagentterminal.space/cron/): Set up a private Telegram AI agent and automate daily reports with five-field cron. Works with Ollama or an OpenAI-compatible model, with examples.
+- [Local AI Coding Agent in Docker: Read, Patch, Test](https://aiagentterminal.space/coding/): Use Code mode as a self-hosted AI coding agent: read project files, make targeted patches, run tests and review Git changes with Ollama or your own API.
+- [Ollama on HiveOS with P106-100: Setup and nvtool Fix](https://aiagentterminal.space/hiveos/): Run Ollama on a HiveOS mining rig: clear the P106-100 overclock and nvtool memory lock, start the server in screen, and connect the agent over LAN.
+
+## Русский
+
+- [Локальный ИИ-агент в Docker с Ollama — AI Agent Terminal](https://aiagentterminal.space/ru/): Бесплатный ИИ-агент с открытым кодом в одном Docker-контейнере. Подключите Ollama или свой API: 37 встроенных инструментов, браузер и отчёты в Telegram.
+- [Установка ИИ-агента на Windows, Mac, Linux и WSL 2](https://aiagentterminal.space/ru/install/): Установите AI Agent Terminal через Docker Compose на Windows, macOS и Linux или запустите установщик для Windows. Требования, обновления и решение ошибок.
+- [ИИ-агент Ollama в Docker: настройка без мощной видеокарты](https://aiagentterminal.space/ru/ollama/): Как подключить Ollama к ИИ-агенту в Docker через host.docker.internal. Выбор локальной нейросети для видеокарты 4 ГБ, ПК без GPU и удалённого сервера.
+- [ИИ-агент по расписанию: автоматические отчёты в Telegram](https://aiagentterminal.space/ru/cron/): Настройте личного ИИ-агента в Telegram и автоматические отчёты по cron. Примеры задач для Ollama и других моделей, часовые пояса и ограничения доступа.
+- [Локальный ИИ-агент для программирования в Docker](https://aiagentterminal.space/ru/coding/): ИИ-агент для кодинга в Docker: читает файлы проекта, вносит точечные правки, запускает тесты и показывает изменения Git. Работает с Ollama и своим API.
+- [Ollama на HiveOS с P106-100: установка и сброс nvtool](https://aiagentterminal.space/ru/hiveos/): Запуск Ollama на майнинг-ферме HiveOS: сброс разгона P106-100 и фиксации памяти nvtool, запуск через screen и подключение ИИ-агента по локальной сети.
+
+## Source
+
+- [GitHub](https://github.com/Matros777/ai-agent-terminal)

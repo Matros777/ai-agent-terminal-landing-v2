@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="yandex-verification" content="f9a4da86b57d22e4">
+<meta name="google-site-verification" content="oKhuTw3lmnser1nHF2ng8H0zmpjZRAQXAAU7uoxns_s">
+<title>Ollama on HiveOS with P106-100: Setup and nvtool Fix</title>
+<meta name="description" content="Run Ollama on a HiveOS mining rig: clear the P106-100 overclock and nvtool memory lock, start the server in screen, and connect the agent over LAN.">
+<meta name="theme-color" content="#11120f">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://aiagentterminal.space/hiveos/">
+<link rel="alternate" hreflang="en" href="https://aiagentterminal.space/hiveos/">
+<link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/hiveos/">
+<link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/hiveos/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Agent Terminal">
+<meta property="og:title" content="Ollama on HiveOS with P106-100: Setup and nvtool Fix">
+<meta property="og:description" content="Run Ollama on a HiveOS mining rig: clear the P106-100 overclock and nvtool memory lock, start the server in screen, and connect the agent over LAN.">
+<meta property="og:url" content="https://aiagentterminal.space/hiveos/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:image" content="https://aiagentterminal.vercel.app/assets/og-en.jpg">
+<meta property="og:image:secure_url" content="https://aiagentterminal.vercel.app/assets/og-en.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Agent Terminal — a self-hosted AI agent in one Docker container">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ollama on HiveOS with P106-100: Setup and nvtool Fix">
+<meta name="twitter:description" content="Run Ollama on a HiveOS mining rig: clear the P106-100 overclock and nvtool memory lock, start the server in screen, and connect the agent over LAN.">
+<meta name="twitter:image" content="https://aiagentterminal.vercel.app/assets/og-en.jpg">
+<meta name="twitter:image:alt" content="AI Agent Terminal — a self-hosted AI agent in one Docker container">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://aiagentterminal.space/#organization","name":"AI Agent Terminal","url":"https://aiagentterminal.space/","logo":"https://aiagentterminal.space/assets/favicon-192.png","sameAs":["https://github.com/Matros777/ai-agent-terminal"]},{"@type":"WebSite","@id":"https://aiagentterminal.space/#website","name":"AI Agent Terminal","url":"https://aiagentterminal.space/","inLanguage":["en","ru"],"publisher":{"@id":"https://aiagentterminal.space/#organization"}},{"@type":"SoftwareApplication","@id":"https://aiagentterminal.space/#software","name":"AI Agent Terminal","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","softwareVersion":"0.1.159","description":"Run a free, open-source AI agent in one Docker container. Connect Ollama or your own API, use 37 built-in tools, and get scheduled reports in Telegram.","url":"https://aiagentterminal.space/","downloadUrl":"https://github.com/Matros777/ai-agent-terminal/releases/latest","license":"https://www.gnu.org/licenses/agpl-3.0.html","isAccessibleForFree":true,"inLanguage":["en","ru"],"image":"https://aiagentterminal.vercel.app/assets/og-en.jpg","screenshot":"https://aiagentterminal.space/assets/interface-2-1600.webp","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://aiagentterminal.space/#organization"}},{"@type":"WebPage","@id":"https://aiagentterminal.space/hiveos/#webpage","url":"https://aiagentterminal.space/hiveos/","name":"Ollama on HiveOS with P106-100: Setup and nvtool Fix","description":"Run Ollama on a HiveOS mining rig: clear the P106-100 overclock and nvtool memory lock, start the server in screen, and connect the agent over LAN.","inLanguage":"en","isPartOf":{"@id":"https://aiagentterminal.space/#website"},"about":{"@id":"https://aiagentterminal.space/#software"},"dateModified":"2026-12-30","breadcrumb":{"@id":"https://aiagentterminal.space/hiveos/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://aiagentterminal.space/hiveos/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://aiagentterminal.space/"},{"@type":"ListItem","position":2,"name":"Ollama on HiveOS","item":"https://aiagentterminal.space/hiveos/"}]},{"@type":"TechArticle","@id":"https://aiagentterminal.space/hiveos/#article","headline":"Ollama on HiveOS: run local models on a GPU mining rig","description":"Run Ollama on a HiveOS mining rig: clear the P106-100 overclock and nvtool memory lock, start the server in screen, and connect the agent over LAN.","inLanguage":"en","dateModified":"2026-12-30","mainEntityOfPage":{"@id":"https://aiagentterminal.space/hiveos/#webpage"},"author":{"@id":"https://aiagentterminal.space/#organization"},"publisher":{"@id":"https://aiagentterminal.space/#organization"},"image":"https://aiagentterminal.vercel.app/assets/og-en.jpg"},{"@type":"FAQPage","@id":"https://aiagentterminal.space/hiveos/#faq-schema","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Does Ollama on HiveOS need to be installed in the agent's container?","acceptedAnswer":{"@type":"Answer","text":"No. Ollama runs on the rig, and AI Agent Terminal connects to it over HTTP from another computer."}},{"@type":"Question","name":"Why does the memory lock reset?","acceptedAnswer":{"@type":"Answer","text":"HiveOS can rewrite the overclock configuration when you change the power limit, and restarting the miner can also affect the lock."}}]}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/display.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-lat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=da8f696346">
+<script src="/assets/app.js?v=6246724510" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/"><img src="/assets/logo-mark.png" width="36" height="36" alt=""><span>AI Agent <span class="brand-light">Terminal</span></span></a>
+    <nav class="desktop-nav" aria-label="Main navigation"><a href="/#features">Features</a><a href="/ollama/">Ollama</a><a href="/#guides">Guides</a><a href="/install/">Install</a></nav>
+    <div class="header-actions">
+      <nav class="lang" aria-label="Language"><a href="/hiveos/" lang="en" hreflang="en" aria-label="EN — English" aria-current="true">EN</a><a href="/ru/hiveos/" lang="ru" hreflang="ru" aria-label="RU — Русский">RU</a></nav>
+      <a class="header-gh" href="https://github.com/Matros777/ai-agent-terminal">GitHub<svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+    </div>
+  </div>
+  <nav class="mobile-nav wrap" aria-label="Mobile navigation"><a href="/#features">Features</a><a href="/ollama/">Ollama</a><a href="/#guides">Guides</a><a href="/install/">Install</a></nav>
+</header>
+<main id="main" tabindex="-1">
+
+<section class="guide-hero">
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol>
+      <li><a href="/">Home</a></li>
+      <li aria-current="page">Ollama on HiveOS</li>
+    </ol></nav>
+    <p class="eyebrow">Guide / AI Agent Terminal</p>
+    <h1>Ollama on HiveOS: run local models on a GPU mining rig</h1>
+    <p class="lead">Use a HiveOS rig as a model server for AI Agent Terminal. This setup comes from a rig running HiveOS 0.6-231 with three NVIDIA P106-100 6 GB cards and driver 550.142.</p>
+  </div>
+</section>
+<div class="wrap guide-layout">
+  <aside class="toc"><nav aria-label="On this page"><p class="eyebrow">On this page</p><ol><li><a href="#prepare">Prepare HiveOS and clear mining overclocks</a></li><li><a href="#install-ollama">Install Ollama on the rig</a></li><li><a href="#start">Download a model and start the server</a></li><li><a href="#connect">Connect AI Agent Terminal over the local network</a></li><li><a href="#stop">Stop Ollama and return to mining</a></li><li><a href="#errors">Common errors</a></li><li><a href="#faq">FAQ</a></li></ol></nav></aside>
+  <article class="prose"><section id="prepare"><h2>Prepare HiveOS and clear mining overclocks</h2><p>The agent stays in Docker on your main computer, while the rig serves the model over the local network. Connect to the rig over SSH and stop mining before changing GPU settings.</p><p>On the tested Pascal cards, a mining clock offset or an 810 MHz memory lock caused <code>Xid 13</code> and <code>CUDA illegal memory access</code> errors. Back up the configuration, then clear both settings:</p><div class="code"><div class="code-bar"><span>bash</span><button type="button" class="copy" data-copy="code-f75f729a" hidden aria-label="Copy commands">Copy</button></div><pre tabindex="0"><code id="code-f75f729a"><span class="cmd">sudo</span> cp /hive-config/nvidia-oc.conf /hive-config/nvidia-oc.conf.bak-$(date +%Y%m%d_%H%M%S)
+<span class="cmd">sudo</span> /hive/bin/miner stop
+<span class="cmd">sudo</span> DISPLAY=:0 /hive/sbin/nvtool --setmem 0
+<span class="cmd">sudo</span> sed -i &#x27;s/^CLOCK=.*/CLOCK=&quot;&quot;/&#x27; /hive-config/nvidia-oc.conf
+<span class="cmd">sudo</span> /hive/sbin/nvidia-oc
+<span class="cmd">nvidia-smi</span></code></pre></div><div class="callout"><p><code>nvtool</code> needs access to the display server, which is why the command sets <code>DISPLAY=:0</code>. The P106-100 does not support <code>nvidia-smi -lmc</code>.</p></div><p>Changing the power limit in the HiveOS web interface rewrites the overclock configuration. Check the settings again after such changes and after a reboot.</p></section><section id="install-ollama"><h2>Install Ollama on the rig</h2><div class="code"><div class="code-bar"><span>bash</span><button type="button" class="copy" data-copy="code-848daab5" hidden aria-label="Copy commands">Copy</button></div><pre tabindex="0"><code id="code-848daab5"><span class="cmd">curl</span> -fsSL https://ollama.com/install.sh | sh
+<span class="cmd">mkdir</span> -p /home/user/ollama /home/user/ollama-models</code></pre></div><p>Create <code>/home/user/ollama/start.sh</code> with the following content:</p><div class="code"><div class="code-bar"><span>/home/user/ollama/start.sh</span><button type="button" class="copy" data-copy="code-11bb98dd" hidden aria-label="Copy commands">Copy</button></div><pre tabindex="0"><code id="code-11bb98dd"><span class="cm">#!/bin/bash</span>
+<span class="cmd">export</span> OLLAMA_HOST=0.0.0.0:11434
+<span class="cmd">export</span> OLLAMA_MODELS=/home/user/ollama-models
+<span class="cmd">export</span> OLLAMA_KEEP_ALIVE=-1
+<span class="cmd">export</span> OLLAMA_MAX_LOADED_MODELS=1
+<span class="cmd">export</span> OLLAMA_NUM_PARALLEL=1
+<span class="cmd">export</span> OLLAMA_FLASH_ATTENTION=1
+<span class="cmd">export</span> OLLAMA_KV_CACHE_TYPE=q8_0
+<span class="cmd">export</span> OLLAMA_SCHED_SPREAD=1
+<span class="cmd">export</span> OLLAMA_CONTEXT_LENGTH=131072
+<span class="cmd">exec</span> /usr/local/bin/ollama serve &gt;&gt; /home/user/ollama/serve.log 2&gt;&amp;1</code></pre></div><p>These values reproduce the tested rig. Reduce the context length if a model does not fit in memory.</p><div class="callout"><p>Ollama does not require authentication. Keep port 11434 accessible only from your trusted local network.</p></div></section><section id="start"><h2>Download a model and start the server</h2><div class="code"><div class="code-bar"><span>bash</span><button type="button" class="copy" data-copy="code-65266ed6" hidden aria-label="Copy commands">Copy</button></div><pre tabindex="0"><code id="code-65266ed6"><span class="cmd">chmod</span> +x /home/user/ollama/start.sh
+<span class="cmd">screen</span> -dmS ollama /home/user/ollama/start.sh
+<span class="cmd">OLLAMA_MODELS</span>=/home/user/ollama-models ollama pull qwen3.5:9b
+<span class="cmd">curl</span> -s http://127.0.0.1:11434/api/tags</code></pre></div><p>The model is downloaded through the running server, which stores it in the configured directory. On the tested rig, <code>qwen3.5:9b</code> was the main model for reasoning and tool calls, and <code>qwen3.5:4b</code> was used for lighter tasks.</p></section><section id="connect"><h2>Connect AI Agent Terminal over the local network</h2><ol><li>Open Settings → Providers and choose Ollama.</li><li>Set the base URL to the rig&#x27;s address, for example <code>http://192.168.0.105:11434/v1</code>.</li><li>Enter <code>ollama</code> as the API key, fetch the models, add one and press Use.</li></ol><p>To add the rig as a secondary provider, set these variables in the agent&#x27;s <code>.env</code> file and recreate the container:</p><div class="code"><div class="code-bar"><span>.env</span><button type="button" class="copy" data-copy="code-d0d4faa0" hidden aria-label="Copy commands">Copy</button></div><pre tabindex="0"><code id="code-d0d4faa0"><span class="cmd">FARM_BASE_URL</span>=http://192.168.0.105:11434/v1
+<span class="cmd">FARM_API_KEY</span>=ollama
+<span class="cmd">FARM_MODELS</span>=qwen3.5:9b,qwen3.5:4b</code></pre></div></section><section id="stop"><h2>Stop Ollama and return to mining</h2><p>Use the rig either for mining or for Ollama, not both at once. Stop the Ollama session and check that the server and model processes have exited before restoring your mining settings.</p><div class="code"><div class="code-bar"><span>bash</span><button type="button" class="copy" data-copy="code-270961c8" hidden aria-label="Copy commands">Copy</button></div><pre tabindex="0"><code id="code-270961c8"><span class="cmd">screen</span> -S ollama -X quit
+<span class="cmd">pgrep</span> -af &quot;ollama|llama-server&quot;
+<span class="cmd">nvidia-smi</span></code></pre></div><p>Restoring the mining memory lock is optional and specific to the tested coins and cards. To check the current lock:</p><div class="code"><div class="code-bar"><span>bash</span><button type="button" class="copy" data-copy="code-2928516a" hidden aria-label="Copy commands">Copy</button></div><pre tabindex="0"><code id="code-2928516a"><span class="cmd">sudo</span> DISPLAY=:0 /hive/sbin/nvtool --clocksinfo | grep -i &quot;mem clocks locked&quot;</code></pre></div></section><section id="errors"><h2>Common errors</h2><div class="table-wrap" role="region" aria-label="Common errors" tabindex="0"><table><thead><tr><th scope="col">Error</th><th scope="col">What to check</th></tr></thead><tbody><tr><td><code>Xid 13</code> / <code>CUDA illegal memory access</code></td><td>Clear the clock offset and release the memory lock.</td></tr><tr><td><code>prompt longer than context</code></td><td>Reduce the agent&#x27;s context or the size of the request.</td></tr><tr><td>The agent cannot reach the rig</td><td>Use the rig&#x27;s LAN IP, not <code>host.docker.internal</code>, and check the firewall.</td></tr><tr><td><code>nvtool</code> fails over SSH</td><td>Run it with <code>sudo DISPLAY=:0</code>.</td></tr></tbody></table></div></section>
+    <div class="article-end"><p>Not installed yet?</p>
+    <a class="button primary" href="/install/">Install AI Agent Terminal</a>
+    </div>
+  </article>
+</div>
+<section class="section faq" id="faq" aria-labelledby="faq-title"><div class="wrap split"><div class="section-intro"><p class="eyebrow">FAQ</p><h2 id="faq-title">Before you start</h2><p>Still have a question? <a href="https://github.com/Matros777/ai-agent-terminal/issues">Ask on GitHub</a>.</p></div><div class="faq-list"><details><summary><h3>Does Ollama on HiveOS need to be installed in the agent&#x27;s container?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>No. Ollama runs on the rig, and AI Agent Terminal connects to it over HTTP from another computer.</p></div></details><details><summary><h3>Why does the memory lock reset?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>HiveOS can rewrite the overclock configuration when you change the power limit, and restarting the miner can also affect the lock.</p></div></details></div></div></section>
+<section class="section related" aria-labelledby="related-title"><div class="wrap">
+<h2 id="related-title">More guides</h2>
+<ul class="guide-list compact"><li><a href="/install/"><span><h3>Installation</h3><p>Windows installer, Docker Compose for macOS and Linux, WSL 2, updates and troubleshooting.</p></span><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li><li><a href="/ollama/"><span><h3>Ollama and modest PCs</h3><p>Connect a local neural network to Docker, including on a 4 GB GPU or a computer without a GPU.</p></span><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li><li><a href="/cron/"><span><h3>Scheduled Telegram reports</h3><p>Create a private Telegram bot and let the agent send reports on a cron schedule.</p></span><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li><li><a href="/coding/"><span><h3>Coding agent</h3><p>Let the agent read your code, patch files and run tests inside its workspace.</p></span><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li></ul>
+</div></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-cta">
+      <p>Put an AI agent to work<br><em>on your own terms.</em></p>
+      <a class="button primary" href="/install/">Get started<svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/"><img src="/assets/logo-mark.png" width="36" height="36" alt=""><span>AI Agent <span class="brand-light">Terminal</span></span></a>
+        <p>A free, self-hosted AI agent in one Docker container.</p>
+      </div>
+      <nav aria-label="Footer guides"><h2>Guides</h2><ul><li><a href="/ollama/">Ollama and modest PCs</a></li><li><a href="/cron/">Scheduled Telegram reports</a></li><li><a href="/coding/">Coding agent</a></li><li><a href="/hiveos/">Ollama on HiveOS</a></li></ul></nav>
+      <nav aria-label="Footer project links"><h2>Project</h2><ul>
+        <li><a href="/install/">Installation</a></li>
+        <li><a href="https://github.com/Matros777/ai-agent-terminal">GitHub</a></li>
+        <li><a href="https://github.com/Matros777/ai-agent-terminal/releases">Releases</a></li>
+        <li><a href="https://github.com/Matros777/ai-agent-terminal/blob/main/LICENSE">AGPL-3.0 license</a></li>
+      </ul></nav>
+      <nav aria-label="Footer language"><h2>Language</h2><ul>
+        <li><a href="/hiveos/" lang="en" hreflang="en">English</a></li>
+        <li><a href="/ru/hiveos/" lang="ru" hreflang="ru">Русский</a></li>
+      </ul></nav>
+    </div>
+    <div class="footer-bottom"><p>© 2026 AI Agent Terminal · AGPL-3.0</p><p>v0.1.159 · No analytics. No cookies.</p></div>
+  </div>
+</footer>
+<div class="sr-only" id="live-status" role="status" aria-live="polite"></div>
+</body>
+</html>

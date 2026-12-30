@@ -1,0 +1,301 @@
+{
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/download",
+      "destination": "/install/",
+      "permanent": true
+    },
+    {
+      "source": "/download/",
+      "destination": "/install/",
+      "permanent": true
+    },
+    {
+      "source": "/docker",
+      "destination": "/install/",
+      "permanent": true
+    },
+    {
+      "source": "/docker/",
+      "destination": "/install/",
+      "permanent": true
+    },
+    {
+      "source": "/windows",
+      "destination": "/install/#windows",
+      "permanent": true
+    },
+    {
+      "source": "/windows/",
+      "destination": "/install/#windows",
+      "permanent": true
+    },
+    {
+      "source": "/local-llm",
+      "destination": "/ollama/",
+      "permanent": true
+    },
+    {
+      "source": "/local-llm/",
+      "destination": "/ollama/",
+      "permanent": true
+    },
+    {
+      "source": "/personal-ai-agent",
+      "destination": "/#privacy",
+      "permanent": true
+    },
+    {
+      "source": "/personal-ai-agent/",
+      "destination": "/#privacy",
+      "permanent": true
+    },
+    {
+      "source": "/hiveos-nvtool",
+      "destination": "/hiveos/#prepare",
+      "permanent": true
+    },
+    {
+      "source": "/hiveos-nvtool/",
+      "destination": "/hiveos/#prepare",
+      "permanent": true
+    },
+    {
+      "source": "/telegram",
+      "destination": "/cron/#telegram",
+      "permanent": true
+    },
+    {
+      "source": "/telegram/",
+      "destination": "/cron/#telegram",
+      "permanent": true
+    },
+    {
+      "source": "/how-it-works",
+      "destination": "/#features",
+      "permanent": true
+    },
+    {
+      "source": "/how-it-works/",
+      "destination": "/#features",
+      "permanent": true
+    },
+    {
+      "source": "/mcp",
+      "destination": "/#features",
+      "permanent": true
+    },
+    {
+      "source": "/mcp/",
+      "destination": "/#features",
+      "permanent": true
+    },
+    {
+      "source": "/vs-cloud",
+      "destination": "/#privacy",
+      "permanent": true
+    },
+    {
+      "source": "/vs-cloud/",
+      "destination": "/#privacy",
+      "permanent": true
+    },
+    {
+      "source": "/best-local-ai-agents",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/best-local-ai-agents/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/ai-agent-vs-framework",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/ai-agent-vs-framework/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/api",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/api/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/download",
+      "destination": "/ru/install/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/download/",
+      "destination": "/ru/install/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/docker",
+      "destination": "/ru/install/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/docker/",
+      "destination": "/ru/install/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/windows",
+      "destination": "/ru/install/#windows",
+      "permanent": true
+    },
+    {
+      "source": "/ru/windows/",
+      "destination": "/ru/install/#windows",
+      "permanent": true
+    },
+    {
+      "source": "/ru/local-llm",
+      "destination": "/ru/ollama/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/local-llm/",
+      "destination": "/ru/ollama/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/personal-ai-agent",
+      "destination": "/ru/#privacy",
+      "permanent": true
+    },
+    {
+      "source": "/ru/personal-ai-agent/",
+      "destination": "/ru/#privacy",
+      "permanent": true
+    },
+    {
+      "source": "/ru/hiveos-nvtool",
+      "destination": "/ru/hiveos/#prepare",
+      "permanent": true
+    },
+    {
+      "source": "/ru/hiveos-nvtool/",
+      "destination": "/ru/hiveos/#prepare",
+      "permanent": true
+    },
+    {
+      "source": "/ru/telegram",
+      "destination": "/ru/cron/#telegram",
+      "permanent": true
+    },
+    {
+      "source": "/ru/telegram/",
+      "destination": "/ru/cron/#telegram",
+      "permanent": true
+    },
+    {
+      "source": "/ru/how-it-works",
+      "destination": "/ru/#features",
+      "permanent": true
+    },
+    {
+      "source": "/ru/how-it-works/",
+      "destination": "/ru/#features",
+      "permanent": true
+    },
+    {
+      "source": "/ru/mcp",
+      "destination": "/ru/#features",
+      "permanent": true
+    },
+    {
+      "source": "/ru/mcp/",
+      "destination": "/ru/#features",
+      "permanent": true
+    },
+    {
+      "source": "/ru/vs-cloud",
+      "destination": "/ru/#privacy",
+      "permanent": true
+    },
+    {
+      "source": "/ru/vs-cloud/",
+      "destination": "/ru/#privacy",
+      "permanent": true
+    },
+    {
+      "source": "/ru/best-local-ai-agents",
+      "destination": "/ru/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/best-local-ai-agents/",
+      "destination": "/ru/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/ai-agent-vs-framework",
+      "destination": "/ru/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/ai-agent-vs-framework/",
+      "destination": "/ru/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/api",
+      "destination": "/ru/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/api/",
+      "destination": "/ru/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    }
+  ]
+}

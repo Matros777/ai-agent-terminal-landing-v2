@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="yandex-verification" content="f9a4da86b57d22e4">
+<meta name="google-site-verification" content="oKhuTw3lmnser1nHF2ng8H0zmpjZRAQXAAU7uoxns_s">
+<title>Scheduled AI Agent Reports to Telegram: Cron Setup Guide</title>
+<meta name="description" content="Set up a private Telegram AI agent and automate daily reports with five-field cron. Works with Ollama or an OpenAI-compatible model, with examples.">
+<meta name="theme-color" content="#11120f">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://aiagentterminal.space/cron/">
+<link rel="alternate" hreflang="en" href="https://aiagentterminal.space/cron/">
+<link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/cron/">
+<link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/cron/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Agent Terminal">
+<meta property="og:title" content="Scheduled AI Agent Reports to Telegram: Cron Setup Guide">
+<meta property="og:description" content="Set up a private Telegram AI agent and automate daily reports with five-field cron. Works with Ollama or an OpenAI-compatible model, with examples.">
+<meta property="og:url" content="https://aiagentterminal.space/cron/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:image" content="https://aiagentterminal.vercel.app/assets/og-en.jpg">
+<meta property="og:image:secure_url" content="https://aiagentterminal.vercel.app/assets/og-en.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Agent Terminal — a self-hosted AI agent in one Docker container">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Scheduled AI Agent Reports to Telegram: Cron Setup Guide">
+<meta name="twitter:description" content="Set up a private Telegram AI agent and automate daily reports with five-field cron. Works with Ollama or an OpenAI-compatible model, with examples.">
+<meta name="twitter:image" content="https://aiagentterminal.vercel.app/assets/og-en.jpg">
+<meta name="twitter:image:alt" content="AI Agent Terminal — a self-hosted AI agent in one Docker container">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://aiagentterminal.space/#organization","name":"AI Agent Terminal","url":"https://aiagentterminal.space/","logo":"https://aiagentterminal.space/assets/favicon-192.png","sameAs":["https://github.com/Matros777/ai-agent-terminal"]},{"@type":"WebSite","@id":"https://aiagentterminal.space/#website","name":"AI Agent Terminal","url":"https://aiagentterminal.space/","inLanguage":["en","ru"],"publisher":{"@id":"https://aiagentterminal.space/#organization"}},{"@type":"SoftwareApplication","@id":"https://aiagentterminal.space/#software","name":"AI Agent Terminal","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","softwareVersion":"0.1.159","description":"Run a free, open-source AI agent in one Docker container. Connect Ollama or your own API, use 37 built-in tools, and get scheduled reports in Telegram.","url":"https://aiagentterminal.space/","downloadUrl":"https://github.com/Matros777/ai-agent-terminal/releases/latest","license":"https://www.gnu.org/licenses/agpl-3.0.html","isAccessibleForFree":true,"inLanguage":["en","ru"],"image":"https://aiagentterminal.vercel.app/assets/og-en.jpg","screenshot":"https://aiagentterminal.space/assets/interface-2-1600.webp","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://aiagentterminal.space/#organization"}},{"@type":"WebPage","@id":"https://aiagentterminal.space/cron/#webpage","url":"https://aiagentterminal.space/cron/","name":"Scheduled AI Agent Reports to Telegram: Cron Setup Guide","description":"Set up a private Telegram AI agent and automate daily reports with five-field cron. Works with Ollama or an OpenAI-compatible model, with examples.","inLanguage":"en","isPartOf":{"@id":"https://aiagentterminal.space/#website"},"about":{"@id":"https://aiagentterminal.space/#software"},"dateModified":"2026-12-30","breadcrumb":{"@id":"https://aiagentterminal.space/cron/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://aiagentterminal.space/cron/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://aiagentterminal.space/"},{"@type":"ListItem","position":2,"name":"Scheduled Telegram reports","item":"https://aiagentterminal.space/cron/"}]},{"@type":"TechArticle","@id":"https://aiagentterminal.space/cron/#article","headline":"Self-hosted AI agent with scheduled reports to Telegram","description":"Set up a private Telegram AI agent and automate daily reports with five-field cron. Works with Ollama or an OpenAI-compatible model, with examples.","inLanguage":"en","dateModified":"2026-12-30","mainEntityOfPage":{"@id":"https://aiagentterminal.space/cron/#webpage"},"author":{"@id":"https://aiagentterminal.space/#organization"},"publisher":{"@id":"https://aiagentterminal.space/#organization"},"image":"https://aiagentterminal.vercel.app/assets/og-en.jpg"},{"@type":"FAQPage","@id":"https://aiagentterminal.space/cron/#faq-schema","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Do I need n8n or a separate cron service?","acceptedAnswer":{"@type":"Answer","text":"No. Scheduled tasks are built into AI Agent Terminal and run in the same container."}},{"@type":"Question","name":"Can scheduled tasks use Ollama?","acceptedAnswer":{"@type":"Answer","text":"Yes. Connect Ollama as a provider and select a local model before creating your task."}},{"@type":"Question","name":"The Telegram test message does not arrive. What should I check?","acceptedAnswer":{"@type":"Answer","text":"Make sure you sent /start to the bot, check the token and chat ID, and confirm that the server can reach Telegram."}}]}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/display.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-lat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=da8f696346">
+<script src="/assets/app.js?v=6246724510" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/"><img src="/assets/logo-mark.png" width="36" height="36" alt=""><span>AI Agent <span class="brand-light">Terminal</span></span></a>
+    <nav class="desktop-nav" aria-label="Main navigation"><a href="/#features">Features</a><a href="/ollama/">Ollama</a><a href="/#guides">Guides</a><a href="/install/">Install</a></nav>
+    <div class="header-actions">
+      <nav class="lang" aria-label="Language"><a href="/cron/" lang="en" hreflang="en" aria-label="EN — English" aria-current="true">EN</a><a href="/ru/cron/" lang="ru" hreflang="ru" aria-label="RU — Русский">RU</a></nav>
+      <a class="header-gh" href="https://github.com/Matros777/ai-agent-terminal">GitHub<svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+    </div>
+  </div>
+  <nav class="mobile-nav wrap" aria-label="Mobile navigation"><a href="/#features">Features</a><a href="/ollama/">Ollama</a><a href="/#guides">Guides</a><a href="/install/">Install</a></nav>
+</header>
+<main id="main" tabindex="-1">
+
+<section class="guide-hero">
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol>
+      <li><a href="/">Home</a></li>
+      <li aria-current="page">Scheduled Telegram reports</li>
+    </ol></nav>
+    <p class="eyebrow">Guide / AI Agent Terminal</p>
+    <h1>Self-hosted AI agent with scheduled reports to Telegram</h1>
+    <p class="lead">Connect your own Telegram bot, describe a recurring task and receive the results automatically. The scheduler runs inside the same Docker container as the agent.</p>
+  </div>
+</section>
+<div class="wrap guide-layout">
+  <aside class="toc"><nav aria-label="On this page"><p class="eyebrow">On this page</p><ol><li><a href="#telegram">Create a private Telegram bot</a></li><li><a href="#create">Create a scheduled task</a></li><li><a href="#format">Cron format and examples</a></li><li><a href="#manage">Manage tasks and read results</a></li><li><a href="#privacy">What is sent to Telegram</a></li><li><a href="#faq">FAQ</a></li></ol></nav></aside>
+  <article class="prose"><section id="telegram"><h2>Create a private Telegram bot</h2><ol><li>Create a bot with <code>@BotFather</code> in Telegram and copy its token.</li><li>Send <code>/start</code> to your new bot.</li><li>Get your chat ID from <code>@userinfobot</code>.</li><li>Open Settings → Tasks in AI Agent Terminal, enter the token, chat ID and time zone, save and press Send test.</li></ol><p>Only the configured chat ID can use the bot. You can send it text tasks, photos and voice messages, and start a new conversation with <code>/new</code>.</p></section><section id="create"><h2>Create a scheduled task</h2><p>The simplest way is to ask the agent in chat:</p><div class="code"><div class="code-bar"><span>chat</span><button type="button" class="copy" data-copy="code-16ccffd5" hidden aria-label="Copy commands">Copy</button></div><pre tabindex="0"><code id="code-16ccffd5"><span class="cmd">Every</span> day at 9:00, send me a short BTC report to Telegram</code></pre></div><p>The agent uses its <code>cronjob_manage</code> tool to create the task. Alternatively, open Settings → Tasks and fill in a name, a cron schedule and a prompt. Choose whether to send the report to Telegram.</p></section><section id="format"><h2>Cron format and examples</h2><p>A schedule has five fields: minute, hour, day of month, month and day of week. The time zone is set in Settings → Tasks; if it is empty, the container&#x27;s system time zone is used.</p><div class="table-wrap" role="region" aria-label="Cron format and examples" tabindex="0"><table><thead><tr><th scope="col">Schedule</th><th scope="col">When it runs</th><th scope="col">Example task</th></tr></thead><tbody><tr><td><code>0 9 * * *</code></td><td>Every day at 09:00</td><td>Send a short Bitcoin price and news report.</td></tr><tr><td><code>30 8 * * 1-5</code></td><td>Weekdays at 08:30</td><td>Summarize open tasks from a workspace file.</td></tr><tr><td><code>*/30 * * * *</code></td><td>Every 30 minutes</td><td>Check a website and report if it is unavailable.</td></tr><tr><td><code>0 20 * * 0</code></td><td>Sundays at 20:00</td><td>Prepare a weekly digest of local AI news.</td></tr></tbody></table></div><p>Write the task prompt in the language you want; the agent can work in English or Russian.</p></section><section id="manage"><h2>Manage tasks and read results</h2><p>Each run is saved in a separate chat named after the task. On the task card you can edit the task, run it now, pause and resume it, or delete it. The list shows the next run, the last status and the result.</p><ul><li>Keep the computer awake and the Docker container running when tasks are due.</li><li>One task does not run twice at the same time.</li><li>If a run fails, the error is saved in the task chat.</li><li>A task can send its report to a different Telegram chat ID.</li></ul></section><section id="privacy"><h2>What is sent to Telegram</h2><p>The agent stores task configuration locally. When Telegram delivery is enabled, the report passes through Telegram&#x27;s Bot API. Turn delivery off for an individual task if you only want to read its results in the web interface. With Ollama, the model itself also runs on your hardware.</p></section>
+    <div class="article-end"><p>Not installed yet?</p>
+    <a class="button primary" href="/install/">Install AI Agent Terminal</a>
+    </div>
+  </article>
+</div>
+<section class="section faq" id="faq" aria-labelledby="faq-title"><div class="wrap split"><div class="section-intro"><p class="eyebrow">FAQ</p><h2 id="faq-title">Before you start</h2><p>Still have a question? <a href="https://github.com/Matros777/ai-agent-terminal/issues">Ask on GitHub</a>.</p></div><div class="faq-list"><details><summary><h3>Do I need n8n or a separate cron service?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>No. Scheduled tasks are built into AI Agent Terminal and run in the same container.</p></div></details><details><summary><h3>Can scheduled tasks use Ollama?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>Yes. Connect Ollama as a provider and select a local model before creating your task.</p></div></details><details><summary><h3>The Telegram test message does not arrive. What should I check?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>Make sure you sent /start to the bot, check the token and chat ID, and confirm that the server can reach Telegram.</p></div></details></div></div></section>
+<section class="section related" aria-labelledby="related-title"><div class="wrap">
+<h2 id="related-title">More guides</h2>
+<ul class="guide-list compact"><li><a href="/install/"><span><h3>Installation</h3><p>Windows installer, Docker Compose for macOS and Linux, WSL 2, updates and troubleshooting.</p></span><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li><li><a href="/ollama/"><span><h3>Ollama and modest PCs</h3><p>Connect a local neural network to Docker, including on a 4 GB GPU or a computer without a GPU.</p></span><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li><li><a href="/coding/"><span><h3>Coding agent</h3><p>Let the agent read your code, patch files and run tests inside its workspace.</p></span><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li><li><a href="/hiveos/"><span><h3>Ollama on HiveOS</h3><p>Turn a HiveOS GPU rig into a local model server and avoid CUDA Xid 13 errors.</p></span><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li></ul>
+</div></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-cta">
+      <p>Put an AI agent to work<br><em>on your own terms.</em></p>
+      <a class="button primary" href="/install/">Get started<svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/"><img src="/assets/logo-mark.png" width="36" height="36" alt=""><span>AI Agent <span class="brand-light">Terminal</span></span></a>
+        <p>A free, self-hosted AI agent in one Docker container.</p>
+      </div>
+      <nav aria-label="Footer guides"><h2>Guides</h2><ul><li><a href="/ollama/">Ollama and modest PCs</a></li><li><a href="/cron/">Scheduled Telegram reports</a></li><li><a href="/coding/">Coding agent</a></li><li><a href="/hiveos/">Ollama on HiveOS</a></li></ul></nav>
+      <nav aria-label="Footer project links"><h2>Project</h2><ul>
+        <li><a href="/install/">Installation</a></li>
+        <li><a href="https://github.com/Matros777/ai-agent-terminal">GitHub</a></li>
+        <li><a href="https://github.com/Matros777/ai-agent-terminal/releases">Releases</a></li>
+        <li><a href="https://github.com/Matros777/ai-agent-terminal/blob/main/LICENSE">AGPL-3.0 license</a></li>
+      </ul></nav>
+      <nav aria-label="Footer language"><h2>Language</h2><ul>
+        <li><a href="/cron/" lang="en" hreflang="en">English</a></li>
+        <li><a href="/ru/cron/" lang="ru" hreflang="ru">Русский</a></li>
+      </ul></nav>
+    </div>
+    <div class="footer-bottom"><p>© 2026 AI Agent Terminal · AGPL-3.0</p><p>v0.1.159 · No analytics. No cookies.</p></div>
+  </div>
+</footer>
+<div class="sr-only" id="live-status" role="status" aria-live="polite"></div>
+</body>
+</html>

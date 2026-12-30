@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="yandex-verification" content="f9a4da86b57d22e4">
+<meta name="google-site-verification" content="oKhuTw3lmnser1nHF2ng8H0zmpjZRAQXAAU7uoxns_s">
+<title>Local AI Coding Agent in Docker: Read, Patch, Test</title>
+<meta name="description" content="Use Code mode as a self-hosted AI coding agent: read project files, make targeted patches, run tests and review Git changes with Ollama or your own API.">
+<meta name="theme-color" content="#11120f">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://aiagentterminal.space/coding/">
+<link rel="alternate" hreflang="en" href="https://aiagentterminal.space/coding/">
+<link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/coding/">
+<link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/coding/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Agent Terminal">
+<meta property="og:title" content="Local AI Coding Agent in Docker: Read, Patch, Test">
+<meta property="og:description" content="Use Code mode as a self-hosted AI coding agent: read project files, make targeted patches, run tests and review Git changes with Ollama or your own API.">
+<meta property="og:url" content="https://aiagentterminal.space/coding/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:image" content="https://aiagentterminal.vercel.app/assets/og-en.jpg">
+<meta property="og:image:secure_url" content="https://aiagentterminal.vercel.app/assets/og-en.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Agent Terminal — a self-hosted AI agent in one Docker container">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Local AI Coding Agent in Docker: Read, Patch, Test">
+<meta name="twitter:description" content="Use Code mode as a self-hosted AI coding agent: read project files, make targeted patches, run tests and review Git changes with Ollama or your own API.">
+<meta name="twitter:image" content="https://aiagentterminal.vercel.app/assets/og-en.jpg">
+<meta name="twitter:image:alt" content="AI Agent Terminal — a self-hosted AI agent in one Docker container">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://aiagentterminal.space/#organization","name":"AI Agent Terminal","url":"https://aiagentterminal.space/","logo":"https://aiagentterminal.space/assets/favicon-192.png","sameAs":["https://github.com/Matros777/ai-agent-terminal"]},{"@type":"WebSite","@id":"https://aiagentterminal.space/#website","name":"AI Agent Terminal","url":"https://aiagentterminal.space/","inLanguage":["en","ru"],"publisher":{"@id":"https://aiagentterminal.space/#organization"}},{"@type":"SoftwareApplication","@id":"https://aiagentterminal.space/#software","name":"AI Agent Terminal","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","softwareVersion":"0.1.159","description":"Run a free, open-source AI agent in one Docker container. Connect Ollama or your own API, use 37 built-in tools, and get scheduled reports in Telegram.","url":"https://aiagentterminal.space/","downloadUrl":"https://github.com/Matros777/ai-agent-terminal/releases/latest","license":"https://www.gnu.org/licenses/agpl-3.0.html","isAccessibleForFree":true,"inLanguage":["en","ru"],"image":"https://aiagentterminal.vercel.app/assets/og-en.jpg","screenshot":"https://aiagentterminal.space/assets/interface-2-1600.webp","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://aiagentterminal.space/#organization"}},{"@type":"WebPage","@id":"https://aiagentterminal.space/coding/#webpage","url":"https://aiagentterminal.space/coding/","name":"Local AI Coding Agent in Docker: Read, Patch, Test","description":"Use Code mode as a self-hosted AI coding agent: read project files, make targeted patches, run tests and review Git changes with Ollama or your own API.","inLanguage":"en","isPartOf":{"@id":"https://aiagentterminal.space/#website"},"about":{"@id":"https://aiagentterminal.space/#software"},"dateModified":"2026-12-30","breadcrumb":{"@id":"https://aiagentterminal.space/coding/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://aiagentterminal.space/coding/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://aiagentterminal.space/"},{"@type":"ListItem","position":2,"name":"Coding agent","item":"https://aiagentterminal.space/coding/"}]},{"@type":"TechArticle","@id":"https://aiagentterminal.space/coding/#article","headline":"A local AI coding agent in Docker","description":"Use Code mode as a self-hosted AI coding agent: read project files, make targeted patches, run tests and review Git changes with Ollama or your own API.","inLanguage":"en","dateModified":"2026-12-30","mainEntityOfPage":{"@id":"https://aiagentterminal.space/coding/#webpage"},"author":{"@id":"https://aiagentterminal.space/#organization"},"publisher":{"@id":"https://aiagentterminal.space/#organization"},"image":"https://aiagentterminal.vercel.app/assets/og-en.jpg"},{"@type":"FAQPage","@id":"https://aiagentterminal.space/coding/#faq-schema","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Can I use a local model for coding?","acceptedAnswer":{"@type":"Answer","text":"Yes. Connect Ollama or another local OpenAI-compatible server. The project recommends smaller models such as Qwen 3.5 4B for modest GPUs; larger models generally handle longer chains of actions better."}},{"@type":"Question","name":"Is this an IDE plugin?","acceptedAnswer":{"@type":"Answer","text":"No. AI Agent Terminal is a separate self-hosted web application with a chat, file viewer and terminal."}}]}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/display.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-lat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=da8f696346">
+<script src="/assets/app.js?v=6246724510" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/"><img src="/assets/logo-mark.png" width="36" height="36" alt=""><span>AI Agent <span class="brand-light">Terminal</span></span></a>
+    <nav class="desktop-nav" aria-label="Main navigation"><a href="/#features">Features</a><a href="/ollama/">Ollama</a><a href="/#guides">Guides</a><a href="/install/">Install</a></nav>
+    <div class="header-actions">
+      <nav class="lang" aria-label="Language"><a href="/coding/" lang="en" hreflang="en" aria-label="EN — English" aria-current="true">EN</a><a href="/ru/coding/" lang="ru" hreflang="ru" aria-label="RU — Русский">RU</a></nav>
+      <a class="header-gh" href="https://github.com/Matros777/ai-agent-terminal">GitHub<svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+    </div>
+  </div>
+  <nav class="mobile-nav wrap" aria-label="Mobile navigation"><a href="/#features">Features</a><a href="/ollama/">Ollama</a><a href="/#guides">Guides</a><a href="/install/">Install</a></nav>
+</header>
+<main id="main" tabindex="-1">
+
+<section class="guide-hero">
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol>
+      <li><a href="/">Home</a></li>
+      <li aria-current="page">Coding agent</li>
+    </ol></nav>
+    <p class="eyebrow">Guide / AI Agent Terminal</p>
+    <h1>A local AI coding agent in Docker</h1>
+    <p class="lead">Switch AI Agent Terminal to Code mode to have the agent read your project, make targeted edits, run tests and report what changed. Use a local Ollama model or your own API.</p>
+  </div>
+</section>
+<div class="wrap guide-layout">
+  <aside class="toc"><nav aria-label="On this page"><p class="eyebrow">On this page</p><ol><li><a href="#enable">Enable Code mode</a></li><li><a href="#workflow">How the coding agent works</a></li><li><a href="#environment">What is available in the container</a></li><li><a href="#skills">Save your project conventions</a></li><li><a href="#safety">Keep changes under control</a></li><li><a href="#faq">FAQ</a></li></ol></nav></aside>
+  <article class="prose"><section id="enable"><h2>Enable Code mode</h2><ol><li>Install AI Agent Terminal and connect a model.</li><li>Upload your project files to the workspace using the Files panel.</li><li>Open Settings → General, set Agent mode to Code and save.</li></ol><p>The mode applies to the whole agent. Switch back to Chat for research, reports and general questions.</p></section><section id="workflow"><h2>How the coding agent works</h2><div class="table-wrap" role="region" aria-label="How the coding agent works" tabindex="0"><table><thead><tr><th scope="col">Step</th><th scope="col">Tools</th><th scope="col">Result</th></tr></thead><tbody><tr><td>Find and read code</td><td><code>glob</code>, <code>search_text</code>, <code>read_file</code></td><td>The agent inspects the relevant files before editing.</td></tr><tr><td>Make a targeted change</td><td><code>edit_file</code></td><td>Only the specified fragments are replaced.</td></tr><tr><td>Check the result</td><td><code>shell</code></td><td>The agent runs tests, a linter or the program itself.</td></tr><tr><td>Review changes</td><td><code>git_status</code>, <code>git_diff</code></td><td>You get a short report with the changes and check results.</td></tr></tbody></table></div><h3>Example coding task</h3><div class="code"><div class="code-bar"><span>chat</span><button type="button" class="copy" data-copy="code-75721165" hidden aria-label="Copy commands">Copy</button></div><pre tabindex="0"><code id="code-75721165"><span class="cmd">Find</span> the bug in parser.py, fix it and run the tests.</code></pre></div></section><section id="environment"><h2>What is available in the container</h2><p>The Docker image contains Python 3.12 and Node.js 22. You can install Python packages with <code>pip3 install --user</code> or in a virtual environment, and JavaScript packages with <code>npm install</code>. The built-in terminal in the Files panel runs as the same sandbox user.</p><p>For interface work, the agent can open pages with Playwright or create a self-contained HTML file and show a live preview in a sandboxed frame.</p></section><section id="skills"><h2>Save your project conventions</h2><p>Store recurring instructions as Markdown skills in <code>workspace/skills/</code>. Each skill has a name and a description, and the agent loads the full instructions when a task matches. You can also ask the agent to remember project details in its long-term memory.</p></section><section id="safety"><h2>Keep changes under control</h2><ul><li>Keep your project in Git and review the diff before committing. The agent provides <code>git_commit</code> for commits you request.</li><li>Leave Workspace only and Shell isolation enabled in Docker. By default, file tools stay within the workspace.</li><li>Before sending private code to a cloud model, consider that provider&#x27;s data policy. Choose Ollama if prompts must stay on your hardware.</li></ul></section>
+    <div class="article-end"><p>Not installed yet?</p>
+    <a class="button primary" href="/install/">Install AI Agent Terminal</a>
+    </div>
+  </article>
+</div>
+<section class="section faq" id="faq" aria-labelledby="faq-title"><div class="wrap split"><div class="section-intro"><p class="eyebrow">FAQ</p><h2 id="faq-title">Before you start</h2><p>Still have a question? <a href="https://github.com/Matros777/ai-agent-terminal/issues">Ask on GitHub</a>.</p></div><div class="faq-list"><details><summary><h3>Can I use a local model for coding?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>Yes. Connect Ollama or another local OpenAI-compatible server. The project recommends smaller models such as Qwen 3.5 4B for modest GPUs; larger models generally handle longer chains of actions better.</p></div></details><details><summary><h3>Is this an IDE plugin?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>No. AI Agent Terminal is a separate self-hosted web application with a chat, file viewer and terminal.</p></div></details></div></div></section>
+<section class="section related" aria-labelledby="related-title"><div class="wrap">
+<h2 id="related-title">More guides</h2>
+<ul class="guide-list compact"><li><a href="/install/"><span><h3>Installation</h3><p>Windows installer, Docker Compose for macOS and Linux, WSL 2, updates and troubleshooting.</p></span><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li><li><a href="/ollama/"><span><h3>Ollama and modest PCs</h3><p>Connect a local neural network to Docker, including on a 4 GB GPU or a computer without a GPU.</p></span><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li><li><a href="/cron/"><span><h3>Scheduled Telegram reports</h3><p>Create a private Telegram bot and let the agent send reports on a cron schedule.</p></span><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li><li><a href="/hiveos/"><span><h3>Ollama on HiveOS</h3><p>Turn a HiveOS GPU rig into a local model server and avoid CUDA Xid 13 errors.</p></span><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li></ul>
+</div></section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-cta">
+      <p>Put an AI agent to work<br><em>on your own terms.</em></p>
+      <a class="button primary" href="/install/">Get started<svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/"><img src="/assets/logo-mark.png" width="36" height="36" alt=""><span>AI Agent <span class="brand-light">Terminal</span></span></a>
+        <p>A free, self-hosted AI agent in one Docker container.</p>
+      </div>
+      <nav aria-label="Footer guides"><h2>Guides</h2><ul><li><a href="/ollama/">Ollama and modest PCs</a></li><li><a href="/cron/">Scheduled Telegram reports</a></li><li><a href="/coding/">Coding agent</a></li><li><a href="/hiveos/">Ollama on HiveOS</a></li></ul></nav>
+      <nav aria-label="Footer project links"><h2>Project</h2><ul>
+        <li><a href="/install/">Installation</a></li>
+        <li><a href="https://github.com/Matros777/ai-agent-terminal">GitHub</a></li>
+        <li><a href="https://github.com/Matros777/ai-agent-terminal/releases">Releases</a></li>
+        <li><a href="https://github.com/Matros777/ai-agent-terminal/blob/main/LICENSE">AGPL-3.0 license</a></li>
+      </ul></nav>
+      <nav aria-label="Footer language"><h2>Language</h2><ul>
+        <li><a href="/coding/" lang="en" hreflang="en">English</a></li>
+        <li><a href="/ru/coding/" lang="ru" hreflang="ru">Русский</a></li>
+      </ul></nav>
+    </div>
+    <div class="footer-bottom"><p>© 2026 AI Agent Terminal · AGPL-3.0</p><p>v0.1.159 · No analytics. No cookies.</p></div>
+  </div>
+</footer>
+<div class="sr-only" id="live-status" role="status" aria-live="polite"></div>
+</body>
+</html>

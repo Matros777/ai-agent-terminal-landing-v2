@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://aiagentterminal.space/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.space/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/"/>
+    <image:image><image:loc>https://aiagentterminal.space/assets/interface-2-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aiagentterminal.space/install/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.space/install/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/install/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/install/"/>
+  </url>
+  <url>
+    <loc>https://aiagentterminal.space/ollama/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.space/ollama/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/ollama/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/ollama/"/>
+  </url>
+  <url>
+    <loc>https://aiagentterminal.space/cron/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.space/cron/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/cron/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/cron/"/>
+  </url>
+  <url>
+    <loc>https://aiagentterminal.space/coding/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.space/coding/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/coding/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/coding/"/>
+  </url>
+  <url>
+    <loc>https://aiagentterminal.space/hiveos/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.space/hiveos/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/hiveos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/hiveos/"/>
+  </url>
+  <url>
+    <loc>https://aiagentterminal.space/ru/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.space/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/"/>
+    <image:image><image:loc>https://aiagentterminal.space/assets/interface-2-1600.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aiagentterminal.space/ru/install/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.space/install/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/install/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/install/"/>
+  </url>
+  <url>
+    <loc>https://aiagentterminal.space/ru/ollama/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.space/ollama/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/ollama/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/ollama/"/>
+  </url>
+  <url>
+    <loc>https://aiagentterminal.space/ru/cron/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.space/cron/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/cron/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/cron/"/>
+  </url>
+  <url>
+    <loc>https://aiagentterminal.space/ru/coding/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.space/coding/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/coding/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/coding/"/>
+  </url>
+  <url>
+    <loc>https://aiagentterminal.space/ru/hiveos/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.space/hiveos/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.space/ru/hiveos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.space/hiveos/"/>
+  </url>
+</urlset>
