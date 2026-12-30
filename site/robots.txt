@@ -3,4 +3,4 @@ Allow: /
 
 Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&gclid /
 
-Sitemap: https://aiagentterminal.space/sitemap.xml
+Sitemap: https://aiagentterminal.vercel.app/sitemap.xml
