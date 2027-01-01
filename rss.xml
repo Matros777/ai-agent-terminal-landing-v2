@@ -1,0 +1,569 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/">
+<channel>
+  <title>AI Agent Terminal — практические сценарии автоматизации</title>
+  <link>https://aiagentterminal.vercel.app/ru/</link>
+  <description>Практические руководства: автоматизация рутинных задач с ИИ, Docker, CSV, документация кода, Ollama, LM Studio, стоимость токенов.</description>
+  <language>ru</language>
+  <lastBuildDate>Fri, 01 Jan 2027 12:00:00 +0300</lastBuildDate>
+  <image><url>https://aiagentterminal.vercel.app/assets/og-ru.jpg</url><title>AI Agent Terminal</title><link>https://aiagentterminal.vercel.app/ru/</link></image>
+  <item>
+    <title>Автоматизация рутинных задач с помощью ИИ: примеры</title>
+    <link>https://aiagentterminal.vercel.app/ru/</link>
+    <guid isPermaLink="true">https://aiagentterminal.vercel.app/ru/</guid>
+    <pubDate>Fri, 01 Jan 2027 12:00:00 +0300</pubDate>
+    <description>Практические примеры: разложить файлы по папкам, обработать таблицу, описать проект и сохранить удачный сценарий для повторного запуска.</description>
+    <content:encoded><![CDATA[<section id="examples"><h2>Что можно автоматизировать с помощью ИИ</h2>
+<p>ИИ полезен там, где работа повторяется: шаги понятны, результат можно описать словами и его легко проверить. В таблице — задачи, которые уже отдают агентам, что нужно на входе и как убедиться, что всё сделано правильно.</p>
+<div class="table-wrap" role="region" aria-label="Задачи для автоматизации и способы проверки" tabindex="0"><table><thead><tr><th scope="col">Задача</th><th scope="col">Что на входе</th><th scope="col">Пример запроса</th><th scope="col">Что получаете</th><th scope="col">Как проверить</th></tr></thead><tbody>
+<tr><td>Разобрать захламлённую папку</td><td>Копия папки с разными файлами</td><td>«Разложи файлы по типу и по месяцам. Сначала покажи только план, ничего не трогай».</td><td>План сортировки, потом папки с файлами</td><td>Сравнить число файлов до и после, прочитать <code>moves.log</code></td></tr>
+<tr><td>Почистить выгрузку CSV</td><td><code>orders.csv</code> с пропусками и дублями</td><td>«Найди пустые значения и дубли, очисти копию и напиши <code>report.md</code>».</td><td>Очищенный CSV и короткий отчёт</td><td>Сверить число строк и суммы по колонкам с исходником</td></tr>
+<tr><td>Описать код проекта</td><td>Папка с проектом</td><td>«Прочитай проект и напиши README: модули, запуск и реальные команды».</td><td><code>README.md</code> и карта модулей</td><td>Найти в коде каждую команду, упомянутую в README</td></tr>
+<tr><td>Сделать бэкап томов Docker</td><td>Работающее приложение на Docker Compose</td><td>«Перечисли тома из этого compose-файла и упакуй их архивом с датой в имени».</td><td>Скрипт восстановления и архив <code>.tar.gz</code></td><td>Восстановить архив в тестовый том и посмотреть файлы</td></tr>
+<tr><td>Повторять недельный отчёт</td><td>Файлы, которые приходят по расписанию</td><td>«Каждый понедельник в 9:00 проверяй папку и присылай сводку».</td><td>Сохранённый сценарий на расписании</td><td>Один раз запустить руками и сравнить с запуском по расписанию</td></tr>
+</tbody></table></div>
+<p>Три вида работы лучше оставлять за собой: удаление данных без копии, отправку сообщений другим людям и любые траты. Агент может подготовить всё — черновик письма, список на удаление, форму оплаты, — но последний клик остаётся за вами.</p>
+</section>
+
+<section id="walkthrough"><h2>Разбор: навести порядок в папке и ничего не потерять</h2>
+<p>Чаще всего начинают с папки загрузок, где сотни файлов. Цель не в том, чтобы дать ИИ свободу, а в том, чтобы получить план, проверить его и только потом выполнить на копиях.</p>
+<ol class="steps">
+<li><h3>Работаем с копией</h3><p>Скопируйте папку в рабочую папку агента и попросите трогать только копию. Оригинал остаётся нетронутым до конца задачи.</p></li>
+<li><h3>Просим план, а не действие</h3><p>В первом запросе запретите что-либо перемещать. Нужна таблица: что куда поедет — до того, как файл сдвинут с места.</p></li>
+<li><h3>Проверяем план</h3><p>Ищите правила, которые дадут конфликт: одинаковые имена, незнакомые расширения, пустые папки, скрытые файлы и даты, которые в разных странах читаются по-разному.</p></li>
+<li><h3>Запускаем с журналом</h3><p>Попросите агента записывать каждое перемещение в <code>moves.log</code>. Если что-то не так, журнал и есть ваш скрипт отмены.</p></li>
+<li><h3>Проверяем результат</h3><p>Сравните количество файлов и общий размер до и после, выборочно откройте десяток файлов в разложенных папках.</p></li>
+</ol>
+<p>Запрос 1 — только план:</p>
+<div class="code"><pre tabindex="0"><code id="code-plan">В папке inbox-copy лежат файлы разных типов: документы, картинки,
+архивы и установщики. Пока ничего не перемещай.
+Сначала покажи таблицу: тип файла, сколько таких файлов, общий размер.
+Затем предложи правила сортировки по типу и по месяцу.
+Отдельно перечисли, что может вызвать конфликт: одинаковые имена,
+незнакомые расширения, файлы без даты изменения. Запиши план в plan.md.</code></pre></div>
+<p>Запрос 2 — перемещение, когда план прочитан и согласован:</p>
+<div class="code"><pre tabindex="0"><code id="code-move">Действуй по правилам из plan.md. Перемещай только файлы из inbox-copy,
+имена сохраняй, каждое перемещение дописывай в moves.log в формате:
+источник - назначение.
+Ничего не удаляй. В конце напечатай, сколько файлов в каждой папке, и
+сравни с числами из plan.md.</code></pre></div>
+<p>Запрос 3 — проверка и отмена, если понадобится:</p>
+<div class="code"><pre tabindex="0"><code id="code-undo">Сравни количество файлов и общий размер в inbox-copy с числами, которые
+ты напечатал до перемещения. Затем прочитай moves.log и напиши undo.sh,
+который вернёт файлы на прежние места. Сам undo.sh не запускай.</code></pre></div>
+<div class="callout">План в Markdown не гарантирует, что перенос прошёл правильно. Проверка — это число файлов, размеры и журнал. Смотрите на них, а не на отчёт агента.</div>
+</section>
+
+<section id="skills"><h2>Сохранить сценарий навыком</h2>
+<p>Когда задача получилась, её не повторяют вручную — рецепт сохраняют. В AI Agent Terminal навыки лежат в рабочей папке как Markdown-файлы: при каждой задаче агент видит имя и описание, а полные инструкции открывает, когда тема совпала.</p>
+<p>После удачного запуска попросите агента записать навык:</p>
+<div class="code"><pre tabindex="0"><code id="code-skill">---
+name: sort-inbox
+description: Разложить смешанную папку загрузок по типу и месяцу: план, журнал и скрипт отмены.
+---
+
+1. Спроси путь к папке. Если это оригинал, сначала сделай копию.
+2. Перечисли файлы, раздели по типу и месяцу, запиши plan.md.
+3. Остановись и покажи план. Жди подтверждения.
+4. Перемести файлы, каждое перемещение дописывай в moves.log (источник - назначение).
+5. Сравни количество до и после, создай undo.sh, но не запускай его.</code></pre></div>
+<p>Файл навыка — обычный текст, его можно править самому. Две практичные детали: описание держите коротким и конкретным, чтобы навык срабатывал на нужную задачу, и обязательно оставляйте шаг «остановись и жди» — иначе в следующий раз агент пропустит подтверждение.</p>
+</section>
+
+<section id="check"><h2>Проверка перед автоматизацией</h2>
+<p>Агент ошибается предсказуемо: придумывает имя файла, пропускает шаг или понимает правило иначе. Короткий список проверок ловит почти всё это до того, как оно что-то сломает.</p>
+<div class="table-wrap" role="region" aria-label="Чек-лист перед доверием к автоматизации" tabindex="0"><table><thead><tr><th scope="col">Проверка</th><th scope="col">Зачем</th></tr></thead><tbody>
+<tr><td>Сначала на копии</td><td>Копия превращает опасную ошибку в потерянную минуту.</td></tr>
+<tr><td>План до действия</td><td>Прочитать таблицу быстрее, чем восстанавливать файлы.</td></tr>
+<tr><td>Числа до и после</td><td>Отчёт агента может ошибаться, цифры — нет.</td></tr>
+<tr><td>Журнал</td><td>Каждое перемещение в файле — это готовый скрипт отмены.</td></tr>
+<tr><td>Деньги и сообщения — вручную</td><td>Платежи, отправка и удаление не должны быть полностью автоматическими.</td></tr>
+</tbody></table></div>
+<p>Если одна и та же проверка не проходит дважды, меняйте запрос или добавляйте шаг в навык, а не повторяйте одно и то же.</p>
+</section>
+
+<section id="guides"><h2>Практические сценарии по шагам</h2>
+<p>Шесть подробных руководств раскрывают темы из таблицы: бэкап, CSV, документация, LM Studio, несколько видеокарт и стоимость API.</p>
+<ul class="guide-list compact"><li><a href="/ru/docker-volume-backup/"><span><h3>Бэкап Docker volumes</h3><p>Архив томов aat-data, aat-workspace и aat-generated, восстановление на новом компьютере и проверка данных.</p></span></a></li><li><a href="/ru/lm-studio/"><span><h3>LM Studio агент</h3><p>Локальный сервер на порту 1234, подключение из Docker через host.docker.internal и проверка вызова инструментов.</p></span></a></li><li><a href="/ru/analyze-csv/"><span><h3>Анализ CSV нейросетью</h3><p>Проверка выгрузки заказов, очистка копии скриптом и сводный отчёт, который можно повторить на новых данных.</p></span></a></li><li><a href="/ru/ai-code-documentation/"><span><h3>Документация кода нейросетью</h3><p>Карта модулей, README и инструкция запуска по реальному коду и проверка выдуманных команд и секретов.</p></span></a></li><li><a href="/ru/ollama-multi-gpu/"><span><h3>Ollama и несколько GPU</h3><p>Как слои делятся между картами, как выбрать видеокарты через CUDA_VISIBLE_DEVICES и как измерить разницу.</p></span></a></li><li><a href="/ru/llm-api-cost/"><span><h3>Калькулятор стоимости токенов</h3><p>Цена вызова, задачи и месяца по входящим и исходящим токенам и способы сократить расход.</p></span></a></li></ul>
+</section>
+
+<section id="tool"><h2>Чем это запускается</h2>
+<p>Все примеры на сайте рассчитаны на AI Agent Terminal — локального агента в одном Docker-контейнере с 37 встроенными инструментами: файлы, командная строка, поиск, браузер и другие. Он пишет скрипты, запускает их и складывает результат в рабочую папку вместе с планами и журналами, о которых говорится в руководстве.</p>
+<p>Установка, список инструментов и официальные страницы продукта — на основном сайте: <a href="https://aiagentterminal.space/ru/install/">установить AI Agent Terminal</a>. Для проверок и скриншотов хватает инструментов файлов и командной строки; данные никуда не отправляются, пока вы сами не подключите облачную модель.</p>
+</section>]]></content:encoded>
+    <enclosure url="https://aiagentterminal.vercel.app/assets/og-ru.jpg" type="image/jpeg" length="109941"/>
+    <category>ИИ</category>
+  </item>
+  <item>
+    <title>Как перенести Docker на другой компьютер и сохранить данные</title>
+    <link>https://aiagentterminal.vercel.app/ru/docker-volume-backup/</link>
+    <guid isPermaLink="true">https://aiagentterminal.vercel.app/ru/docker-volume-backup/</guid>
+    <pubDate>Fri, 01 Jan 2027 12:00:00 +0300</pubDate>
+    <description>Как сохранить тома Docker Compose, восстановить их на новом компьютере и проверить, что история чатов, файлы и настройки перенеслись полностью.</description>
+    <content:encoded><![CDATA[<section id="what"><h2>Где хранятся данные приложения</h2>
+<p>Образ Docker — расходник: его можно обновить и выбросить. А вот данные к образу не относятся. В проекте на Docker Compose они лежат в именованных томах (volumes). Тома переживают пересборку контейнера, но вместе с папкой проекта на другой компьютер не переезжают.</p>
+<p>У AI Agent Terminal всё важное разложено по трём томам:</p>
+<div class="table-wrap" role="region" aria-label="Тома AI Agent Terminal" tabindex="0"><table><thead><tr><th scope="col">Том</th><th scope="col">Путь в контейнере</th><th scope="col">Что хранит</th></tr></thead><tbody>
+<tr><td><code>aat-data</code></td><td><code>/app/data</code></td><td>История чатов, настройки, ключи провайдеров, конфигурация MCP и cron</td></tr>
+<tr><td><code>aat-workspace</code></td><td><code>/app/workspace</code></td><td>Рабочая папка агента: ваши файлы, загрузки, навыки, скриншоты</td></tr>
+<tr><td><code>aat-generated</code></td><td><code>/app/generated</code></td><td>Сгенерированные файлы: картинки, документы и прочий вывод</td></tr>
+</tbody></table></div>
+<div class="callout">Архив томов вместе с файлом <code>.env</code> содержит ключи API, токены и историю переписки. Храните их как резервную копию паролей: шифрованный диск, без публичных файлообменников, старые копии удаляйте.</div>
+</section>
+
+<section id="find"><h2>Узнайте настоящие имена томов</h2>
+<p>Docker Compose добавляет к имени тома название проекта. Если папка проекта называется <code>ai-agent-terminal</code>, в Docker том будет виден как <code>ai-agent-terminal_aat-data</code>, а не <code>aat-data</code>. Поэтому сначала посмотрите реальные имена.</p>
+<div class="code"><pre tabindex="0"><code id="code-ls"><span class="cmd">docker</span> volume ls --format '{{.Name}}' | grep -i aat</code></pre></div>
+<p>Должно быть три строки, например <code>ai-agent-terminal_aat-data</code>, <code>ai-agent-terminal_aat-workspace</code> и <code>ai-agent-terminal_aat-generated</code>. Путь тома на диске:</p>
+<div class="code"><pre tabindex="0"><code id="code-inspect"><span class="cmd">docker</span> volume inspect ai-agent-terminal_aat-data --format '{{.Mountpoint}}'</code></pre></div>
+<div class="callout">В Docker Desktop этот путь находится внутри виртуальной машины Docker, а не в обычной папке на диске <code>C:\</code>. Копируйте данные командами ниже, а не через проводник.</div>
+</section>
+
+<section id="stop"><h2>Остановите контейнер, не удаляя данные</h2>
+<p>Перед архивацией приложение нужно остановить, чтобы база чатов не менялась во время упаковки.</p>
+<div class="code"><pre tabindex="0"><code id="code-stop"><span class="cmd">docker</span> compose stop</code></pre></div>
+<p>Команда <code>docker compose stop</code> оставляет и контейнеры, и тома. <code>docker compose down</code> убирает контейнеры и сети, но тома тоже сохраняет. <strong>Ни в коем случае не запускайте <code>docker compose down -v</code></strong>: ключ <code>-v</code> удаляет тома вместе с чатами, ключами и файлами.</p>
+</section>
+
+<section id="backup"><h2>Соберите архивы томов</h2>
+<p>Смысл простой: запускаем маленький временный контейнер, подключаем том только на чтение, а текущую папку — как <code>/backup</code>, и пакуем содержимое тома в <code>.tar.gz</code>.</p>
+<p>Сначала один том, чтобы увидеть, как это работает:</p>
+<div class="code"><pre tabindex="0"><code id="code-one"><span class="cmd">docker</span> run --rm -v ai-agent-terminal_aat-data:/data:ro -v "${PWD}:/backup" alpine tar czf /backup/aat-data.tar.gz -C /data .</code></pre></div>
+<p>Затем все три, с датой в имени файла:</p>
+<div class="code"><pre tabindex="0"><code id="code-all"><span class="cmd">for</span> v in ai-agent-terminal_aat-data ai-agent-terminal_aat-workspace ai-agent-terminal_aat-generated; do
+  docker run --rm -v "$v":/data:ro -v "${PWD}:/backup" alpine \
+    tar czf "/backup/${v}_$(date +%F).tar.gz" -C /data .
+done
+<span class="cmd">ls</span> -lh *.tar.gz</code></pre></div>
+<p>В PowerShell цикл записывается иначе, смысл тот же:</p>
+<div class="code"><pre tabindex="0"><code id="code-ps">$date = Get-Date -Format "yyyy-MM-dd"
+foreach ($v in "ai-agent-terminal_aat-data","ai-agent-terminal_aat-workspace","ai-agent-terminal_aat-generated") {
+  docker run --rm -v "${v}:/data:ro" -v "${PWD}:/backup" alpine `
+    tar czf "/backup/${v}_$date.tar.gz" -C /data .
+}</code></pre></div>
+<p>Перед переносом проверьте, что архивы не пустые: их размер должен быть больше нескольких килобайт.</p>
+</section>
+
+<section id="copy"><h2>Перенесите архив и .env на новый компьютер</h2>
+<ol>
+<li>Скопируйте три файла <code>.tar.gz</code> на новый компьютер.</li>
+<li>Скопируйте папку проекта с <code>docker-compose.yml</code>, а отдельно — файл <code>.env</code>: в нём ваши ключи и часовой пояс.</li>
+<li>Один раз запустите приложение на новом компьютере, чтобы Docker создал тома: <code>docker compose up -d</code>.</li>
+<li>Снова остановите его: <code>docker compose stop</code>.</li>
+<li>Посмотрите имена томов на новом компьютере через <code>docker volume ls</code> — они могут отличаться от старых.</li>
+</ol>
+<p>Если приложение на новом компьютере ещё не ставилось, начните с инструкции по установке: <a href="https://aiagentterminal.space/ru/install/">установка AI Agent Terminal</a>.</p>
+</section>
+
+<section id="restore"><h2>Восстановление томов на новом компьютере</h2>
+<p>Каждый архив распаковывается в том с тем же назначением. Параметр <code>-C /data</code> обязателен: он распаковывает содержимое в корень тома, туда, где оно и лежало.</p>
+<div class="code"><pre tabindex="0"><code id="code-restore"><span class="cmd">for</span> v in aat-data aat-workspace aat-generated; do
+  docker run --rm -v "ai-agent-terminal_${v}:/data" -v "${PWD}:/backup" alpine \
+    sh -c "tar xzf /backup/ai-agent-terminal_${v}_2027-01-01.tar.gz -C /data"
+done</code></pre></div>
+<p>Если тома ещё нет, создайте его: <code>docker volume create ai-agent-terminal_aat-data</code> — и повторяйте команду.</p>
+<p>Запустите приложение и откройте его в браузере:</p>
+<div class="code"><pre tabindex="0"><code id="code-up"><span class="cmd">docker</span> compose up -d
+<span class="cmd">docker</span> compose logs --tail=30</code></pre></div>
+</section>
+
+<section id="verify"><h2>Проверьте, что данные доехали</h2>
+<p>Отсутствие ошибок в логе ничего не доказывает. Откройте интерфейс и проверьте то, что заметил бы пользователь.</p>
+<div class="table-wrap" role="region" aria-label="Что проверить после восстановления томов" tabindex="0"><table><thead><tr><th scope="col">Проверка</th><th scope="col">Где</th><th scope="col">Ожидаемый результат</th></tr></thead><tbody>
+<tr><td>История чатов</td><td>Список слева</td><td>Старые чаты видны и открываются с сообщениями</td></tr>
+<tr><td>Провайдер и модель</td><td>Настройки → Провайдеры</td><td>Провайдер на месте и отвечает на тестовый запрос</td></tr>
+<tr><td>Файлы рабочей папки</td><td>Панель файлов</td><td>Проекты и навыки на месте</td></tr>
+<tr><td>Сгенерированные файлы</td><td>Рабочая папка</td><td>Сделанные ранее картинки и документы видны</td></tr>
+<tr><td>Cron и MCP</td><td>Настройки → Cron, MCP</td><td>Те же задачи и серверы, что были раньше</td></tr>
+</tbody></table></div>
+<p>Заглянуть в том можно и без запуска приложения:</p>
+<div class="code"><pre tabindex="0"><code id="code-check"><span class="cmd">docker</span> run --rm -v ai-agent-terminal_aat-data:/data alpine ls -la /data</code></pre></div>
+</section>
+
+<section id="problems"><h2>Частые проблемы</h2>
+<div class="table-wrap" role="region" aria-label="Частые проблемы при бэкапе и восстановлении томов" tabindex="0"><table><thead><tr><th scope="col">Проблема</th><th scope="col">Причина и решение</th></tr></thead><tbody>
+<tr><td><code>No such volume</code></td><td>У имени тома есть префикс проекта. Посмотрите <code>docker volume ls</code> и возьмите полное имя.</td></tr>
+<tr><td><code>volume is in use</code></td><td>Контейнер ещё работает. Выполните <code>docker compose stop</code> и повторите команду.</td></tr>
+<tr><td>В Linux — permission denied</td><td>Запустите docker-команду через <code>sudo</code> или добавьте <code>--no-same-owner</code> в параметры <code>tar</code>.</td></tr>
+<tr><td>После восстановления пуст список чатов</td><td>Архив распаковали в новый том, а Compose использует другой. Сравните имена через <code>docker volume ls</code>.</td></tr>
+<tr><td>Интерфейс не открывается</td><td>Занят порт или контейнер не поднялся. Смотрите <code>docker compose logs --tail=50</code> и замените в <code>docker-compose.yml</code> <code>8020:8020</code> на <code>8080:8020</code>.</td></tr>
+<tr><td>Тома исчезли</td><td>Кто-то выполнил <code>docker compose down -v</code> или <code>docker volume prune</code>. Восстанавливайте из архива.</td></tr>
+</tbody></table></div>
+<p>Когда перенесённая копия работает, оставьте один архив, сделанный до переезда: это план отката, и он занимает столько же места, сколько сами данные.</p>
+</section>]]></content:encoded>
+    <enclosure url="https://aiagentterminal.vercel.app/assets/og-ru.jpg" type="image/jpeg" length="109941"/>
+    <category>ИИ</category>
+  </item>
+  <item>
+    <title>LM Studio агент: подключение локального сервера к Docker</title>
+    <link>https://aiagentterminal.vercel.app/ru/lm-studio/</link>
+    <guid isPermaLink="true">https://aiagentterminal.vercel.app/ru/lm-studio/</guid>
+    <pubDate>Fri, 01 Jan 2027 12:00:00 +0300</pubDate>
+    <description>Запустите локальный сервер LM Studio, подключите его из контейнера Docker и проверьте, выполняет ли модель действия с файлами.</description>
+    <content:encoded><![CDATA[<section id="what"><h2>Что LM Studio даёт агенту</h2>
+<p>LM Studio запускает модель на вашем компьютере и умеет отдавать её как локальный HTTP-сервер, совместимый с OpenAI. Агенту больше ничего и не нужно: адрес, поле для ключа и имя модели. Сам интерфейс LM Studio отдельный — агент в него не кликает, он общается только с локальным сервером.</p>
+<ul>
+<li>Адрес по умолчанию: <code>http://localhost:1234/v1</code> (адрес и порт показываются на вкладке сервера).</li>
+<li>Ключ: локально LM Studio его не проверяет, подойдёт любая непустая строка, например <code>lm-studio</code>.</li>
+<li>Модель: та, что загружена в LM Studio; сервер отдаёт её список по <code>/v1/models</code>.</li>
+</ul>
+<div class="callout">У локального сервера нет пароля: он принимает запросы от любого, кто дотянется до порта. Держите его на этом компьютере или в доверенной локальной сети.</div>
+</section>
+
+<section id="server"><h2>Запустите локальный сервер LM Studio</h2>
+<ol>
+<li>Откройте LM Studio и загрузите инструктивную модель, которая поддерживает инструменты (например, инструктивные версии Qwen, Llama или Mistral с function calling).</li>
+<li>Откройте раздел локального сервера (в свежих версиях — вкладка Developer) и нажмите Start Server.</li>
+<li>Посмотрите адрес на панели: по умолчанию <code>http://localhost:1234</code>, путь API — <code>/v1</code>.</li>
+<li>Если подключаться будете из Docker на этом же компьютере, разрешите подключения из локальной сети в настройках сервера. Только в доверенной сети.</li>
+<li>Проверьте из другого терминала: <code>curl http://localhost:1234/v1/models</code> должен вернуть id модели.</li>
+</ol>
+</section>
+
+<section id="docker"><h2>Как достучаться из контейнера Docker</h2>
+<p>Именно здесь чаще всего ломается настройка. Внутри контейнера <code>localhost</code> — это сам контейнер, а не ваш компьютер. Хост находится по другому адресу:</p>
+<div class="table-wrap" role="region" aria-label="Как достучаться до хоста из контейнера" tabindex="0"><table><thead><tr><th scope="col">Где работает Docker</th><th scope="col">Адрес для LM Studio</th><th scope="col">Что менять</th></tr></thead><tbody>
+<tr><td>Docker Desktop (Windows, macOS)</td><td><code>http://host.docker.internal:1234/v1</code></td><td>Ничего — имя работает сразу</td></tr>
+<tr><td>Docker Engine в Linux или внутри WSL 2</td><td><code>http://host.docker.internal:1234/v1</code></td><td>Добавить <code>extra_hosts</code> в <code>docker-compose.yml</code></td></tr>
+<tr><td>Любой Linux без правки compose</td><td><code>http://172.17.0.1:1234/v1</code></td><td>Использовать адрес шлюза docker-сети вместо имени</td></tr>
+</tbody></table></div>
+<p>Для Docker в Linux или WSL 2 добавьте сервису <code>agent</code> в <code>docker-compose.yml</code> пару строк и пересоздайте контейнер:</p>
+<div class="code"><pre tabindex="0"><code id="code-hosts"><span class="cmd">extra_hosts</span>:
+  - "host.docker.internal:host-gateway"</code></pre></div>
+<div class="code"><pre tabindex="0"><code id="code-recreate"><span class="cmd">docker</span> compose up -d</code></pre></div>
+<p>Проверьте связь из работающего контейнера до любых настроек:</p>
+<div class="code"><pre tabindex="0"><code id="code-probe"><span class="cmd">docker</span> compose exec agent curl -s http://host.docker.internal:1234/v1/models</code></pre></div>
+<p>Если в ответе есть ваша модель, с сетью всё хорошо. Если ошибка соединения — дело в адресе или в настройке сервера LM Studio, а не в агенте.</p>
+</section>
+
+<section id="settings"><h2>Подключение в AI Agent Terminal</h2>
+<ol>
+<li>Откройте интерфейс по адресу <code>http://localhost:8020</code>.</li>
+<li>Зайдите в Настройки → Провайдеры и выберите пресет OpenAI-совместимого провайдера.</li>
+<li>Базовый URL: <code>http://host.docker.internal:1234/v1</code>. Ключ: <code>lm-studio</code>.</li>
+<li>Нажмите «Получить модели», выберите загруженную модель и нажмите «Использовать».</li>
+</ol>
+<p>Если приложение ещё не установлено, инструкция на основном сайте: <a href="https://aiagentterminal.space/ru/install/">установка AI Agent Terminal</a>.</p>
+</section>
+
+<section id="test"><h2>Проверьте, что модель вызывает инструменты</h2>
+<p>Ответа в чате мало: агенту нужно, чтобы модель вызвала инструмент с корректными аргументами. Отправьте такую задачу в новом чате:</p>
+<div class="code"><pre tabindex="0"><code id="code-test">Создай в рабочей папке файл lm-test.txt с одной строкой
+"hello from LM Studio", потом прочитай его и покажи содержимое.</code></pre></div>
+<p>При рабочей настройке будет вызов инструмента (write_file или shell), затем содержимое файла. Загляните в файл и в панели файлов: модель может рассказать о файле, который на самом деле не создан.</p>
+</section>
+
+<section id="problems"><h2>Ошибки LM Studio и что они значат</h2>
+<div class="table-wrap" role="region" aria-label="Проблемы подключения LM Studio" tabindex="0"><table><thead><tr><th scope="col">Симптом</th><th scope="col">Причина</th><th scope="col">Решение</th></tr></thead><tbody>
+<tr><td>Connection refused</td><td>Локальный сервер не запущен</td><td>Нажмите Start Server в LM Studio и проверьте <code>curl http://localhost:1234/v1/models</code> на хосте</td></tr>
+<tr><td>Connection refused только из контейнера</td><td>Сервер принимает только локальные подключения</td><td>Разрешите доступ из локальной сети в LM Studio или возьмите другой адрес из таблицы выше</td></tr>
+<tr><td>Список моделей пуст</td><td>В базовом URL нет <code>/v1</code> или модель не загружена</td><td>Введите полный URL и снова нажмите «Получить модели»</td></tr>
+<tr><td>Модель отвечает, но не вызывает инструменты</td><td>Модель без поддержки инструментов или слишком маленький контекст</td><td>Загрузите инструктивную модель с вызовом инструментов и увеличьте размер контекста</td></tr>
+<tr><td>Запрос завершается по таймауту</td><td>Модель слишком тяжёлая для этого компьютера</td><td>Возьмите меньшую квантизацию или модель полегче</td></tr>
+</tbody></table></div>
+</section>]]></content:encoded>
+    <enclosure url="https://aiagentterminal.vercel.app/assets/og-ru.jpg" type="image/jpeg" length="109941"/>
+    <category>ИИ</category>
+  </item>
+  <item>
+    <title>Нейросеть для анализа таблиц: обработка CSV и отчёт</title>
+    <link>https://aiagentterminal.vercel.app/ru/analyze-csv/</link>
+    <guid isPermaLink="true">https://aiagentterminal.vercel.app/ru/analyze-csv/</guid>
+    <pubDate>Fri, 01 Jan 2027 12:00:00 +0300</pubDate>
+    <description>Разберите выгрузку CSV: найдите пропуски и дубликаты, посчитайте сводные показатели и сохраните сценарий для следующих файлов.</description>
+    <content:encoded><![CDATA[<section id="sample"><h2>Небольшая «грязная» таблица для работы</h2>
+<p>Сохраните этот файл как <code>orders.csv</code> в рабочей папке агента. Он специально неидеальный: в двух строках нет суммы, одна строка продублирована, даты записаны в разных форматах, а одна сумма указана с запятой внутри кавычек.</p>
+<div class="code"><pre tabindex="0"><code id="code-csv">id,date,customer,amount,status
+1001,2026-11-02,Anna,1200.00,paid
+1002,03.11.2026,Boris,,paid
+1003,2026-11-05,Anna,540.50,paid
+1004,2026-11-07,Dmitri,780.00,refunded
+1003,2026-11-05,Anna,540.50,paid
+1005,08.11.2026,Elena,2100.00,paid
+1006,2026-11-11,Boris,,pending
+1007,2026-11-12,Dmitri,"1,250.00",paid
+1008,2026-11-13,Elena,300.00,paid</code></pre></div>
+<p>Девять строк. Правильный анализ — не «заполнить пропуски и сложить всё», а сначала показать проблемы и только потом очистить копию.</p>
+</section>
+
+<section id="inspect"><h2>Шаг 1: просим проверку, а не изменения</h2>
+<div class="code"><pre tabindex="0"><code id="code-insp">Прочитай orders.csv. Файл не меняй.
+Напиши inspect.md и включи туда:
+1. колонки и число строк;
+2. строки с пустыми значениями и их id;
+3. дубликаты по id;
+4. какие форматы дат встречаются и по одному примеру каждого;
+5. суммы, которые не выглядят обычным числом.
+Потом двумя предложениями скажи, что нужно почистить.</code></pre></div>
+<p>В ответе должны появиться: девять строк, id с пустой суммой (1002 и 1006), повторяющийся id (1003), два формата даты и сумма в кавычках. Если агент угадывает вместо того, чтобы читать файл, модель слабовата для работы с данными — возьмите другую.</p>
+</section>
+
+<section id="clean"><h2>Шаг 2: пусть агент напишет скрипт очистки</h2>
+<p>Просите не готовый файл, а скрипт на Python. Скрипт можно проверить, запустить заново и применить в следующем месяце, а руками правленный файл — нет.</p>
+<div class="code"><pre tabindex="0"><code id="code-clean">Напиши clean.py только на стандартной библиотеке Python.
+Скрипт читает orders.csv и пишет orders_clean.csv:
+- дубликаты по id убрать (оставить первый);
+- даты привести к YYYY-MM-DD (форматов два);
+- сумму привести к числу с точкой, пустые суммы оставить пустыми;
+- добавить колонку amount_ok: yes или no.
+Пропущенные суммы не придумывай. Напечатай, сколько строк прочитано,
+сколько удалено и сколько записано.
+Запусти скрипт и покажи вывод.</code></pre></div>
+<p>Ожидаемый вывод: прочитано 9 строк, удалена 1 дублирующаяся, записано 8, из них 2 строки с <code>amount_ok: no</code>. Если числа другие — попросите агента объяснить расхождение, прежде чем идти дальше.</p>
+</section>
+
+<section id="report"><h2>Шаг 3: сводный отчёт, который можно повторить</h2>
+<div class="code"><pre tabindex="0"><code id="code-rep">Теперь добавь report.py: он читает orders_clean.csv и пишет report.md:
+1) суммы по статусам, только строки с amount_ok: yes;
+2) список id с пустой суммой;
+3) топ-3 клиента по сумме.
+Запусти и покажи report.md. Потом пересчитай суммы независимо:
+напечатай сумму paid двумя способами (groupby и цикл) и сравни.</code></pre></div>
+<p>Правильный результат для этого файла: восемь уникальных заказов, у двух нет суммы (id 1002 и 1006), paid — 5390.50, refunded — 780.00. Эти две суммы и есть ваша проверка: если paid другой, значит очистка изменила данные.</p>
+<div class="callout">Прежде чем отправлять выгрузку с клиентами в облачную модель, уберите или замените колонку <code>customer</code>. Имена и почта — персональные данные, а анализу они обычно не нужны.</div>
+</section>
+
+<section id="reuse"><h2>Шаг 4: запуск на файле следующего месяца</h2>
+<p>После первого запуска процесс зафиксирован в коде, и для нового файла модель уже не нужна:</p>
+<div class="code"><pre tabindex="0"><code id="code-run"><span class="cmd">python3</span> clean.py orders_2026_12.csv
+<span class="cmd">python3</span> report.py</code></pre></div>
+<p>Попросите агента сделать имя файла аргументом командной строки и сохранить рецепт навыком в рабочей папке. Тогда следующий месяц — это один запрос, а не новый анализ. Если отчёт нужен по расписанию, руководство по cron и Telegram есть на основном сайте: <a href="https://aiagentterminal.space/ru/cron/">отчёты по расписанию</a>.</p>
+</section>]]></content:encoded>
+    <enclosure url="https://aiagentterminal.vercel.app/assets/og-ru.jpg" type="image/jpeg" length="109941"/>
+    <category>ИИ</category>
+  </item>
+  <item>
+    <title>Документация кода с помощью нейросети: README и описание</title>
+    <link>https://aiagentterminal.vercel.app/ru/ai-code-documentation/</link>
+    <guid isPermaLink="true">https://aiagentterminal.vercel.app/ru/ai-code-documentation/</guid>
+    <pubDate>Fri, 01 Jan 2027 12:00:00 +0300</pubDate>
+    <description>Составьте по существующему коду README, описание модулей и инструкцию запуска, а затем проверьте, что документация соответствует проекту.</description>
+    <content:encoded><![CDATA[<section id="what"><h2>Что значит «документация по коду»</h2>
+<p>У большинства небольших проектов код работает, а README отстал: в нём команда, которую убрали две версии назад, флаг, которого никогда не было, и файл настроек, которым никто не пользуется. Документация по коду решает причину: агент читает файлы, перечисляет то, что реально есть, и только потом пишет текст.</p>
+<p>Для примера возьмём небольшой проект на Python:</p>
+<div class="code"><pre tabindex="0"><code id="code-tree">budget/
+  budget.py          точка входа (argparse: add, list, report)
+  storage.py         хранилище JSON, путь берётся из config.py
+  report.py          итоги по месяцам
+  config.py          пути и константы по умолчанию
+  requirements.txt
+  tests/test_budget.py</code></pre></div>
+<p>Скопируйте проект в рабочую папку агента. Писать документацию можно и по копии: доступ на запись в настоящий репозиторий для этого не нужен.</p>
+</section>
+
+<section id="map"><h2>Шаг 1: карта модулей до любого текста</h2>
+<p>Просите карту, а не README. Если модель начинает с прозы, она заполняет пробелы правдоподобными догадками.</p>
+<div class="code"><pre tabindex="0"><code id="code-map">Прочитай проект budget/. Документацию пока не пиши.
+Напиши docs/modules.md с таблицей: файл, что делает, что импортирует внутри
+проекта и какие его функции вызывают другие файлы.
+Затем перечисли все аргументы командной строки, которые находятся в коде,
+с файлом и номером строки. Если что-то непонятно — пиши TODO и вопрос,
+а не догадку.</code></pre></div>
+<p>Карта — ваш справочник. Сверьте одну строку с кодом сами, обычно точку входа, и станет понятно, читает агент или сочиняет.</p>
+</section>
+
+<section id="readme"><h2>Шаг 2: README по карте</h2>
+<p>У полезного README всегда одна и та же форма. Дайте агенту форму и требуйте подтверждение для каждого раздела:</p>
+<div class="code"><pre tabindex="0"><code id="code-readme">По docs/modules.md и настоящим файлам напиши README.md с разделами:
+- Что это (3 предложения, без рекламы);
+- Требования: версия Python и пакеты из requirements.txt
+  (реальные названия пакетов);
+- Установка: готовый блок команд;
+- Команды: все команды argparse и их флаги, точно как в budget.py;
+- Данные: где лежит JSON-файл и его ключи верхнего уровня;
+- Тесты: настоящая команда запуска тестов;
+- Известные ограничения: пункты TODO, в которых не уверен.
+Для каждой команды укажи файл, где ты её нашёл, в HTML-комментарии.</code></pre></div>
+<p>HTML-комментарии — полезная мелочь: в отрендеренном README их не видно, а по исходнику легко проверить каждое утверждение.</p>
+</section>
+
+<section id="check"><h2>Шаг 3: проверка документации по коду</h2>
+<p>Этот шаг обычно пропускают, а именно он делает результат надёжным. Попросите агента проверить свой текст механически:</p>
+<div class="code"><pre tabindex="0"><code id="code-check">Проверь README.md по коду:
+1. Выпиши все команды и флаги из README.md и найди их в budget.py.
+   Перечисли то, что не нашлось.
+2. Сравни названия пакетов с requirements.txt.
+3. Проверь, что все упомянутые пути есть в проекте.
+4. Поищи в репозитории секреты: .env, ключи API, пароли, токены.
+   Сообщи только имена файлов, без значений.
+Напечатай таблицу: утверждение, файл, найдено (да/нет).
+Исправляй только строки с «нет».</code></pre></div>
+<div class="callout">Модель может написать красивый README с командой, которой нет. Проверка поиском — то, что отличает документацию от выдумки.</div>
+</section>
+
+<section id="before-after"><h2>До и после</h2>
+<div class="table-wrap" role="region" aria-label="Документация до и после прохода ИИ" tabindex="0"><table><thead><tr><th scope="col">Элемент</th><th scope="col">До</th><th scope="col">После</th></tr></thead><tbody>
+<tr><td>Установка</td><td>«pip install budget»</td><td><code>pip install -r requirements.txt</code>, файл существует</td></tr>
+<tr><td>Команды</td><td>одна команда, которую кто-то помнит</td><td>все три команды с флагами из <code>budget.py</code></td></tr>
+<tr><td>Где данные</td><td>не описано</td><td>путь из <code>config.py</code> и ключи JSON</td></tr>
+<tr><td>Тесты</td><td>нет</td><td>настоящая команда и имя файла тестов</td></tr>
+<tr><td>Секреты</td><td>пример токена в тексте</td><td>значений нет, только совет использовать <code>.env</code></td></tr>
+</tbody></table></div>
+</section>
+
+<section id="update"><h2>Чтобы документация не устаревала</h2>
+<p>После следующей правки кода проблема вернётся, поэтому проверку встраивают в изменение. После правки попросите обновить документацию только по диффу:</p>
+<div class="code"><pre tabindex="0"><code id="code-upd">Посмотри git diff в этом проекте. Перечисли функции, флаги и пути,
+которые изменились. Обнови только те разделы README.md и docs/, где они
+упомянуты. Разделы, которые всё ещё верны, не переписывай. Покажи
+изменённые строки.</code></pre></div>
+<p>Режим «Код» в AI Agent Terminal включается в Настройках → Общие → Режим агента: Код; общий рабочий процесс описан на основном сайте: <a href="https://aiagentterminal.space/ru/coding/">ИИ-агент для программирования</a>. Для документирования полезны инструменты <code>glob</code>, <code>search_text</code>, <code>read_file</code> и <code>write_file</code> — то есть много читать и мало менять.</p>
+</section>]]></content:encoded>
+    <enclosure url="https://aiagentterminal.vercel.app/assets/og-ru.jpg" type="image/jpeg" length="109941"/>
+    <category>ИИ</category>
+  </item>
+  <item>
+    <title>Ollama на нескольких видеокартах: память и скорость</title>
+    <link>https://aiagentterminal.vercel.app/ru/ollama-multi-gpu/</link>
+    <guid isPermaLink="true">https://aiagentterminal.vercel.app/ru/ollama-multi-gpu/</guid>
+    <pubDate>Fri, 01 Jan 2027 12:00:00 +0300</pubDate>
+    <description>Как распределяется модель между видеокартами в Ollama, как выбрать видеокарты и как сравнить расход памяти и скорость на одной и нескольких картах.</description>
+    <content:encoded><![CDATA[<section id="how"><h2>Как Ollama использует несколько карт</h2>
+<p>Ollama загружает модель слоями. Если видно несколько видеокарт, он старается положить в видеопамять всё, что помещается, и распределяет слои по свободной памяти доступных карт. Когда модель целиком влезает в одну карту, растягивать её по всем обычно незачем — по умолчанию Ollama так и не делает.</p>
+<ul>
+<li><strong>Модель не влезает в одну карту.</strong> Слои делятся между картами; то, что не поместилось, остаётся в оперативной памяти и считается на процессоре.</li>
+<li><strong>Модель влезает в одну карту.</strong> Ollama использует одну карту, пока вы не заставите распределять слои переменной <code>OLLAMA_SCHED_SPREAD=1</code>.</li>
+<li><strong>Карты разного объёма.</strong> Слои распределяются по свободной памяти: карта на 24 ГБ получит больше слоёв, чем карта на 8 ГБ.</li>
+</ul>
+<div class="callout">Несколько карт редко дают кратный прирост скорости. Модель, которая уже помещается в одну карту, обычно быстрее именно на ней: при разделении добавляется обмен между картами через шину PCIe.</div>
+</section>
+
+<section id="check"><h2>Посмотреть, куда легли слои</h2>
+<p>На вопрос отвечают две команды: <code>ollama ps</code> после загрузки модели и <code>nvidia-smi</code> для памяти по картам.</p>
+<div class="code"><pre tabindex="0"><code id="code-ps"><span class="cmd">ollama</span> ps
+<span class="cmd">nvidia-smi</span> --query-gpu=index,name,memory.used,memory.total --format=csv</code></pre></div>
+<p>В <code>ollama ps</code> смотрите столбец PROCESSOR: значение вроде <code>100% GPU</code> значит, что модель целиком в видеопамяти. Разделённое значение, например <code>48%/52% CPU/GPU</code>, значит, что часть модели считается на процессоре — так бывает, когда карт вместе всё ещё не хватает. Во время запроса <code>nvidia-smi</code> показывает, сколько памяти занято на каждой карте.</p>
+<p>При загрузке модели командная строка тоже печатает распределение: сколько слоёв ушло на видеокарты, а сколько осталось на процессоре.</p>
+</section>
+
+<section id="choose"><h2>Выбрать, какие карты видит Ollama</h2>
+<p>Для карт NVIDIA набор видимых устройств задаёт стандартная переменная CUDA. Достаточно указать её перед запуском сервера:</p>
+<div class="code"><pre tabindex="0"><code id="code-vis"><span class="cmd">CUDA_VISIBLE_DEVICES</span>=0,1 ollama serve</code></pre></div>
+<p>Если Ollama работает как служба, переменная должна быть задана для службы, а не в вашем терминале. На машине с systemd:</p>
+<div class="code"><pre tabindex="0"><code id="code-systemd"><span class="cmd">systemctl</span> edit ollama
+<span class="cmd"># </span>добавить в раздел [Service]:
+<span class="cmd"># </span>Environment="CUDA_VISIBLE_DEVICES=0,1"</code></pre></div>
+<p>Чтобы заставить распределять модель по всем видимым картам, даже если она помещается в одну:</p>
+<div class="code"><pre tabindex="0"><code id="code-spread"><span class="cmd">CUDA_VISIBLE_DEVICES</span>=0,1 OLLAMA_SCHED_SPREAD=1 ollama serve</code></pre></div>
+<p>Индексы карт — те, что печатает <code>nvidia-smi -L</code>; можно указать и UUID. После смены переменной перезапустите сервер и снова посмотрите <code>ollama ps</code>: уже загруженная модель остаётся на прежнем распределении, пока её не перезагрузить.</p>
+</section>
+
+<section id="measure"><h2>Сравните одну карту с двумя</h2>
+<p>Утилиты вендора показывают память, а не скорость. Скорость меряют на одной и той же модели и одном запросе, когда всё остальное зафиксировано:</p>
+<ol>
+<li>Возьмите одну модель и одну квантизацию, например 14B в Q4.</li>
+<li>Зафиксируйте размер контекста (<code>num_ctx</code>) в обоих запусках: большой контекст съедает память и снижает скорость.</li>
+<li>Запустите один и тот же запрос три раза — первый раз с холодной загрузкой, дальше на прогретой модели.</li>
+<li>Запишите: время загрузки, скорость генерации (токенов в секунду) и пиковую память по картам.</li>
+</ol>
+<div class="code"><pre tabindex="0"><code id="code-bench"><span class="cmd">ollama</span> run --verbose llama3.1:8b "Объясни в одном абзаце, что такое хеш-таблица."
+<span class="cmd">ollama</span> ps</code></pre></div>
+<p>Ключ <code>--verbose</code> печатает статистику после ответа: общую длительность, время загрузки и скорость генерации (токенов в секунду). Записывайте цифры в таблицу вроде этой:</p>
+<div class="table-wrap" role="region" aria-label="Шаблон таблицы для замеров конфигураций GPU" tabindex="0"><table><thead><tr><th scope="col">Конфигурация</th><th scope="col">Модель / квантизация</th><th scope="col">num_ctx</th><th scope="col">Загрузка, с</th><th scope="col">Генерация, ток/с</th><th scope="col">Память по картам</th></tr></thead><tbody>
+<tr><td>Только GPU 0</td><td>ваша модель</td><td>4096</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>GPU 0 + GPU 1</td><td>та же</td><td>4096</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<p>Для домашних сборок обычно верны два вывода: если модель помещается в одну карту, вторая почти ничего не меняет или делает медленнее; если модель не влезает в одну карту, две карты превращают непригодную модель в рабочую — даже когда скорость на токен невелика.</p>
+</section>
+
+<section id="limits"><h2>Чего несколько карт не исправляют</h2>
+<ul>
+<li>Две маленькие карты не становятся одной большой: контекст и модель всё равно должны помещаться в общую память.</li>
+<li>На картах вроде Intel + NVIDIA или в облачных сборках нужна правильная переменная для нужной карты; если неясно, какая выбрана, проверьте <code>CUDA_VISIBLE_DEVICES</code>.</li>
+<li>Разделение между процессором и видеокартой часто и есть главное узкое место: скорость ответа задаёт медленная часть, а не самая быстрая карта.</li>
+</ul>
+<p>Для майнинг-ферм на HiveOS и особенностей P106-100 есть отдельное руководство на основном сайте: <a href="https://aiagentterminal.space/ru/hiveos/">Ollama на HiveOS</a>. Чтобы после замеров подключить модель к агенту, почитайте руководство про LM Studio ниже.</p>
+</section>]]></content:encoded>
+    <enclosure url="https://aiagentterminal.vercel.app/assets/og-ru.jpg" type="image/jpeg" length="109941"/>
+    <category>ИИ</category>
+  </item>
+  <item>
+    <title>Калькулятор стоимости токенов LLM и снижение расходов</title>
+    <link>https://aiagentterminal.vercel.app/ru/llm-api-cost/</link>
+    <guid isPermaLink="true">https://aiagentterminal.vercel.app/ru/llm-api-cost/</guid>
+    <pubDate>Fri, 01 Jan 2027 12:00:00 +0300</pubDate>
+    <description>Рассчитайте месячные расходы на API по входящим и исходящим токенам, числу шагов и запусков. Узнайте, какие части задачи расходуют больше всего токенов.</description>
+    <content:encoded><![CDATA[<section id="formula"><h2>Формула стоимости одного вызова</h2>
+<p>Провайдеры считают два направления отдельно: токены, которые вы отправили (входные), и токены, которые модель написала в ответ (исходящие). Исходящие обычно стоят в несколько раз дороже, поэтому длинный ответ — не бесплатный.</p>
+<div class="code"><pre tabindex="0"><code id="code-formula">цена вызова = входные токены  / 1 000 000 * цена за 1M входа
+             + исходящие токены / 1 000 000 * цена за 1M выхода
+
+цена задачи  = цена вызова * число вызовов на задачу
+цена месяца  = цена задачи * число задач в месяц</code></pre></div>
+<h3>Пример расчёта</h3>
+<p>Допустим, задача отправляет 8 000 входных токенов и получает 500 исходящих за вызов, при условных ценах 1.00 за миллион входных токенов и 3.00 за миллион исходящих:</p>
+<ul>
+<li>вход: 8 000 / 1 000 000 × 1.00 = <strong>0.008</strong></li>
+<li>выход: 500 / 1 000 000 × 3.00 = <strong>0.0015</strong></li>
+<li>один вызов: <strong>0.0095</strong></li>
+<li>задача из 10 вызовов: <strong>0.095</strong></li>
+<li>100 задач в месяц: <strong>9.50</strong></li>
+</ul>
+<p>Цены здесь условные, это не тариф. Возьмите настоящие цифры со страницы цен вашего провайдера и подставьте ниже.</p>
+</section>
+
+<section id="calculator"><h2>Калькулятор</h2>
+<p>Укажите токены на вызов, цены за миллион токенов, число вызовов на задачу и задач в месяц. Расчёт идёт в браузере, ничего никуда не отправляется.</p>
+<form class="calc" id="llm-calc" novalidate>
+  <div class="calc-grid">
+    <label class="calc-field">Входных токенов на вызов
+      <input type="number" id="calcIn" name="calcIn" min="0" step="100" value="8000" inputmode="numeric"></label>
+    <label class="calc-field">Исходящих токенов на вызов
+      <input type="number" id="calcOut" name="calcOut" min="0" step="50" value="500" inputmode="numeric"></label>
+    <label class="calc-field">Цена за 1M входных токенов
+      <input type="number" id="calcInPrice" name="calcInPrice" min="0" step="0.01" value="1.00" inputmode="decimal"></label>
+    <label class="calc-field">Цена за 1M исходящих токенов
+      <input type="number" id="calcOutPrice" name="calcOutPrice" min="0" step="0.01" value="3.00" inputmode="decimal"></label>
+    <label class="calc-field">Вызовов на задачу
+      <input type="number" id="calcCalls" name="calcCalls" min="0" step="1" value="10" inputmode="numeric"></label>
+    <label class="calc-field">Задач в месяц
+      <input type="number" id="calcTasks" name="calcTasks" min="0" step="1" value="100" inputmode="numeric"></label>
+  </div>
+  <div class="calc-out" aria-live="polite">
+    <p>Один вызов: <strong id="calcCall">—</strong></p>
+    <p>Одна задача: <strong id="calcTask">—</strong></p>
+    <p>За месяц: <strong id="calcMonth">—</strong></p>
+  </div>
+  <p class="calc-note">Суммы в той же валюте, что и введённые цены. Значения по умолчанию совпадают с примером выше.</p>
+</form>
+</section>
+
+<section id="tokens"><h2>Откуда берутся токены</h2>
+<p>У агента на вход идёт не один вопрос. На каждом шаге отправляется целый пакет, и каждая повторная попытка добавляет ещё один. Обычно пакет состоит из частей:</p>
+<div class="table-wrap" role="region" aria-label="Из чего складываются входные токены задачи" tabindex="0"><table><thead><tr><th scope="col">Часть</th><th scope="col">Что содержит</th><th scope="col">Как растёт</th></tr></thead><tbody>
+<tr><td>Системный запрос</td><td>Инструкции, правила, заметки о безопасности</td><td>Фиксирован на вызов, считается каждый раз</td></tr>
+<tr><td>Описания инструментов</td><td>Имена, параметры и справка включённых инструментов</td><td>С числом включённых инструментов</td></tr>
+<tr><td>История чата</td><td>Последние сообщения, которые видит модель</td><td>С каждым шагом задачи</td></tr>
+<tr><td>Результаты инструментов</td><td>Содержимое файлов, вывод команд, текст страниц</td><td>С большими файлами и длинными логами</td></tr>
+<tr><td>Повторные попытки</td><td>Тот же запрос заново после ошибки</td><td>С каждым неудачным шагом</td></tr>
+</tbody></table></div>
+<p>Задача из десяти шагов десять раз пересылает историю: входные токены растут на каждом шаге, а исходящие с одного шага невелики. Поэтому цена задачи определяется входом, а не длиной финального ответа.</p>
+</section>
+
+<section id="reduce"><h2>Как уменьшить расход токенов</h2>
+<ul>
+<li><strong>Отключите ненужные инструменты.</strong> Каждый включённый инструмент добавляет описание в каждый вызов. Если для задачи не нужны браузер или календарь — выключите их на этот чат.</li>
+<li><strong>Ограничьте контекст диалога.</strong> Отправлять 50 сообщений истории дороже, чем последние пять, которые нужны для задачи.</li>
+<li><strong>Используйте скрипт для повторяющейся работы.</strong> Если одна и та же конвертация идёт каждую неделю на новых файлах, напишите скрипт один раз и запускайте — не вызывайте модель на одинаковых шагах.</li>
+<li><strong>Просите короткие ответы.</strong> Сводка на 5 строк вместо 50 дешевле и её легче проверить.</li>
+<li><strong>Чистите логи перед отправкой.</strong> Лог сборки на 2000 строк часто заменяется последними 50 строками вокруг ошибки.</li>
+<li><strong>Выбирайте модель под задачу.</strong> Для переименований и сводок достаточно маленькой дешёвой модели; большую держите для сложных рассуждений.</li>
+</ul>
+<div class="callout">Встроенного ограничения бюджета для облачного провайдера в AI Agent Terminal нет. Расходом управляют эти привычки плюс панель и лимиты самого провайдера — загляните туда после первой недели работы.</div>
+</section>
+
+<section id="month"><h2>Бюджет на месяц на одной странице</h2>
+<ol>
+<li>Выпишите три задачи, которые вы действительно запускаете часто.</li>
+<li>Сделайте каждую по одному разу и посмотрите, сколько токенов показал интерфейс за запуск.</li>
+<li>Подставьте числа в калькулятор выше с ценами провайдера.</li>
+<li>Умножьте на то, как часто планируете запускать. Это ваш месячный потолок, а не догадка.</li>
+<li>Пересчитайте после смены модели или числа инструментов — оба фактора сильно меняют цифру.</li>
+</ol>
+<p>Если месячная сумма меньше подписки, которую вы уже платите, вопрос решается арифметикой, а не мнениями.</p>
+</section>]]></content:encoded>
+    <enclosure url="https://aiagentterminal.vercel.app/assets/og-ru.jpg" type="image/jpeg" length="109941"/>
+    <category>ИИ</category>
+  </item>
+</channel>
+</rss>
