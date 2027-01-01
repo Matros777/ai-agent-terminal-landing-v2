@@ -1,26 +1,28 @@
-# AI Agent Terminal — лендинг v2 (VERCEL)
+# ai-agent-terminal-landing-v2
 
-> ⚠️ **Это VERCEL-лендинг** (новая версия дизайна). Боевой адрес: **https://aiagentterminal.vercel.app/** — проект Vercel `aiagentterminal`.
-> Основной сайт — **https://aiagentterminal.space/** — это **другой** репозиторий (`Matros777/ai-agent-terminal-landing`, хостинг Cloudflare Pages). Не путать: у них разные исходники, разные деплои и разные папки (`ai-agent-terminal-landing` и `ai-agent-terminal-landing-v2`).
+Second site of AI Agent Terminal (Vercel): practical automation scenarios.
+The official product site is https://aiagentterminal.space/ (install, download, product pages).
 
-## Структура
+## Structure
 
-- Корень репозитория — то, что деплоится на Vercel: 14 страниц (7 EN + 7 RU: `/`, `/install/`, `/ollama/`, `/cron/`, `/coding/`, `/hiveos/`, `/vs-cloud/` и `/ru/...`), `assets/`, `vercel.json`, `sitemap.xml`, `robots.txt`, `llms.txt`, `404.html`. Vercel Root Directory = корень репозитория (папки `site/` больше нет).
-- `social/card-en.png`, `social/card-ru.png` — исходники OG/Twitter-карточек 1200×630 (в сайте используются `assets/og-en.jpg` и `og-ru.jpg`).
+- `/` and `/ru/` — automate repetitive tasks with AI (EN) / автоматизация рутинных задач (RU)
+- `/docker-volume-backup/` — backup and restore Docker volumes
+- `/lm-studio/` — LM Studio local server connected to Docker
+- `/analyze-csv/` — analyze CSV with AI
+- `/ai-code-documentation/` — documentation from code
+- `/ollama-multi-gpu/` — Ollama on multiple GPUs
+- `/llm-api-cost/` — LLM API pricing calculator
+- same six guides under `/ru/`
 
-## Деплой (Vercel)
+`vercel.json` has 308 redirects from the previous blueprint addresses
+(`/install/`, `/ollama/`, `/cron/`, `/coding/`, `/hiveos/`, `/vs-cloud/` and `/ru/...`) to the new ones.
 
-- Проект Vercel: **`aiagentterminal`** → https://aiagentterminal.vercel.app/
-- В `vercel.json` в корне — настройки маршрутов/заголовков.
-- Через CLI: `vercel --prod` из корня репозитория (нужен вход в аккаунт Vercel).
-- Или git-деплой: подключить этот репозиторий к проекту Vercel → push в `main` автоматически обновляет сайт.
+## Rules
 
-## Важно про OG-карточки
+- One topic belongs to one domain: basic install and product pages live on aiagentterminal.space, scenarios live here.
+- Canonical and hreflang stay inside this domain; sitemap lists only the 14 canonical URLs.
+- Pages are generated from the content sources kept outside this repo; edit HTML directly here if needed.
 
-- `assets/og-en.jpg`, `assets/og-ru.jpg` — новые карточки (скриншот интерфейса, стиль v2). На страницах `og:image` / `twitter:image` должны вести на `https://aiagentterminal.vercel.app/assets/...`.
-- `canonical` и `hreflang` на страницах намеренно указывают на `https://aiagentterminal.space/...`.
+## Deploy
 
-## Прочее
-
-- Детали и история: `C:\Users\vital\.config\opencode\MEMORY-VERCEL-LANDING.md` (память агента OpenCode).
-- Сделано Грок Ботом (декабрь 2026).
+Pushing to `main` deploys to Vercel (root directory = repository root).

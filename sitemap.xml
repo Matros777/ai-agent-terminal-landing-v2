@@ -1,103 +1,101 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://aiagentterminal.vercel.app/</loc>
-    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.vercel.app/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.vercel.app/ru/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.vercel.app/"/>
-    <image:image><image:loc>https://aiagentterminal.vercel.app/assets/interface-2-1600.webp</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://aiagentterminal.vercel.app/install/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.vercel.app/install/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.vercel.app/ru/install/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.vercel.app/install/"/>
-  </url>
-  <url>
-    <loc>https://aiagentterminal.vercel.app/ollama/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.vercel.app/ollama/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.vercel.app/ru/ollama/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.vercel.app/ollama/"/>
-  </url>
-  <url>
-    <loc>https://aiagentterminal.vercel.app/cron/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.vercel.app/cron/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.vercel.app/ru/cron/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.vercel.app/cron/"/>
-  </url>
-  <url>
-    <loc>https://aiagentterminal.vercel.app/coding/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.vercel.app/coding/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.vercel.app/ru/coding/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.vercel.app/coding/"/>
-  </url>
-  <url>
-    <loc>https://aiagentterminal.vercel.app/hiveos/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.vercel.app/hiveos/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.vercel.app/ru/hiveos/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.vercel.app/hiveos/"/>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://aiagentterminal.vercel.app/ru/</loc>
-    <lastmod>2026-12-30</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.vercel.app/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.vercel.app/ru/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.vercel.app/"/>
-    <image:image><image:loc>https://aiagentterminal.vercel.app/assets/interface-2-1600.webp</image:loc></image:image>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://aiagentterminal.vercel.app/ru/install/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.vercel.app/install/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.vercel.app/ru/install/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.vercel.app/install/"/>
+    <loc>https://aiagentterminal.vercel.app/docker-volume-backup/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.vercel.app/docker-volume-backup/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.vercel.app/ru/docker-volume-backup/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.vercel.app/docker-volume-backup/"/>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://aiagentterminal.vercel.app/ru/ollama/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.vercel.app/ollama/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.vercel.app/ru/ollama/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.vercel.app/ollama/"/>
+    <loc>https://aiagentterminal.vercel.app/ru/docker-volume-backup/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.vercel.app/docker-volume-backup/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.vercel.app/ru/docker-volume-backup/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.vercel.app/docker-volume-backup/"/>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://aiagentterminal.vercel.app/ru/cron/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.vercel.app/cron/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.vercel.app/ru/cron/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.vercel.app/cron/"/>
+    <loc>https://aiagentterminal.vercel.app/lm-studio/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.vercel.app/lm-studio/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.vercel.app/ru/lm-studio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.vercel.app/lm-studio/"/>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://aiagentterminal.vercel.app/ru/coding/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.vercel.app/coding/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.vercel.app/ru/coding/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.vercel.app/coding/"/>
+    <loc>https://aiagentterminal.vercel.app/ru/lm-studio/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.vercel.app/lm-studio/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.vercel.app/ru/lm-studio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.vercel.app/lm-studio/"/>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://aiagentterminal.vercel.app/ru/hiveos/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.vercel.app/hiveos/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.vercel.app/ru/hiveos/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.vercel.app/hiveos/"/>
+    <loc>https://aiagentterminal.vercel.app/analyze-csv/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.vercel.app/analyze-csv/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.vercel.app/ru/analyze-csv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.vercel.app/analyze-csv/"/>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://aiagentterminal.vercel.app/vs-cloud/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.vercel.app/vs-cloud/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.vercel.app/ru/vs-cloud/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.vercel.app/vs-cloud/"/>
+    <loc>https://aiagentterminal.vercel.app/ru/analyze-csv/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.vercel.app/analyze-csv/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.vercel.app/ru/analyze-csv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.vercel.app/analyze-csv/"/>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
-    <loc>https://aiagentterminal.vercel.app/ru/vs-cloud/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.vercel.app/vs-cloud/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.vercel.app/ru/vs-cloud/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.vercel.app/vs-cloud/"/>
+    <loc>https://aiagentterminal.vercel.app/ai-code-documentation/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.vercel.app/ai-code-documentation/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.vercel.app/ru/ai-code-documentation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.vercel.app/ai-code-documentation/"/>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://aiagentterminal.vercel.app/ru/ai-code-documentation/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.vercel.app/ai-code-documentation/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.vercel.app/ru/ai-code-documentation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.vercel.app/ai-code-documentation/"/>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://aiagentterminal.vercel.app/ollama-multi-gpu/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.vercel.app/ollama-multi-gpu/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.vercel.app/ru/ollama-multi-gpu/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.vercel.app/ollama-multi-gpu/"/>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://aiagentterminal.vercel.app/ru/ollama-multi-gpu/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.vercel.app/ollama-multi-gpu/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.vercel.app/ru/ollama-multi-gpu/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.vercel.app/ollama-multi-gpu/"/>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://aiagentterminal.vercel.app/llm-api-cost/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.vercel.app/llm-api-cost/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.vercel.app/ru/llm-api-cost/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.vercel.app/llm-api-cost/"/>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://aiagentterminal.vercel.app/ru/llm-api-cost/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aiagentterminal.vercel.app/llm-api-cost/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aiagentterminal.vercel.app/ru/llm-api-cost/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aiagentterminal.vercel.app/llm-api-cost/"/>
+    <lastmod>2027-01-01</lastmod>
   </url>
 </urlset>

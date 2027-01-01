@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="yandex-verification" content="f9a4da86b57d22e4">
+<meta name="google-site-verification" content="oKhuTw3lmnser1nHF2ng8H0zmpjZRAQXAAU7uoxns_s">
+<title>Ollama Multiple GPUs: Memory Use and Performance Tests</title>
+<meta name="description" content="See how Ollama splits a model across graphics cards, choose which GPUs to use and compare memory, loading time and generation speed.">
+<meta name="theme-color" content="#11120f">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://aiagentterminal.vercel.app/ollama-multi-gpu/">
+<link rel="alternate" hreflang="en" href="https://aiagentterminal.vercel.app/ollama-multi-gpu/">
+<link rel="alternate" hreflang="ru" href="https://aiagentterminal.vercel.app/ru/ollama-multi-gpu/">
+<link rel="alternate" hreflang="x-default" href="https://aiagentterminal.vercel.app/ollama-multi-gpu/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Agent Terminal">
+<meta property="og:title" content="Ollama Multiple GPUs: Memory Use and Performance Tests">
+<meta property="og:description" content="See how Ollama splits a model across graphics cards, choose which GPUs to use and compare memory, loading time and generation speed.">
+<meta property="og:url" content="https://aiagentterminal.vercel.app/ollama-multi-gpu/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:image" content="https://aiagentterminal.vercel.app/assets/og-en.jpg">
+<meta property="og:image:secure_url" content="https://aiagentterminal.vercel.app/assets/og-en.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Practical AI automation guides for a self-hosted agent">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ollama Multiple GPUs: Memory Use and Performance Tests">
+<meta name="twitter:description" content="See how Ollama splits a model across graphics cards, choose which GPUs to use and compare memory, loading time and generation speed.">
+<meta name="twitter:image" content="https://aiagentterminal.vercel.app/assets/og-en.jpg">
+<meta name="twitter:image:alt" content="Practical AI automation guides for a self-hosted agent">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://aiagentterminal.vercel.app/#organization","name":"AI Agent Terminal","url":"https://aiagentterminal.vercel.app/","logo":"https://aiagentterminal.vercel.app/assets/favicon-192.png","sameAs":["https://github.com/Matros777/ai-agent-terminal","https://aiagentterminal.space/"]},{"@type":"WebSite","@id":"https://aiagentterminal.vercel.app/#website","name":"AI Agent Terminal","url":"https://aiagentterminal.vercel.app/","inLanguage":["en","ru"],"publisher":{"@id":"https://aiagentterminal.vercel.app/#organization"}},{"@type":"WebPage","@id":"https://aiagentterminal.vercel.app/ollama-multi-gpu/#webpage","url":"https://aiagentterminal.vercel.app/ollama-multi-gpu/","name":"Ollama Multiple GPUs: Memory Use and Performance Tests","description":"See how Ollama splits a model across graphics cards, choose which GPUs to use and compare memory, loading time and generation speed.","inLanguage":"en","isPartOf":{"@id":"https://aiagentterminal.vercel.app/#website"},"dateModified":"2027-01-01"},{"@type":"TechArticle","@id":"https://aiagentterminal.vercel.app/ollama-multi-gpu/#article","headline":"How Ollama uses multiple GPUs and how to measure the difference","description":"See how Ollama splits a model across graphics cards, choose which GPUs to use and compare memory, loading time and generation speed.","inLanguage":"en","dateModified":"2027-01-01","mainEntityOfPage":{"@id":"https://aiagentterminal.vercel.app/ollama-multi-gpu/#webpage"},"author":{"@id":"https://aiagentterminal.vercel.app/#organization"},"publisher":{"@id":"https://aiagentterminal.vercel.app/#organization"},"image":"https://aiagentterminal.vercel.app/assets/og-en.jpg"},{"@type":"BreadcrumbList","@id":"https://aiagentterminal.vercel.app/ollama-multi-gpu/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://aiagentterminal.vercel.app/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://aiagentterminal.vercel.app/#guides"},{"@type":"ListItem","position":3,"name":"How Ollama uses multiple GPUs and how to measure the difference","item":"https://aiagentterminal.vercel.app/ollama-multi-gpu/"}]},{"@type":"WebPage","@id":"https://aiagentterminal.vercel.app/ollama-multi-gpu/#webpage","url":"https://aiagentterminal.vercel.app/ollama-multi-gpu/","name":"Ollama Multiple GPUs: Memory Use and Performance Tests","description":"See how Ollama splits a model across graphics cards, choose which GPUs to use and compare memory, loading time and generation speed.","inLanguage":"en","isPartOf":{"@id":"https://aiagentterminal.vercel.app/#website"},"about":{"@id":"https://aiagentterminal.vercel.app/#software"},"dateModified":"2027-01-01","breadcrumb":{"@id":"https://aiagentterminal.vercel.app/ollama-multi-gpu/#breadcrumb"}},{"@type":"SoftwareApplication","@id":"https://aiagentterminal.vercel.app/#software","name":"AI Agent Terminal","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","softwareVersion":"0.1.170","description":"Self-hosted AI agent in one Docker container that runs practical automation tasks with tools, MCP and skills.","url":"https://aiagentterminal.space/","license":"https://www.gnu.org/licenses/agpl-3.0.html","isAccessibleForFree":true,"publisher":{"@id":"https://aiagentterminal.vercel.app/#organization"}},{"@type":"FAQPage","@id":"https://aiagentterminal.vercel.app/ollama-multi-gpu/#faq-schema","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Does Ollama use all GPUs automatically?","acceptedAnswer":{"@type":"Answer","text":"It uses the GPUs that are visible to it and places layers into free memory. If the model fits one card it normally stays on one card; set OLLAMA_SCHED_SPREAD=1 to spread it."}},{"@type":"Question","name":"Why is a two-GPU setup slower than one GPU?","acceptedAnswer":{"@type":"Answer","text":"Because the cards have to exchange data between layers, and the PCIe bus is slower than the memory inside one card. Splitting helps when the model does not fit one card."}},{"@type":"Question","name":"How do I limit which cards Ollama sees?","acceptedAnswer":{"@type":"Answer","text":"Set CUDA_VISIBLE_DEVICES to the indices or UUIDs you want, for example CUDA_VISIBLE_DEVICES=0,1. For a service, set it in the unit environment and restart the service."}},{"@type":"Question","name":"Will two 8 GB cards run a model that needs 14 GB?","acceptedAnswer":{"@type":"Answer","text":"Yes, about 16 GB of total memory minus overhead. Two 8 GB cards can hold it, but the speed depends on the split between GPU and CPU and on the PCIe connection."}}]}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/display.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-lat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=20270101">
+<script src="/assets/app.js?v=20270101" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/"><img src="/assets/logo-mark.png" width="36" height="36" alt=""><span>AI Agent <span class="brand-light">Terminal</span></span></a>
+    <nav class="desktop-nav" aria-label="Main navigation"><a href="/#examples">Examples</a><a href="/#guides">Guides</a><a href="/llm-api-cost/">API cost</a><a href="https://aiagentterminal.space/install/">Install</a></nav>
+    <div class="header-actions">
+      <nav class="lang" aria-label="Language"><a href="/ollama-multi-gpu/" lang="en" hreflang="en" aria-current="true" aria-label="EN — English">EN</a><a href="/ru/ollama-multi-gpu/" lang="ru" hreflang="ru" aria-label="RU — Русский">RU</a></nav>
+      <a class="header-gh" href="https://github.com/Matros777/ai-agent-terminal">GitHub<svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+    </div>
+  </div>
+  <nav class="mobile-nav wrap" aria-label="Mobile navigation"><a href="/#examples">Examples</a><a href="/#guides">Guides</a><a href="/llm-api-cost/">API cost</a><a href="https://aiagentterminal.space/install/">Install</a></nav>
+</header>
+<main id="main" tabindex="-1">
+<section class="guide-hero">
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol>
+      <li><a href="/">Home</a></li>
+      <li><a href="/#guides">Guides</a></li>
+      <li aria-current="page">Ollama on multiple GPUs</li>
+    </ol></nav>
+    <p class="eyebrow">Guide / practical scenario</p>
+    <h1>How Ollama uses multiple GPUs and how to measure the difference</h1>
+    <p class="lead">See how Ollama splits a model across graphics cards, choose which GPUs to use and compare memory, loading time and generation speed.</p>
+  </div>
+</section>
+<div class="wrap guide-layout">
+  <aside class="toc"><nav aria-label="On this page"><p class="eyebrow">On this page</p><ol><li><a href="#how">How Ollama uses several GPUs</a></li><li><a href="#check">See where the layers went</a></li><li><a href="#choose">Choose which GPUs to use</a></li><li><a href="#measure">Measure one card against two</a></li><li><a href="#limits">What several GPUs do not fix</a></li></ol></nav></aside>
+  <article class="prose">
+<section id="how"><h2>How Ollama uses several GPUs</h2>
+<p>Ollama loads a model in layers. When several GPUs are visible, it tries to place everything it can into graphics memory and spreads the layers across the free memory of the available cards. If the whole model fits into one graphics card, there is normally no reason to spread it — and by default Ollama does not.</p>
+<ul>
+<li><strong>Model does not fit one card.</strong> Layers are split between the cards; the part that does not fit stays in system RAM and runs on the CPU.</li>
+<li><strong>Model fits one card.</strong> Ollama uses one GPU unless you force spreading with <code>OLLAMA_SCHED_SPREAD=1</code>.</li>
+<li><strong>Cards of different size.</strong> Layers are distributed according to free memory, so a 24 GB card receives more layers than an 8 GB card.</li>
+</ul>
+<div class="callout">Several cards rarely give a proportional speed-up. A model that already fits one card is usually fastest on that one card: splitting adds communication between GPUs over the PCIe bus.</div>
+</section>
+
+<section id="check"><h2>See where the layers actually went</h2>
+<p>Two commands answer the question: <code>ollama ps</code> after the model is loaded, and <code>nvidia-smi</code> for memory per card.</p>
+<div class="code"><div class="code-bar"><span>bash</span><button type="button" class="copy" data-copy="code-ps" hidden aria-label="Copy commands">Copy</button></div><pre tabindex="0"><code id="code-ps"><span class="cmd">ollama</span> ps
+<span class="cmd">nvidia-smi</span> --query-gpu=index,name,memory.used,memory.total --format=csv</code></pre></div>
+<p>In <code>ollama ps</code> look at the PROCESSOR column: a single value like <code>100% GPU</code> means the model is fully on graphics memory. A split value such as <code>48%/52% CPU/GPU</code> means part of the model runs on the processor — that is the case when cards together are still too small. During a request, <code>nvidia-smi</code> shows how much memory each card holds.</p>
+<p>While a model is being loaded, the CLI prints the split too: how many layers were offloaded to the GPU and how many stayed on the CPU.</p>
+</section>
+
+<section id="choose"><h2>Choose which GPUs Ollama may use</h2>
+<p>With NVIDIA cards the visible set is controlled by the standard CUDA variable. Prefix the server process with it:</p>
+<div class="code"><div class="code-bar"><span>bash</span><button type="button" class="copy" data-copy="code-vis" hidden aria-label="Copy commands">Copy</button></div><pre tabindex="0"><code id="code-vis"><span class="cmd">CUDA_VISIBLE_DEVICES</span>=0,1 ollama serve</code></pre></div>
+<p>If Ollama runs as a service, the variable has to be set for that service, not in your shell. On a systemd machine:</p>
+<div class="code"><div class="code-bar"><span>bash</span><button type="button" class="copy" data-copy="code-systemd" hidden aria-label="Copy commands">Copy</button></div><pre tabindex="0"><code id="code-systemd"><span class="cmd">systemctl</span> edit ollama
+<span class="cmd"># </span>add under [Service]:
+<span class="cmd"># </span>Environment="CUDA_VISIBLE_DEVICES=0,1"</code></pre></div>
+<p>To force spreading over all visible cards even when the model fits one:</p>
+<div class="code"><div class="code-bar"><span>bash</span><button type="button" class="copy" data-copy="code-spread" hidden aria-label="Copy commands">Copy</button></div><pre tabindex="0"><code id="code-spread"><span class="cmd">CUDA_VISIBLE_DEVICES</span>=0,1 OLLAMA_SCHED_SPREAD=1 ollama serve</code></pre></div>
+<p>Card indices are the ones <code>nvidia-smi -L</code> prints; you can also pass UUIDs. After changing an environment variable, restart the server and repeat <code>ollama ps</code> — old loaded models keep the previous placement until they are reloaded.</p>
+</section>
+
+<section id="measure"><h2>Measure one card against two</h2>
+<p>Vendor tools show memory, not speed. Speed is measured on the same model and the same prompt with everything else fixed:</p>
+<ol>
+<li>Take one model and one quantisation, for example a 14B model in Q4.</li>
+<li>Fix the context size (<code>num_ctx</code>) in both runs — a larger context eats memory and lowers speed.</li>
+<li>Run the same prompt three times, cold start included and then warm.</li>
+<li>Record: load time, generation speed (tokens per second) and peak memory per card.</li>
+</ol>
+<div class="code"><div class="code-bar"><span>bash</span><button type="button" class="copy" data-copy="code-bench" hidden aria-label="Copy commands">Copy</button></div><pre tabindex="0"><code id="code-bench"><span class="cmd">ollama</span> run --verbose llama3.1:8b "Explain in one paragraph what a hash table is."
+<span class="cmd">ollama</span> ps</code></pre></div>
+<p><code>--verbose</code> prints statistics after the answer: total duration, load duration and the eval rate (tokens per second). Record the numbers in a table like this one:</p>
+<div class="table-wrap" role="region" aria-label="Template for measuring GPU configurations" tabindex="0"><table><thead><tr><th scope="col">Configuration</th><th scope="col">Model / quant</th><th scope="col">num_ctx</th><th scope="col">Load, s</th><th scope="col">Eval, tok/s</th><th scope="col">VRAM per card</th></tr></thead><tbody>
+<tr><td>GPU 0 only</td><td>your model</td><td>4096</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>GPU 0 + GPU 1</td><td>same</td><td>4096</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<p>Two honest conclusions cover most home setups: if the model fits into one card, the second card changes little or makes it slower; if the model does not fit one card, two cards turn an unusable model into a usable one — even when the speed per token is not great.</p>
+</section>
+
+<section id="limits"><h2>What several GPUs do not fix</h2>
+<ul>
+<li>Two small cards cannot pretend to be one big card: the context size and the model still have to fit into total memory.</li>
+<li>Cloud vendors and laptops with mixed cards (for example Intel + NVIDIA) need the right variable for the card you want; if you do not know which one is picked, check <code>CUDA_VISIBLE_DEVICES</code>.</li>
+<li>CPU and GPU split is often the real bottleneck: the slow part sets the answer speed, not the fastest card.</li>
+</ul>
+<p>For HiveOS mining rigs and the P106-100 specifics there is a separate guide on the main site: <a href="https://aiagentterminal.space/hiveos/">Ollama on HiveOS</a>. To use the model with an agent after benchmarking, LM Studio and Docker connection are described in the LM Studio guide below.</p>
+</section>
+
+<div class="article-end"><p>Connecting a model server in Docker is a separate guide.</p><a class="button primary" href="/lm-studio/">LM Studio guide<svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </article>
+</div>
+<section class="section faq" id="faq" aria-labelledby="faq-title"><div class="wrap split"><div class="section-intro"><p class="eyebrow">FAQ</p><h2 id="faq-title">Questions people ask</h2><p>Still have a question? <a href="https://github.com/Matros777/ai-agent-terminal/issues">Ask on GitHub</a>.</p></div><div class="faq-list"><details><summary><h3>Does Ollama use all GPUs automatically?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>It uses the GPUs that are visible to it and places layers into free memory. If the model fits one card it normally stays on one card; set OLLAMA_SCHED_SPREAD=1 to spread it.</p></div></details><details><summary><h3>Why is a two-GPU setup slower than one GPU?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>Because the cards have to exchange data between layers, and the PCIe bus is slower than the memory inside one card. Splitting helps when the model does not fit one card.</p></div></details><details><summary><h3>How do I limit which cards Ollama sees?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>Set CUDA_VISIBLE_DEVICES to the indices or UUIDs you want, for example CUDA_VISIBLE_DEVICES=0,1. For a service, set it in the unit environment and restart the service.</p></div></details><details><summary><h3>Will two 8 GB cards run a model that needs 14 GB?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>Yes, about 16 GB of total memory minus overhead. Two 8 GB cards can hold it, but the speed depends on the split between GPU and CPU and on the PCIe connection.</p></div></details></div></div></section>
+<section class="section related" aria-labelledby="related-title"><div class="wrap">
+<h2 id="related-title">More guides</h2>
+<ul class="guide-list compact"><li><a href="/lm-studio/"><span><h3>LM Studio AI agent</h3><p>Start the LM Studio local server on port 1234 and connect it from Docker through host.docker.internal.</p></span><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li><li><a href="/llm-api-cost/"><span><h3>LLM API cost calculator</h3><p>Estimate the price of a call, a task and a month, and see where the tokens actually go.</p></span><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li></ul>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-cta">
+      <p>Put a routine task to work<br>on your own terms.</p>
+      <a class="button primary" href="/#examples">See the examples<svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/"><img src="/assets/logo-mark.png" width="36" height="36" alt=""><span>AI Agent <span class="brand-light">Terminal</span></span></a>
+        <p>Practical AI automation scenarios for a self-hosted agent in one Docker container.</p>
+      </div>
+      <nav aria-label="Guides"><h2>Guides</h2><ul><li><a href="/docker-volume-backup/">Back up Docker volumes</a></li><li><a href="/lm-studio/">LM Studio AI agent</a></li><li><a href="/analyze-csv/">Analyze CSV with AI</a></li><li><a href="/ai-code-documentation/">Docs from code with AI</a></li><li><a href="/ollama-multi-gpu/">Ollama on multiple GPUs</a></li><li><a href="/llm-api-cost/">LLM API cost calculator</a></li></ul></nav>
+      <nav aria-label="Project"><h2>Project</h2><ul><li><a href="https://aiagentterminal.space/install/">Install (official site)</a></li><li><a href="https://github.com/Matros777/ai-agent-terminal">GitHub</a></li><li><a href="https://github.com/Matros777/ai-agent-terminal/releases">Releases</a></li><li><a href="https://github.com/Matros777/ai-agent-terminal/blob/main/LICENSE">AGPL-3.0 license</a></li><li><a href="https://aiagentterminal.space/">Main site</a></li><li><a href="https://x402-ai-agent.space/">x402 AI Agent</a></li></ul></nav>
+      <nav aria-label="Language"><h2>Language</h2><ul><li><a href="/" lang="en" hreflang="en">English</a></li><li><a href="/ru/" lang="ru" hreflang="ru">Русский</a></li></ul></nav>
+    </div>
+    <div class="footer-bottom"><p>© 2026 AI Agent Terminal · AGPL-3.0</p><p>v0.1.170 · No analytics. No cookies.</p></div>
+  </div>
+</footer>
+<div class="sr-only" id="live-status" role="status" aria-live="polite"></div>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

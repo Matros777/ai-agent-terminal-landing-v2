@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="yandex-verification" content="f9a4da86b57d22e4">
+<meta name="google-site-verification" content="oKhuTw3lmnser1nHF2ng8H0zmpjZRAQXAAU7uoxns_s">
+<title>Backup and Restore Docker Volumes: Move Data to a New PC</title>
+<meta name="description" content="Back up Docker Compose volumes, restore them to a new computer and verify your data. A walkthrough with chat history, files and settings.">
+<meta name="theme-color" content="#11120f">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://aiagentterminal.vercel.app/docker-volume-backup/">
+<link rel="alternate" hreflang="en" href="https://aiagentterminal.vercel.app/docker-volume-backup/">
+<link rel="alternate" hreflang="ru" href="https://aiagentterminal.vercel.app/ru/docker-volume-backup/">
+<link rel="alternate" hreflang="x-default" href="https://aiagentterminal.vercel.app/docker-volume-backup/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Agent Terminal">
+<meta property="og:title" content="Backup and Restore Docker Volumes: Move Data to a New PC">
+<meta property="og:description" content="Back up Docker Compose volumes, restore them to a new computer and verify your data. A walkthrough with chat history, files and settings.">
+<meta property="og:url" content="https://aiagentterminal.vercel.app/docker-volume-backup/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:image" content="https://aiagentterminal.vercel.app/assets/og-en.jpg">
+<meta property="og:image:secure_url" content="https://aiagentterminal.vercel.app/assets/og-en.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Practical AI automation guides for a self-hosted agent">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Backup and Restore Docker Volumes: Move Data to a New PC">
+<meta name="twitter:description" content="Back up Docker Compose volumes, restore them to a new computer and verify your data. A walkthrough with chat history, files and settings.">
+<meta name="twitter:image" content="https://aiagentterminal.vercel.app/assets/og-en.jpg">
+<meta name="twitter:image:alt" content="Practical AI automation guides for a self-hosted agent">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://aiagentterminal.vercel.app/#organization","name":"AI Agent Terminal","url":"https://aiagentterminal.vercel.app/","logo":"https://aiagentterminal.vercel.app/assets/favicon-192.png","sameAs":["https://github.com/Matros777/ai-agent-terminal","https://aiagentterminal.space/"]},{"@type":"WebSite","@id":"https://aiagentterminal.vercel.app/#website","name":"AI Agent Terminal","url":"https://aiagentterminal.vercel.app/","inLanguage":["en","ru"],"publisher":{"@id":"https://aiagentterminal.vercel.app/#organization"}},{"@type":"WebPage","@id":"https://aiagentterminal.vercel.app/docker-volume-backup/#webpage","url":"https://aiagentterminal.vercel.app/docker-volume-backup/","name":"Backup and Restore Docker Volumes: Move Data to a New PC","description":"Back up Docker Compose volumes, restore them to a new computer and verify your data. A walkthrough with chat history, files and settings.","inLanguage":"en","isPartOf":{"@id":"https://aiagentterminal.vercel.app/#website"},"dateModified":"2027-01-01"},{"@type":"TechArticle","@id":"https://aiagentterminal.vercel.app/docker-volume-backup/#article","headline":"How to back up Docker volumes and move them to another computer","description":"Back up Docker Compose volumes, restore them to a new computer and verify your data. A walkthrough with chat history, files and settings.","inLanguage":"en","dateModified":"2027-01-01","mainEntityOfPage":{"@id":"https://aiagentterminal.vercel.app/docker-volume-backup/#webpage"},"author":{"@id":"https://aiagentterminal.vercel.app/#organization"},"publisher":{"@id":"https://aiagentterminal.vercel.app/#organization"},"image":"https://aiagentterminal.vercel.app/assets/og-en.jpg"},{"@type":"BreadcrumbList","@id":"https://aiagentterminal.vercel.app/docker-volume-backup/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://aiagentterminal.vercel.app/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://aiagentterminal.vercel.app/#guides"},{"@type":"ListItem","position":3,"name":"How to back up Docker volumes and move them to another computer","item":"https://aiagentterminal.vercel.app/docker-volume-backup/"}]},{"@type":"WebPage","@id":"https://aiagentterminal.vercel.app/docker-volume-backup/#webpage","url":"https://aiagentterminal.vercel.app/docker-volume-backup/","name":"Backup and Restore Docker Volumes: Move Data to a New PC","description":"Back up Docker Compose volumes, restore them to a new computer and verify your data. A walkthrough with chat history, files and settings.","inLanguage":"en","isPartOf":{"@id":"https://aiagentterminal.vercel.app/#website"},"about":{"@id":"https://aiagentterminal.vercel.app/#software"},"dateModified":"2027-01-01","breadcrumb":{"@id":"https://aiagentterminal.vercel.app/docker-volume-backup/#breadcrumb"}},{"@type":"SoftwareApplication","@id":"https://aiagentterminal.vercel.app/#software","name":"AI Agent Terminal","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","softwareVersion":"0.1.170","description":"Self-hosted AI agent in one Docker container that runs practical automation tasks with tools, MCP and skills.","url":"https://aiagentterminal.space/","license":"https://www.gnu.org/licenses/agpl-3.0.html","isAccessibleForFree":true,"publisher":{"@id":"https://aiagentterminal.vercel.app/#organization"}},{"@type":"FAQPage","@id":"https://aiagentterminal.vercel.app/docker-volume-backup/#faq-schema","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Do I need to stop the app before making a backup?","acceptedAnswer":{"@type":"Answer","text":"Yes. Stop it with docker compose stop so the chat database is not being written during the archive. Starting it again takes a second."}},{"@type":"Question","name":"Does docker compose down delete my data?","acceptedAnswer":{"@type":"Answer","text":"No, docker compose down removes containers and networks and keeps named volumes. Only docker compose down -v and docker volume prune delete volumes."}},{"@type":"Question","name":"Why copy the .env file as well?","acceptedAnswer":{"@type":"Answer","text":"The .env file holds your timezone and keys. The volumes hold settings and chat history, but the environment file is part of a working installation and is not inside the volumes."}},{"@type":"Question","name":"Can I restore the archive on a different operating system?","acceptedAnswer":{"@type":"Answer","text":"Yes. The archive is just files packed by tar. Restore it with the same commands on the new computer, whatever system it runs."}}]}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/display.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-lat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=20270101">
+<script src="/assets/app.js?v=20270101" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/"><img src="/assets/logo-mark.png" width="36" height="36" alt=""><span>AI Agent <span class="brand-light">Terminal</span></span></a>
+    <nav class="desktop-nav" aria-label="Main navigation"><a href="/#examples">Examples</a><a href="/#guides">Guides</a><a href="/llm-api-cost/">API cost</a><a href="https://aiagentterminal.space/install/">Install</a></nav>
+    <div class="header-actions">
+      <nav class="lang" aria-label="Language"><a href="/docker-volume-backup/" lang="en" hreflang="en" aria-current="true" aria-label="EN — English">EN</a><a href="/ru/docker-volume-backup/" lang="ru" hreflang="ru" aria-label="RU — Русский">RU</a></nav>
+      <a class="header-gh" href="https://github.com/Matros777/ai-agent-terminal">GitHub<svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+    </div>
+  </div>
+  <nav class="mobile-nav wrap" aria-label="Mobile navigation"><a href="/#examples">Examples</a><a href="/#guides">Guides</a><a href="/llm-api-cost/">API cost</a><a href="https://aiagentterminal.space/install/">Install</a></nav>
+</header>
+<main id="main" tabindex="-1">
+<section class="guide-hero">
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol>
+      <li><a href="/">Home</a></li>
+      <li><a href="/#guides">Guides</a></li>
+      <li aria-current="page">Back up Docker volumes</li>
+    </ol></nav>
+    <p class="eyebrow">Guide / practical scenario</p>
+    <h1>How to back up Docker volumes and move them to another computer</h1>
+    <p class="lead">Back up Docker Compose volumes, restore them to a new computer and verify your data. A walkthrough with chat history, files and settings.</p>
+  </div>
+</section>
+<div class="wrap guide-layout">
+  <aside class="toc"><nav aria-label="On this page"><p class="eyebrow">On this page</p><ol><li><a href="#what">What is saved in Docker volumes</a></li><li><a href="#find">Find the real volume names</a></li><li><a href="#stop">Stop without deleting data</a></li><li><a href="#backup">Archive the volumes</a></li><li><a href="#copy">Copy the archive and .env</a></li><li><a href="#restore">Restore on the new computer</a></li><li><a href="#verify">Verify the data arrived</a></li><li><a href="#problems">Common problems</a></li></ol></nav></aside>
+  <article class="prose">
+<section id="what"><h2>What is saved in Docker volumes</h2>
+<p>A Docker image is replaceable: you can pull a newer version and throw the old one away. Your data is not. In a Docker Compose project the data lives in named volumes, and those volumes survive rebuilding the container — but they do not travel with the project folder.</p>
+<p>AI Agent Terminal keeps everything important in three volumes:</p>
+<div class="table-wrap" role="region" aria-label="Volumes used by AI Agent Terminal" tabindex="0"><table><thead><tr><th scope="col">Volume</th><th scope="col">Mount in the container</th><th scope="col">What it holds</th></tr></thead><tbody>
+<tr><td><code>aat-data</code></td><td><code>/app/data</code></td><td>Chat history, settings, provider keys, MCP and cron configs</td></tr>
+<tr><td><code>aat-workspace</code></td><td><code>/app/workspace</code></td><td>The agent working folder: your files, uploads, skills, screenshots</td></tr>
+<tr><td><code>aat-generated</code></td><td><code>/app/generated</code></td><td>Files the agent generated: images, documents and other output</td></tr>
+</tbody></table></div>
+<div class="callout">The archive and <code>.env</code> together contain your API keys, tokens and chat history. Store them like a password backup: encrypted disk, no public file sharing, and delete old copies.</div>
+</section>
+
+<section id="find"><h2>Find the real volume names</h2>
+<p>Docker Compose adds the project name to volume names. If the project folder is called <code>ai-agent-terminal</code>, the volume you see in Docker is often <code>ai-agent-terminal_aat-data</code>, not <code>aat-data</code>. Always look at the real name first.</p>
+<div class="code"><div class="code-bar"><span>bash</span><button type="button" class="copy" data-copy="code-ls" hidden aria-label="Copy commands">Copy</button></div><pre tabindex="0"><code id="code-ls"><span class="cmd">docker</span> volume ls --format '{{.Name}}' | grep -i aat</code></pre></div>
+<p>You should see three lines, for example <code>ai-agent-terminal_aat-data</code>, <code>ai-agent-terminal_aat-workspace</code> and <code>ai-agent-terminal_aat-generated</code>. To see where Docker keeps a volume on disk:</p>
+<div class="code"><div class="code-bar"><span>bash</span><button type="button" class="copy" data-copy="code-inspect" hidden aria-label="Copy commands">Copy</button></div><pre tabindex="0"><code id="code-inspect"><span class="cmd">docker</span> volume inspect ai-agent-terminal_aat-data --format '{{.Mountpoint}}'</code></pre></div>
+<div class="callout">On Docker Desktop the mount point is inside the Docker virtual machine, not a normal folder in <code>C:\</code>. Copy the data with the commands below instead of opening that path in Explorer.</div>
+</section>
+
+<section id="stop"><h2>Stop the container without deleting data</h2>
+<p>Stop the application before copying its database, so the chat history is not written during the archive.</p>
+<div class="code"><div class="code-bar"><span>bash</span><button type="button" class="copy" data-copy="code-stop" hidden aria-label="Copy commands">Copy</button></div><pre tabindex="0"><code id="code-stop"><span class="cmd">docker</span> compose stop</code></pre></div>
+<p><code>docker compose stop</code> keeps containers and volumes. <code>docker compose down</code> removes containers and networks but also keeps volumes. <strong>Never use <code>docker compose down -v</code> here</strong> — the <code>-v</code> flag deletes the volumes and with them your chats, keys and files.</p>
+</section>
+
+<section id="backup"><h2>Archive the volumes</h2>
+<p>The idea is simple: start a small temporary container, mount the volume read-only and your current folder as <code>/backup</code>, and pack the volume into a <code>.tar.gz</code>.</p>
+<p>First, a single volume, to see how it works:</p>
+<div class="code"><div class="code-bar"><span>bash</span><button type="button" class="copy" data-copy="code-one" hidden aria-label="Copy commands">Copy</button></div><pre tabindex="0"><code id="code-one"><span class="cmd">docker</span> run --rm -v ai-agent-terminal_aat-data:/data:ro -v "${PWD}:/backup" alpine tar czf /backup/aat-data.tar.gz -C /data .</code></pre></div>
+<p>Then all three, with a date in every file name:</p>
+<div class="code"><div class="code-bar"><span>bash</span><button type="button" class="copy" data-copy="code-all" hidden aria-label="Copy commands">Copy</button></div><pre tabindex="0"><code id="code-all"><span class="cmd">for</span> v in ai-agent-terminal_aat-data ai-agent-terminal_aat-workspace ai-agent-terminal_aat-generated; do
+  docker run --rm -v "$v":/data:ro -v "${PWD}:/backup" alpine \
+    tar czf "/backup/${v}_$(date +%F).tar.gz" -C /data .
+done
+<span class="cmd">ls</span> -lh *.tar.gz</code></pre></div>
+<p>In PowerShell the loop looks different, but the idea is the same:</p>
+<div class="code"><div class="code-bar"><span>PowerShell</span><button type="button" class="copy" data-copy="code-ps" hidden aria-label="Copy commands">Copy</button></div><pre tabindex="0"><code id="code-ps">$date = Get-Date -Format "yyyy-MM-dd"
+foreach ($v in "ai-agent-terminal_aat-data","ai-agent-terminal_aat-workspace","ai-agent-terminal_aat-generated") {
+  docker run --rm -v "${v}:/data:ro" -v "${PWD}:/backup" alpine `
+    tar czf "/backup/${v}_$date.tar.gz" -C /data .
+}</code></pre></div>
+<p>Check that the archives are not empty before you move them: the sizes must be larger than a few kilobytes.</p>
+</section>
+
+<section id="copy"><h2>Copy the archive and .env to the new computer</h2>
+<ol>
+<li>Copy the three <code>.tar.gz</code> files to the new computer.</li>
+<li>Copy the project folder with <code>docker-compose.yml</code>, and copy <code>.env</code> separately — it holds your keys and timezone.</li>
+<li>Start the application once on the new computer so that Docker creates the volumes: <code>docker compose up -d</code>.</li>
+<li>Stop it again: <code>docker compose stop</code>.</li>
+<li>Find the volume names on the new computer with <code>docker volume ls</code> — they may differ from the old names.</li>
+</ol>
+<p>If the application was never installed on the new computer, follow the installation guide first: <a href="https://aiagentterminal.space/install/">install AI Agent Terminal</a>.</p>
+</section>
+
+<section id="restore"><h2>Restore the volumes on the new computer</h2>
+<p>Restore each archive into the volume with the same purpose. The <code>-C /data</code> option is important: it unpacks the contents at the root of the volume, exactly where they were packed.</p>
+<div class="code"><div class="code-bar"><span>bash</span><button type="button" class="copy" data-copy="code-restore" hidden aria-label="Copy commands">Copy</button></div><pre tabindex="0"><code id="code-restore"><span class="cmd">for</span> v in aat-data aat-workspace aat-generated; do
+  docker run --rm -v "ai-agent-terminal_${v}:/data" -v "${PWD}:/backup" alpine \
+    sh -c "tar xzf /backup/ai-agent-terminal_${v}_2027-01-01.tar.gz -C /data"
+done</code></pre></div>
+<p>If a volume does not exist yet, create it first with <code>docker volume create ai-agent-terminal_aat-data</code> and then run the command above.</p>
+<p>Start the application and open it in the browser:</p>
+<div class="code"><div class="code-bar"><span>bash</span><button type="button" class="copy" data-copy="code-up" hidden aria-label="Copy commands">Copy</button></div><pre tabindex="0"><code id="code-up"><span class="cmd">docker</span> compose up -d
+<span class="cmd">docker</span> compose logs --tail=30</code></pre></div>
+</section>
+
+<section id="verify"><h2>Verify the data arrived</h2>
+<p>Do not trust the absence of errors in the log. Open the interface and check the things a user would miss.</p>
+<div class="table-wrap" role="region" aria-label="What to check after restoring volumes" tabindex="0"><table><thead><tr><th scope="col">Check</th><th scope="col">Where</th><th scope="col">Expected</th></tr></thead><tbody>
+<tr><td>Chat history</td><td>Sidebar list</td><td>Old chats are visible and open with messages</td></tr>
+<tr><td>Provider and model</td><td>Settings → Providers</td><td>Your provider is there and the model answers a test prompt</td></tr>
+<tr><td>Workspace files</td><td>Files panel</td><td>Your project files and skills are present</td></tr>
+<tr><td>Generated files</td><td>Workspace</td><td>Images and documents created earlier are there</td></tr>
+<tr><td>Cron and MCP</td><td>Settings → Cron, MCP</td><td>The same jobs and servers as before</td></tr>
+</tbody></table></div>
+<p>You can also look inside a volume without starting the app:</p>
+<div class="code"><div class="code-bar"><span>bash</span><button type="button" class="copy" data-copy="code-check" hidden aria-label="Copy commands">Copy</button></div><pre tabindex="0"><code id="code-check"><span class="cmd">docker</span> run --rm -v ai-agent-terminal_aat-data:/data alpine ls -la /data</code></pre></div>
+</section>
+
+<section id="problems"><h2>Common problems</h2>
+<div class="table-wrap" role="region" aria-label="Common problems when backing up and restoring volumes" tabindex="0"><table><thead><tr><th scope="col">Problem</th><th scope="col">Cause and fix</th></tr></thead><tbody>
+<tr><td><code>No such volume</code></td><td>The name has a project prefix. Run <code>docker volume ls</code> and use the full name.</td></tr>
+<tr><td><code>volume is in use</code></td><td>The container is still running. Run <code>docker compose stop</code> and repeat the command.</td></tr>
+<tr><td>Permission denied on Linux</td><td>Run the docker command with <code>sudo</code>, or add <code>--no-same-owner</code> to the <code>tar</code> options.</td></tr>
+<tr><td>Chat list is empty after restore</td><td>The archive went into a newly created volume while Compose uses another name. Compare the names with <code>docker volume ls</code>.</td></tr>
+<tr><td>Interface does not open after restore</td><td>The port is busy or the container did not start. Check <code>docker compose logs --tail=50</code> and change <code>8020:8020</code> in <code>docker-compose.yml</code> to <code>8080:8020</code>.</td></tr>
+<tr><td>Volumes disappeared</td><td>Someone ran <code>docker compose down -v</code> or <code>docker volume prune</code>. Restore from the archive.</td></tr>
+</tbody></table></div>
+<p>When the restored copy works, keep one archive from before the move — it is your rollback, and it costs the same disk space as the data.</p>
+</section>
+
+<div class="article-end"><p>Setting up on a new machine for the first time?</p><a class="button primary" href="https://aiagentterminal.space/install/">Install guide<svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </article>
+</div>
+<section class="section faq" id="faq" aria-labelledby="faq-title"><div class="wrap split"><div class="section-intro"><p class="eyebrow">FAQ</p><h2 id="faq-title">Questions people ask</h2><p>Still have a question? <a href="https://github.com/Matros777/ai-agent-terminal/issues">Ask on GitHub</a>.</p></div><div class="faq-list"><details><summary><h3>Do I need to stop the app before making a backup?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>Yes. Stop it with docker compose stop so the chat database is not being written during the archive. Starting it again takes a second.</p></div></details><details><summary><h3>Does docker compose down delete my data?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>No, docker compose down removes containers and networks and keeps named volumes. Only docker compose down -v and docker volume prune delete volumes.</p></div></details><details><summary><h3>Why copy the .env file as well?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>The .env file holds your timezone and keys. The volumes hold settings and chat history, but the environment file is part of a working installation and is not inside the volumes.</p></div></details><details><summary><h3>Can I restore the archive on a different operating system?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>Yes. The archive is just files packed by tar. Restore it with the same commands on the new computer, whatever system it runs.</p></div></details></div></div></section>
+<section class="section related" aria-labelledby="related-title"><div class="wrap">
+<h2 id="related-title">More guides</h2>
+<ul class="guide-list compact"><li><a href="/lm-studio/"><span><h3>LM Studio AI agent</h3><p>Start the LM Studio local server on port 1234 and connect it from Docker through host.docker.internal.</p></span><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li><li><a href="/llm-api-cost/"><span><h3>LLM API cost calculator</h3><p>Estimate the price of a call, a task and a month, and see where the tokens actually go.</p></span><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li></ul>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-cta">
+      <p>Put a routine task to work<br>on your own terms.</p>
+      <a class="button primary" href="/#examples">See the examples<svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/"><img src="/assets/logo-mark.png" width="36" height="36" alt=""><span>AI Agent <span class="brand-light">Terminal</span></span></a>
+        <p>Practical AI automation scenarios for a self-hosted agent in one Docker container.</p>
+      </div>
+      <nav aria-label="Guides"><h2>Guides</h2><ul><li><a href="/docker-volume-backup/">Back up Docker volumes</a></li><li><a href="/lm-studio/">LM Studio AI agent</a></li><li><a href="/analyze-csv/">Analyze CSV with AI</a></li><li><a href="/ai-code-documentation/">Docs from code with AI</a></li><li><a href="/ollama-multi-gpu/">Ollama on multiple GPUs</a></li><li><a href="/llm-api-cost/">LLM API cost calculator</a></li></ul></nav>
+      <nav aria-label="Project"><h2>Project</h2><ul><li><a href="https://aiagentterminal.space/install/">Install (official site)</a></li><li><a href="https://github.com/Matros777/ai-agent-terminal">GitHub</a></li><li><a href="https://github.com/Matros777/ai-agent-terminal/releases">Releases</a></li><li><a href="https://github.com/Matros777/ai-agent-terminal/blob/main/LICENSE">AGPL-3.0 license</a></li><li><a href="https://aiagentterminal.space/">Main site</a></li><li><a href="https://x402-ai-agent.space/">x402 AI Agent</a></li></ul></nav>
+      <nav aria-label="Language"><h2>Language</h2><ul><li><a href="/" lang="en" hreflang="en">English</a></li><li><a href="/ru/" lang="ru" hreflang="ru">Русский</a></li></ul></nav>
+    </div>
+    <div class="footer-bottom"><p>© 2026 AI Agent Terminal · AGPL-3.0</p><p>v0.1.170 · No analytics. No cookies.</p></div>
+  </div>
+</footer>
+<div class="sr-only" id="live-status" role="status" aria-live="polite"></div>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

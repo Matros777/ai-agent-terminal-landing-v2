@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="yandex-verification" content="f9a4da86b57d22e4">
+<meta name="google-site-verification" content="oKhuTw3lmnser1nHF2ng8H0zmpjZRAQXAAU7uoxns_s">
+<title>LM Studio AI Agent: Connect the Local Server to Docker</title>
+<meta name="description" content="Start the LM Studio local server, connect it from a Docker container and test a file task. Includes connection and tool-calling checks for LM Studio.">
+<meta name="theme-color" content="#11120f">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://aiagentterminal.vercel.app/lm-studio/">
+<link rel="alternate" hreflang="en" href="https://aiagentterminal.vercel.app/lm-studio/">
+<link rel="alternate" hreflang="ru" href="https://aiagentterminal.vercel.app/ru/lm-studio/">
+<link rel="alternate" hreflang="x-default" href="https://aiagentterminal.vercel.app/lm-studio/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Agent Terminal">
+<meta property="og:title" content="LM Studio AI Agent: Connect the Local Server to Docker">
+<meta property="og:description" content="Start the LM Studio local server, connect it from a Docker container and test a file task. Includes connection and tool-calling checks for LM Studio.">
+<meta property="og:url" content="https://aiagentterminal.vercel.app/lm-studio/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:image" content="https://aiagentterminal.vercel.app/assets/og-en.jpg">
+<meta property="og:image:secure_url" content="https://aiagentterminal.vercel.app/assets/og-en.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Practical AI automation guides for a self-hosted agent">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LM Studio AI Agent: Connect the Local Server to Docker">
+<meta name="twitter:description" content="Start the LM Studio local server, connect it from a Docker container and test a file task. Includes connection and tool-calling checks for LM Studio.">
+<meta name="twitter:image" content="https://aiagentterminal.vercel.app/assets/og-en.jpg">
+<meta name="twitter:image:alt" content="Practical AI automation guides for a self-hosted agent">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://aiagentterminal.vercel.app/#organization","name":"AI Agent Terminal","url":"https://aiagentterminal.vercel.app/","logo":"https://aiagentterminal.vercel.app/assets/favicon-192.png","sameAs":["https://github.com/Matros777/ai-agent-terminal","https://aiagentterminal.space/"]},{"@type":"WebSite","@id":"https://aiagentterminal.vercel.app/#website","name":"AI Agent Terminal","url":"https://aiagentterminal.vercel.app/","inLanguage":["en","ru"],"publisher":{"@id":"https://aiagentterminal.vercel.app/#organization"}},{"@type":"WebPage","@id":"https://aiagentterminal.vercel.app/lm-studio/#webpage","url":"https://aiagentterminal.vercel.app/lm-studio/","name":"LM Studio AI Agent: Connect the Local Server to Docker","description":"Start the LM Studio local server, connect it from a Docker container and test a file task. Includes connection and tool-calling checks for LM Studio.","inLanguage":"en","isPartOf":{"@id":"https://aiagentterminal.vercel.app/#website"},"dateModified":"2027-01-01"},{"@type":"TechArticle","@id":"https://aiagentterminal.vercel.app/lm-studio/#article","headline":"How to use LM Studio as the model server for an AI agent","description":"Start the LM Studio local server, connect it from a Docker container and test a file task. Includes connection and tool-calling checks for LM Studio.","inLanguage":"en","dateModified":"2027-01-01","mainEntityOfPage":{"@id":"https://aiagentterminal.vercel.app/lm-studio/#webpage"},"author":{"@id":"https://aiagentterminal.vercel.app/#organization"},"publisher":{"@id":"https://aiagentterminal.vercel.app/#organization"},"image":"https://aiagentterminal.vercel.app/assets/og-en.jpg"},{"@type":"BreadcrumbList","@id":"https://aiagentterminal.vercel.app/lm-studio/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://aiagentterminal.vercel.app/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://aiagentterminal.vercel.app/#guides"},{"@type":"ListItem","position":3,"name":"How to use LM Studio as the model server for an AI agent","item":"https://aiagentterminal.vercel.app/lm-studio/"}]},{"@type":"WebPage","@id":"https://aiagentterminal.vercel.app/lm-studio/#webpage","url":"https://aiagentterminal.vercel.app/lm-studio/","name":"LM Studio AI Agent: Connect the Local Server to Docker","description":"Start the LM Studio local server, connect it from a Docker container and test a file task. Includes connection and tool-calling checks for LM Studio.","inLanguage":"en","isPartOf":{"@id":"https://aiagentterminal.vercel.app/#website"},"about":{"@id":"https://aiagentterminal.vercel.app/#software"},"dateModified":"2027-01-01","breadcrumb":{"@id":"https://aiagentterminal.vercel.app/lm-studio/#breadcrumb"}},{"@type":"SoftwareApplication","@id":"https://aiagentterminal.vercel.app/#software","name":"AI Agent Terminal","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","softwareVersion":"0.1.170","description":"Self-hosted AI agent in one Docker container that runs practical automation tasks with tools, MCP and skills.","url":"https://aiagentterminal.space/","license":"https://www.gnu.org/licenses/agpl-3.0.html","isAccessibleForFree":true,"publisher":{"@id":"https://aiagentterminal.vercel.app/#organization"}},{"@type":"FAQPage","@id":"https://aiagentterminal.vercel.app/lm-studio/#faq-schema","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Does the API key matter in LM Studio?","acceptedAnswer":{"@type":"Answer","text":"No. The local server does not verify it, but the client requires a non-empty field. Send any string, for example lm-studio."}},{"@type":"Question","name":"Which port does LM Studio use?","acceptedAnswer":{"@type":"Answer","text":"Port 1234 by default. You can change it in the server settings; then update the base URL in the agent as well."}},{"@type":"Question","name":"Why use host.docker.internal instead of localhost?","acceptedAnswer":{"@type":"Answer","text":"Inside a container localhost is the container itself. host.docker.internal points to your computer, where LM Studio is listening."}},{"@type":"Question","name":"Can I use LM Studio without any internet connection?","acceptedAnswer":{"@type":"Answer","text":"Yes, once the model is downloaded. The agent and the model then work on your machine; only the tools you enable, such as web search, go online."}}]}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/display.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-lat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=20270101">
+<script src="/assets/app.js?v=20270101" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/"><img src="/assets/logo-mark.png" width="36" height="36" alt=""><span>AI Agent <span class="brand-light">Terminal</span></span></a>
+    <nav class="desktop-nav" aria-label="Main navigation"><a href="/#examples">Examples</a><a href="/#guides">Guides</a><a href="/llm-api-cost/">API cost</a><a href="https://aiagentterminal.space/install/">Install</a></nav>
+    <div class="header-actions">
+      <nav class="lang" aria-label="Language"><a href="/lm-studio/" lang="en" hreflang="en" aria-current="true" aria-label="EN — English">EN</a><a href="/ru/lm-studio/" lang="ru" hreflang="ru" aria-label="RU — Русский">RU</a></nav>
+      <a class="header-gh" href="https://github.com/Matros777/ai-agent-terminal">GitHub<svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+    </div>
+  </div>
+  <nav class="mobile-nav wrap" aria-label="Mobile navigation"><a href="/#examples">Examples</a><a href="/#guides">Guides</a><a href="/llm-api-cost/">API cost</a><a href="https://aiagentterminal.space/install/">Install</a></nav>
+</header>
+<main id="main" tabindex="-1">
+<section class="guide-hero">
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol>
+      <li><a href="/">Home</a></li>
+      <li><a href="/#guides">Guides</a></li>
+      <li aria-current="page">LM Studio AI agent</li>
+    </ol></nav>
+    <p class="eyebrow">Guide / practical scenario</p>
+    <h1>How to use LM Studio as the model server for an AI agent</h1>
+    <p class="lead">Start the LM Studio local server, connect it from a Docker container and test a file task. Includes connection and tool-calling checks for LM Studio.</p>
+  </div>
+</section>
+<div class="wrap guide-layout">
+  <aside class="toc"><nav aria-label="On this page"><p class="eyebrow">On this page</p><ol><li><a href="#what">What LM Studio provides</a></li><li><a href="#server">Start the local server</a></li><li><a href="#docker">Reach it from Docker</a></li><li><a href="#settings">Connect in AI Agent Terminal</a></li><li><a href="#test">Test tool calling</a></li><li><a href="#problems">Errors and fixes</a></li></ol></nav></aside>
+  <article class="prose">
+<section id="what"><h2>What LM Studio provides to the agent</h2>
+<p>LM Studio runs a model on your own computer and can expose it as an OpenAI-compatible HTTP server. For an AI agent that is exactly what it needs: a base URL, an API key field and a model name. The interface in LM Studio is a separate application; the agent never clicks it — it only talks to the local server.</p>
+<ul>
+<li>Default address: <code>http://localhost:1234/v1</code> (address and port are shown in the server tab).</li>
+<li>API key: LM Studio does not check the key locally; clients send any non-empty string, for example <code>lm-studio</code>.</li>
+<li>Model: the model you loaded in LM Studio; the server lists it under <code>/v1/models</code>.</li>
+</ul>
+<div class="callout">The local server has no password and accepts requests from anything that can reach the port. Keep it on this computer or a trusted local network.</div>
+</section>
+
+<section id="server"><h2>Start the local server in LM Studio</h2>
+<ol>
+<li>Open LM Studio and load an instruction model that supports tools (for example a Qwen, Llama or Mistral instruction model with tool calling).</li>
+<li>Open the local server view (in current versions the Developer tab) and press Start Server.</li>
+<li>Check the address in the panel — by default it is <code>http://localhost:1234</code> with the API path <code>/v1</code>.</li>
+<li>If you plan to connect from Docker on the same computer, allow connections from the local network in the server settings. Only in a trusted network.</li>
+<li>Leave a test request from another terminal: <code>curl http://localhost:1234/v1/models</code> should return the model id.</li>
+</ol>
+</section>
+
+<section id="docker"><h2>Reach the server from inside Docker</h2>
+<p>This is where most setups fail. Inside a container <code>localhost</code> is the container itself, not your computer. The host is at a different address:</p>
+<div class="table-wrap" role="region" aria-label="How to reach the host from a container" tabindex="0"><table><thead><tr><th scope="col">Docker runs on</th><th scope="col">Address for LM Studio</th><th scope="col">What to change</th></tr></thead><tbody>
+<tr><td>Docker Desktop (Windows, macOS)</td><td><code>http://host.docker.internal:1234/v1</code></td><td>Nothing — the name works out of the box</td></tr>
+<tr><td>Docker Engine on Linux or inside WSL 2</td><td><code>http://host.docker.internal:1234/v1</code></td><td>Add <code>extra_hosts</code> to <code>docker-compose.yml</code></td></tr>
+<tr><td>Any Linux without editing compose</td><td><code>http://172.17.0.1:1234/v1</code></td><td>Use the Docker bridge gateway address instead of the name</td></tr>
+</tbody></table></div>
+<p>For Docker on Linux or WSL 2, add these lines to the <code>agent</code> service in <code>docker-compose.yml</code> and recreate the container:</p>
+<div class="code"><div class="code-bar"><span>yaml</span><button type="button" class="copy" data-copy="code-hosts" hidden aria-label="Copy code">Copy</button></div><pre tabindex="0"><code id="code-hosts"><span class="cmd">extra_hosts</span>:
+  - "host.docker.internal:host-gateway"</code></pre></div>
+<div class="code"><div class="code-bar"><span>bash</span><button type="button" class="copy" data-copy="code-recreate" hidden aria-label="Copy commands">Copy</button></div><pre tabindex="0"><code id="code-recreate"><span class="cmd">docker</span> compose up -d</code></pre></div>
+<p>Check the connection from inside the running container before touching any settings:</p>
+<div class="code"><div class="code-bar"><span>bash</span><button type="button" class="copy" data-copy="code-probe" hidden aria-label="Copy commands">Copy</button></div><pre tabindex="0"><code id="code-probe"><span class="cmd">docker</span> compose exec agent curl -s http://host.docker.internal:1234/v1/models</code></pre></div>
+<p>If the answer lists your model, the network part is done. If it is a connection error, the problem is the address or the LM Studio server setting, not the agent.</p>
+</section>
+
+<section id="settings"><h2>Connect LM Studio in AI Agent Terminal</h2>
+<ol>
+<li>Open the interface at <code>http://localhost:8020</code>.</li>
+<li>Go to Settings → Providers and choose the OpenAI-compatible preset.</li>
+<li>Base URL: <code>http://host.docker.internal:1234/v1</code>. API key: <code>lm-studio</code>.</li>
+<li>Press Fetch models, pick the loaded model and press Use.</li>
+</ol>
+<p>If the installation is not ready yet, the official install guide is on the main site: <a href="https://aiagentterminal.space/install/">install AI Agent Terminal</a>.</p>
+</section>
+
+<section id="test"><h2>Test that the model actually calls tools</h2>
+<p>An answer in chat is not enough: an agent needs the model to call a tool with valid arguments. Send this task in a new chat:</p>
+<div class="code"><div class="code-bar"><span>prompt</span><button type="button" class="copy" data-copy="code-test" hidden aria-label="Copy prompt">Copy</button></div><pre tabindex="0"><code id="code-test">Create a file lm-test.txt in the workspace with the single line
+"hello from LM Studio", then read it back and show the content.</code></pre></div>
+<p>A working setup shows a tool call (write_file or shell), then the content of the file. Check the file in the Files panel as well — the model can describe a file it never wrote.</p>
+</section>
+
+<section id="problems"><h2>LM Studio errors and what they mean</h2>
+<div class="table-wrap" role="region" aria-label="LM Studio connection problems" tabindex="0"><table><thead><tr><th scope="col">Symptom</th><th scope="col">Cause</th><th scope="col">Fix</th></tr></thead><tbody>
+<tr><td>Connection refused</td><td>The local server is not started</td><td>Press Start Server in LM Studio and check <code>curl http://localhost:1234/v1/models</code> on the host</td></tr>
+<tr><td>Connection refused from the container only</td><td>Server accepts only local connections</td><td>Allow local network access in LM Studio or use another address from the table above</td></tr>
+<tr><td>Model list is empty</td><td>Base URL misses <code>/v1</code> or no model is loaded</td><td>Use the full URL and press Fetch models again</td></tr>
+<tr><td>Model answers but never calls tools</td><td>The model has no tool support or a too small context</td><td>Load an instruction model with tool calling and raise the context size</td></tr>
+<tr><td>Request times out</td><td>The model is large for this computer</td><td>Use a smaller quantisation or a bigger context-friendly model</td></tr>
+</tbody></table></div>
+</section>
+
+<div class="article-end"><p>Next: how Ollama spreads a model across several graphics cards.</p><a class="button primary" href="/ollama-multi-gpu/">Multiple GPUs guide<svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </article>
+</div>
+<section class="section faq" id="faq" aria-labelledby="faq-title"><div class="wrap split"><div class="section-intro"><p class="eyebrow">FAQ</p><h2 id="faq-title">Questions people ask</h2><p>Still have a question? <a href="https://github.com/Matros777/ai-agent-terminal/issues">Ask on GitHub</a>.</p></div><div class="faq-list"><details><summary><h3>Does the API key matter in LM Studio?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>No. The local server does not verify it, but the client requires a non-empty field. Send any string, for example lm-studio.</p></div></details><details><summary><h3>Which port does LM Studio use?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>Port 1234 by default. You can change it in the server settings; then update the base URL in the agent as well.</p></div></details><details><summary><h3>Why use host.docker.internal instead of localhost?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>Inside a container localhost is the container itself. host.docker.internal points to your computer, where LM Studio is listening.</p></div></details><details><summary><h3>Can I use LM Studio without any internet connection?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>Yes, once the model is downloaded. The agent and the model then work on your machine; only the tools you enable, such as web search, go online.</p></div></details></div></div></section>
+<section class="section related" aria-labelledby="related-title"><div class="wrap">
+<h2 id="related-title">More guides</h2>
+<ul class="guide-list compact"><li><a href="/ollama-multi-gpu/"><span><h3>Ollama on multiple GPUs</h3><p>How layers are spread across cards, how to pick GPUs with CUDA_VISIBLE_DEVICES and how to measure the gain.</p></span><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li><li><a href="/llm-api-cost/"><span><h3>LLM API cost calculator</h3><p>Estimate the price of a call, a task and a month, and see where the tokens actually go.</p></span><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li></ul>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-cta">
+      <p>Put a routine task to work<br>on your own terms.</p>
+      <a class="button primary" href="/#examples">See the examples<svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/"><img src="/assets/logo-mark.png" width="36" height="36" alt=""><span>AI Agent <span class="brand-light">Terminal</span></span></a>
+        <p>Practical AI automation scenarios for a self-hosted agent in one Docker container.</p>
+      </div>
+      <nav aria-label="Guides"><h2>Guides</h2><ul><li><a href="/docker-volume-backup/">Back up Docker volumes</a></li><li><a href="/lm-studio/">LM Studio AI agent</a></li><li><a href="/analyze-csv/">Analyze CSV with AI</a></li><li><a href="/ai-code-documentation/">Docs from code with AI</a></li><li><a href="/ollama-multi-gpu/">Ollama on multiple GPUs</a></li><li><a href="/llm-api-cost/">LLM API cost calculator</a></li></ul></nav>
+      <nav aria-label="Project"><h2>Project</h2><ul><li><a href="https://aiagentterminal.space/install/">Install (official site)</a></li><li><a href="https://github.com/Matros777/ai-agent-terminal">GitHub</a></li><li><a href="https://github.com/Matros777/ai-agent-terminal/releases">Releases</a></li><li><a href="https://github.com/Matros777/ai-agent-terminal/blob/main/LICENSE">AGPL-3.0 license</a></li><li><a href="https://aiagentterminal.space/">Main site</a></li><li><a href="https://x402-ai-agent.space/">x402 AI Agent</a></li></ul></nav>
+      <nav aria-label="Language"><h2>Language</h2><ul><li><a href="/" lang="en" hreflang="en">English</a></li><li><a href="/ru/" lang="ru" hreflang="ru">Русский</a></li></ul></nav>
+    </div>
+    <div class="footer-bottom"><p>© 2026 AI Agent Terminal · AGPL-3.0</p><p>v0.1.170 · No analytics. No cookies.</p></div>
+  </div>
+</footer>
+<div class="sr-only" id="live-status" role="status" aria-live="polite"></div>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

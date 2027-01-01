@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="yandex-verification" content="f9a4da86b57d22e4">
+<meta name="google-site-verification" content="oKhuTw3lmnser1nHF2ng8H0zmpjZRAQXAAU7uoxns_s">
+<title>Ollama на нескольких видеокартах: память и скорость</title>
+<meta name="description" content="Как распределяется модель между видеокартами в Ollama, как выбрать видеокарты и как сравнить расход памяти и скорость на одной и нескольких картах.">
+<meta name="theme-color" content="#11120f">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://aiagentterminal.vercel.app/ru/ollama-multi-gpu/">
+<link rel="alternate" hreflang="en" href="https://aiagentterminal.vercel.app/ollama-multi-gpu/">
+<link rel="alternate" hreflang="ru" href="https://aiagentterminal.vercel.app/ru/ollama-multi-gpu/">
+<link rel="alternate" hreflang="x-default" href="https://aiagentterminal.vercel.app/ollama-multi-gpu/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Agent Terminal">
+<meta property="og:title" content="Ollama на нескольких видеокартах: память и скорость">
+<meta property="og:description" content="Как распределяется модель между видеокартами в Ollama, как выбрать видеокарты и как сравнить расход памяти и скорость на одной и нескольких картах.">
+<meta property="og:url" content="https://aiagentterminal.vercel.app/ru/ollama-multi-gpu/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://aiagentterminal.vercel.app/assets/og-ru.jpg">
+<meta property="og:image:secure_url" content="https://aiagentterminal.vercel.app/assets/og-ru.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Практические сценарии автоматизации для локального ИИ-агента">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ollama на нескольких видеокартах: память и скорость">
+<meta name="twitter:description" content="Как распределяется модель между видеокартами в Ollama, как выбрать видеокарты и как сравнить расход памяти и скорость на одной и нескольких картах.">
+<meta name="twitter:image" content="https://aiagentterminal.vercel.app/assets/og-ru.jpg">
+<meta name="twitter:image:alt" content="Практические сценарии автоматизации для локального ИИ-агента">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://aiagentterminal.vercel.app/#organization","name":"AI Agent Terminal","url":"https://aiagentterminal.vercel.app/","logo":"https://aiagentterminal.vercel.app/assets/favicon-192.png","sameAs":["https://github.com/Matros777/ai-agent-terminal","https://aiagentterminal.space/"]},{"@type":"WebSite","@id":"https://aiagentterminal.vercel.app/#website","name":"AI Agent Terminal","url":"https://aiagentterminal.vercel.app/","inLanguage":["en","ru"],"publisher":{"@id":"https://aiagentterminal.vercel.app/#organization"}},{"@type":"WebPage","@id":"https://aiagentterminal.vercel.app/ru/ollama-multi-gpu/#webpage","url":"https://aiagentterminal.vercel.app/ru/ollama-multi-gpu/","name":"Ollama на нескольких видеокартах: память и скорость","description":"Как распределяется модель между видеокартами в Ollama, как выбрать видеокарты и как сравнить расход памяти и скорость на одной и нескольких картах.","inLanguage":"ru","isPartOf":{"@id":"https://aiagentterminal.vercel.app/#website"},"dateModified":"2027-01-01"},{"@type":"TechArticle","@id":"https://aiagentterminal.vercel.app/ru/ollama-multi-gpu/#article","headline":"Как Ollama использует несколько видеокарт","description":"Как распределяется модель между видеокартами в Ollama, как выбрать видеокарты и как сравнить расход памяти и скорость на одной и нескольких картах.","inLanguage":"ru","dateModified":"2027-01-01","mainEntityOfPage":{"@id":"https://aiagentterminal.vercel.app/ru/ollama-multi-gpu/#webpage"},"author":{"@id":"https://aiagentterminal.vercel.app/#organization"},"publisher":{"@id":"https://aiagentterminal.vercel.app/#organization"},"image":"https://aiagentterminal.vercel.app/assets/og-ru.jpg"},{"@type":"BreadcrumbList","@id":"https://aiagentterminal.vercel.app/ru/ollama-multi-gpu/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://aiagentterminal.vercel.app/ru/"},{"@type":"ListItem","position":2,"name":"Руководства","item":"https://aiagentterminal.vercel.app/ru/#guides"},{"@type":"ListItem","position":3,"name":"Как Ollama использует несколько видеокарт","item":"https://aiagentterminal.vercel.app/ru/ollama-multi-gpu/"}]},{"@type":"WebPage","@id":"https://aiagentterminal.vercel.app/ru/ollama-multi-gpu/#webpage","url":"https://aiagentterminal.vercel.app/ru/ollama-multi-gpu/","name":"Ollama на нескольких видеокартах: память и скорость","description":"Как распределяется модель между видеокартами в Ollama, как выбрать видеокарты и как сравнить расход памяти и скорость на одной и нескольких картах.","inLanguage":"ru","isPartOf":{"@id":"https://aiagentterminal.vercel.app/#website"},"about":{"@id":"https://aiagentterminal.vercel.app/#software"},"dateModified":"2027-01-01","breadcrumb":{"@id":"https://aiagentterminal.vercel.app/ru/ollama-multi-gpu/#breadcrumb"}},{"@type":"SoftwareApplication","@id":"https://aiagentterminal.vercel.app/#software","name":"AI Agent Terminal","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","softwareVersion":"0.1.170","description":"Self-hosted AI agent in one Docker container that runs practical automation tasks with tools, MCP and skills.","url":"https://aiagentterminal.space/","license":"https://www.gnu.org/licenses/agpl-3.0.html","isAccessibleForFree":true,"publisher":{"@id":"https://aiagentterminal.vercel.app/#organization"}},{"@type":"FAQPage","@id":"https://aiagentterminal.vercel.app/ru/ollama-multi-gpu/#faq-schema","inLanguage":"ru","mainEntity":[{"@type":"Question","name":"Ollama сама задействует все карты?","acceptedAnswer":{"@type":"Answer","text":"Она использует видимые карты и кладёт слои в свободную память. Если модель помещается в одну карту, она обычно остаётся на одной; для распределения задайте OLLAMA_SCHED_SPREAD=1."}},{"@type":"Question","name":"Почему на двух картах медленнее, чем на одной?","acceptedAnswer":{"@type":"Answer","text":"Карты обмениваются данными между слоями, а шина PCIe медленнее памяти внутри одной карты. Разделение помогает, когда модель не влезает в одну карту."}},{"@type":"Question","name":"Как ограничить, какие карты видит Ollama?","acceptedAnswer":{"@type":"Answer","text":"Задайте CUDA_VISIBLE_DEVICES с нужными индексами или UUID, например CUDA_VISIBLE_DEVICES=0,1. Для службы переменную прописывают в её окружении и перезапускают службу."}},{"@type":"Question","name":"Хватит ли двух карт по 8 ГБ для модели на 14 ГБ?","acceptedAnswer":{"@type":"Answer","text":"Да, около 16 ГБ суммарной памяти за вычетом накладных расходов. Но скорость будет зависеть от распределения между GPU и CPU и от шины."}}]}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/display.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-lat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=20270101">
+<script src="/assets/app.js?v=20270101" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/ru/"><img src="/assets/logo-mark.png" width="36" height="36" alt=""><span>AI Agent <span class="brand-light">Terminal</span></span></a>
+    <nav class="desktop-nav" aria-label="Основная навигация"><a href="/ru/#examples">Примеры</a><a href="/ru/#guides">Руководства</a><a href="/ru/llm-api-cost/">Стоимость API</a><a href="https://aiagentterminal.space/ru/install/">Установка</a></nav>
+    <div class="header-actions">
+      <nav class="lang" aria-label="Язык"><a href="/ollama-multi-gpu/" lang="en" hreflang="en" aria-label="EN — English">EN</a><a href="/ru/ollama-multi-gpu/" lang="ru" hreflang="ru" aria-current="true" aria-label="RU — Русский">RU</a></nav>
+      <a class="header-gh" href="https://github.com/Matros777/ai-agent-terminal">GitHub<svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+    </div>
+  </div>
+  <nav class="mobile-nav wrap" aria-label="Мобильная навигация"><a href="/ru/#examples">Примеры</a><a href="/ru/#guides">Руководства</a><a href="/ru/llm-api-cost/">Стоимость API</a><a href="https://aiagentterminal.space/ru/install/">Установка</a></nav>
+</header>
+<main id="main" tabindex="-1">
+<section class="guide-hero">
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol>
+      <li><a href="/ru/">Главная</a></li>
+      <li><a href="/ru/#guides">Руководства</a></li>
+      <li aria-current="page">Ollama и несколько GPU</li>
+    </ol></nav>
+    <p class="eyebrow">Руководство / практический сценарий</p>
+    <h1>Как Ollama использует несколько видеокарт</h1>
+    <p class="lead">Как распределяется модель между видеокартами в Ollama, как выбрать видеокарты и как сравнить расход памяти и скорость на одной и нескольких картах.</p>
+  </div>
+</section>
+<div class="wrap guide-layout">
+  <aside class="toc"><nav aria-label="На этой странице"><p class="eyebrow">На этой странице</p><ol><li><a href="#how">Как Ollama использует несколько карт</a></li><li><a href="#check">Куда легли слои</a></li><li><a href="#choose">Какие карты видит Ollama</a></li><li><a href="#measure">Одна карта против двух</a></li><li><a href="#limits">Чего карты не исправляют</a></li></ol></nav></aside>
+  <article class="prose">
+<section id="how"><h2>Как Ollama использует несколько карт</h2>
+<p>Ollama загружает модель слоями. Если видно несколько видеокарт, он старается положить в видеопамять всё, что помещается, и распределяет слои по свободной памяти доступных карт. Когда модель целиком влезает в одну карту, растягивать её по всем обычно незачем — по умолчанию Ollama так и не делает.</p>
+<ul>
+<li><strong>Модель не влезает в одну карту.</strong> Слои делятся между картами; то, что не поместилось, остаётся в оперативной памяти и считается на процессоре.</li>
+<li><strong>Модель влезает в одну карту.</strong> Ollama использует одну карту, пока вы не заставите распределять слои переменной <code>OLLAMA_SCHED_SPREAD=1</code>.</li>
+<li><strong>Карты разного объёма.</strong> Слои распределяются по свободной памяти: карта на 24 ГБ получит больше слоёв, чем карта на 8 ГБ.</li>
+</ul>
+<div class="callout">Несколько карт редко дают кратный прирост скорости. Модель, которая уже помещается в одну карту, обычно быстрее именно на ней: при разделении добавляется обмен между картами через шину PCIe.</div>
+</section>
+
+<section id="check"><h2>Посмотреть, куда легли слои</h2>
+<p>На вопрос отвечают две команды: <code>ollama ps</code> после загрузки модели и <code>nvidia-smi</code> для памяти по картам.</p>
+<div class="code"><div class="code-bar"><span>bash</span><button type="button" class="copy" data-copy="code-ps" hidden aria-label="Скопировать команды">Copy</button></div><pre tabindex="0"><code id="code-ps"><span class="cmd">ollama</span> ps
+<span class="cmd">nvidia-smi</span> --query-gpu=index,name,memory.used,memory.total --format=csv</code></pre></div>
+<p>В <code>ollama ps</code> смотрите столбец PROCESSOR: значение вроде <code>100% GPU</code> значит, что модель целиком в видеопамяти. Разделённое значение, например <code>48%/52% CPU/GPU</code>, значит, что часть модели считается на процессоре — так бывает, когда карт вместе всё ещё не хватает. Во время запроса <code>nvidia-smi</code> показывает, сколько памяти занято на каждой карте.</p>
+<p>При загрузке модели командная строка тоже печатает распределение: сколько слоёв ушло на видеокарты, а сколько осталось на процессоре.</p>
+</section>
+
+<section id="choose"><h2>Выбрать, какие карты видит Ollama</h2>
+<p>Для карт NVIDIA набор видимых устройств задаёт стандартная переменная CUDA. Достаточно указать её перед запуском сервера:</p>
+<div class="code"><div class="code-bar"><span>bash</span><button type="button" class="copy" data-copy="code-vis" hidden aria-label="Скопировать команды">Copy</button></div><pre tabindex="0"><code id="code-vis"><span class="cmd">CUDA_VISIBLE_DEVICES</span>=0,1 ollama serve</code></pre></div>
+<p>Если Ollama работает как служба, переменная должна быть задана для службы, а не в вашем терминале. На машине с systemd:</p>
+<div class="code"><div class="code-bar"><span>bash</span><button type="button" class="copy" data-copy="code-systemd" hidden aria-label="Скопировать команды">Copy</button></div><pre tabindex="0"><code id="code-systemd"><span class="cmd">systemctl</span> edit ollama
+<span class="cmd"># </span>добавить в раздел [Service]:
+<span class="cmd"># </span>Environment="CUDA_VISIBLE_DEVICES=0,1"</code></pre></div>
+<p>Чтобы заставить распределять модель по всем видимым картам, даже если она помещается в одну:</p>
+<div class="code"><div class="code-bar"><span>bash</span><button type="button" class="copy" data-copy="code-spread" hidden aria-label="Скопировать команды">Copy</button></div><pre tabindex="0"><code id="code-spread"><span class="cmd">CUDA_VISIBLE_DEVICES</span>=0,1 OLLAMA_SCHED_SPREAD=1 ollama serve</code></pre></div>
+<p>Индексы карт — те, что печатает <code>nvidia-smi -L</code>; можно указать и UUID. После смены переменной перезапустите сервер и снова посмотрите <code>ollama ps</code>: уже загруженная модель остаётся на прежнем распределении, пока её не перезагрузить.</p>
+</section>
+
+<section id="measure"><h2>Сравните одну карту с двумя</h2>
+<p>Утилиты вендора показывают память, а не скорость. Скорость меряют на одной и той же модели и одном запросе, когда всё остальное зафиксировано:</p>
+<ol>
+<li>Возьмите одну модель и одну квантизацию, например 14B в Q4.</li>
+<li>Зафиксируйте размер контекста (<code>num_ctx</code>) в обоих запусках: большой контекст съедает память и снижает скорость.</li>
+<li>Запустите один и тот же запрос три раза — первый раз с холодной загрузкой, дальше на прогретой модели.</li>
+<li>Запишите: время загрузки, скорость генерации (токенов в секунду) и пиковую память по картам.</li>
+</ol>
+<div class="code"><div class="code-bar"><span>bash</span><button type="button" class="copy" data-copy="code-bench" hidden aria-label="Скопировать команды">Copy</button></div><pre tabindex="0"><code id="code-bench"><span class="cmd">ollama</span> run --verbose llama3.1:8b "Объясни в одном абзаце, что такое хеш-таблица."
+<span class="cmd">ollama</span> ps</code></pre></div>
+<p>Ключ <code>--verbose</code> печатает статистику после ответа: общую длительность, время загрузки и скорость генерации (токенов в секунду). Записывайте цифры в таблицу вроде этой:</p>
+<div class="table-wrap" role="region" aria-label="Шаблон таблицы для замеров конфигураций GPU" tabindex="0"><table><thead><tr><th scope="col">Конфигурация</th><th scope="col">Модель / квантизация</th><th scope="col">num_ctx</th><th scope="col">Загрузка, с</th><th scope="col">Генерация, ток/с</th><th scope="col">Память по картам</th></tr></thead><tbody>
+<tr><td>Только GPU 0</td><td>ваша модель</td><td>4096</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>GPU 0 + GPU 1</td><td>та же</td><td>4096</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<p>Для домашних сборок обычно верны два вывода: если модель помещается в одну карту, вторая почти ничего не меняет или делает медленнее; если модель не влезает в одну карту, две карты превращают непригодную модель в рабочую — даже когда скорость на токен невелика.</p>
+</section>
+
+<section id="limits"><h2>Чего несколько карт не исправляют</h2>
+<ul>
+<li>Две маленькие карты не становятся одной большой: контекст и модель всё равно должны помещаться в общую память.</li>
+<li>На картах вроде Intel + NVIDIA или в облачных сборках нужна правильная переменная для нужной карты; если неясно, какая выбрана, проверьте <code>CUDA_VISIBLE_DEVICES</code>.</li>
+<li>Разделение между процессором и видеокартой часто и есть главное узкое место: скорость ответа задаёт медленная часть, а не самая быстрая карта.</li>
+</ul>
+<p>Для майнинг-ферм на HiveOS и особенностей P106-100 есть отдельное руководство на основном сайте: <a href="https://aiagentterminal.space/ru/hiveos/">Ollama на HiveOS</a>. Чтобы после замеров подключить модель к агенту, почитайте руководство про LM Studio ниже.</p>
+</section>
+
+<div class="article-end"><p>Подключение сервера модели из Docker — отдельное руководство.</p><a class="button primary" href="/ru/lm-studio/">Руководство по LM Studio<svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </article>
+</div>
+<section class="section faq" id="faq" aria-labelledby="faq-title"><div class="wrap split"><div class="section-intro"><p class="eyebrow">Вопросы</p><h2 id="faq-title">Частые вопросы</h2><p>Остались вопросы? <a href="https://github.com/Matros777/ai-agent-terminal/issues">Спросите на GitHub</a>.</p></div><div class="faq-list"><details><summary><h3>Ollama сама задействует все карты?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>Она использует видимые карты и кладёт слои в свободную память. Если модель помещается в одну карту, она обычно остаётся на одной; для распределения задайте OLLAMA_SCHED_SPREAD=1.</p></div></details><details><summary><h3>Почему на двух картах медленнее, чем на одной?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>Карты обмениваются данными между слоями, а шина PCIe медленнее памяти внутри одной карты. Разделение помогает, когда модель не влезает в одну карту.</p></div></details><details><summary><h3>Как ограничить, какие карты видит Ollama?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>Задайте CUDA_VISIBLE_DEVICES с нужными индексами или UUID, например CUDA_VISIBLE_DEVICES=0,1. Для службы переменную прописывают в её окружении и перезапускают службу.</p></div></details><details><summary><h3>Хватит ли двух карт по 8 ГБ для модели на 14 ГБ?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>Да, около 16 ГБ суммарной памяти за вычетом накладных расходов. Но скорость будет зависеть от распределения между GPU и CPU и от шины.</p></div></details></div></div></section>
+<section class="section related" aria-labelledby="related-title"><div class="wrap">
+<h2 id="related-title">Другие руководства</h2>
+<ul class="guide-list compact"><li><a href="/ru/lm-studio/"><span><h3>LM Studio агент</h3><p>Локальный сервер на порту 1234, подключение из Docker через host.docker.internal и проверка вызова инструментов.</p></span><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li><li><a href="/ru/llm-api-cost/"><span><h3>Калькулятор стоимости токенов</h3><p>Цена вызова, задачи и месяца по входящим и исходящим токенам и способы сократить расход.</p></span><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li></ul>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-cta">
+      <p>Поручить рутину ИИ<br><em>на своих условиях.</em></p>
+      <a class="button primary" href="/ru/#examples">Смотреть примеры<svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/ru/"><img src="/assets/logo-mark.png" width="36" height="36" alt=""><span>AI Agent <span class="brand-light">Terminal</span></span></a>
+        <p>Практические сценарии автоматизации для локального ИИ-агента в одном Docker-контейнере.</p>
+      </div>
+      <nav aria-label="Руководства"><h2>Руководства</h2><ul><li><a href="/ru/docker-volume-backup/">Бэкап Docker volumes</a></li><li><a href="/ru/lm-studio/">LM Studio агент</a></li><li><a href="/ru/analyze-csv/">Анализ CSV нейросетью</a></li><li><a href="/ru/ai-code-documentation/">Документация кода нейросетью</a></li><li><a href="/ru/ollama-multi-gpu/">Ollama и несколько GPU</a></li><li><a href="/ru/llm-api-cost/">Калькулятор стоимости токенов</a></li></ul></nav>
+      <nav aria-label="Проект"><h2>Проект</h2><ul><li><a href="https://aiagentterminal.space/ru/install/">Установка (основной сайт)</a></li><li><a href="https://github.com/Matros777/ai-agent-terminal">GitHub</a></li><li><a href="https://github.com/Matros777/ai-agent-terminal/releases">Релизы</a></li><li><a href="https://github.com/Matros777/ai-agent-terminal/blob/main/LICENSE">Лицензия AGPL-3.0</a></li><li><a href="https://aiagentterminal.space/ru/">Основной сайт</a></li><li><a href="https://x402-ai-agent.space/">x402 AI Agent</a></li></ul></nav>
+      <nav aria-label="Язык"><h2>Язык</h2><ul><li><a href="/" lang="en" hreflang="en">English</a></li><li><a href="/ru/" lang="ru" hreflang="ru">Русский</a></li></ul></nav>
+    </div>
+    <div class="footer-bottom"><p>© 2026 AI Agent Terminal · AGPL-3.0</p><p>v0.1.170 · Без аналитики и файлов cookie.</p></div>
+  </div>
+</footer>
+<div class="sr-only" id="live-status" role="status" aria-live="polite"></div>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

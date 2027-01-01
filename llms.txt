@@ -1,27 +1,28 @@
 # AI Agent Terminal
 
-> Free, open-source (AGPL-3.0) self-hosted AI agent in one Docker container, with 37 built-in tools, MCP, Playwright, cron and Telegram.
+> Practical AI automation scenarios: files, tables, documentation, Docker backups, local model servers and API costs.
 
 ## English
 
-- [Self-Hosted AI Agent in Docker with Ollama — AI Agent Terminal](https://aiagentterminal.vercel.app/): Run a free, open-source AI agent in one Docker container. Connect Ollama or your own API, use 37 built-in tools, and get scheduled reports in Telegram.
-- [Install AI Agent Terminal: Windows, Mac, Linux, WSL 2](https://aiagentterminal.vercel.app/install/): Install AI Agent Terminal with Docker Compose on Windows, macOS and Linux, or use the Windows installer. Requirements, updates and common fixes.
-- [Ollama AI Agent in Docker: Setup for a 4 GB GPU or CPU](https://aiagentterminal.vercel.app/ollama/): Connect Ollama to a Docker AI agent through host.docker.internal. Choose a local model for a 4 GB GPU, CPU-only PC or remote server and fix connection errors.
-- [Scheduled AI Agent Reports to Telegram: Cron Setup Guide](https://aiagentterminal.vercel.app/cron/): Set up a private Telegram AI agent and automate daily reports with five-field cron. Works with Ollama or an OpenAI-compatible model, with examples.
-- [Local AI Coding Agent in Docker: Read, Patch, Test](https://aiagentterminal.vercel.app/coding/): Use Code mode as a self-hosted AI coding agent: read project files, make targeted patches, run tests and review Git changes with Ollama or your own API.
-- [Ollama on HiveOS with P106-100: Setup and nvtool Fix](https://aiagentterminal.vercel.app/hiveos/): Run Ollama on a HiveOS mining rig: clear the P106-100 overclock and nvtool memory lock, start the server in screen, and connect the agent over LAN.
-- [Local AI Agent vs Cloud Agent: Privacy, Cost, Control](https://aiagentterminal.vercel.app/vs-cloud/): Honest comparison of a local self-hosted AI agent and a cloud agent: where data lives, what it costs, what works offline, and the hybrid option.
+- [Automate Repetitive Tasks with AI: Practical Examples](https://aiagentterminal.vercel.app/): Turn routine work with files, tables and code into reusable AI tasks. Follow practical examples, copy prompts and check the results before automating.
+- [Backup and Restore Docker Volumes: Move Data to a New PC](https://aiagentterminal.vercel.app/docker-volume-backup/): Archive the Docker Compose volumes aat-data, aat-workspace and aat-generated, restore them on a new computer and verify chats, keys and files.
+- [LM Studio AI Agent: Connect the Local Server to Docker](https://aiagentterminal.vercel.app/lm-studio/): Start the LM Studio local server on port 1234 and connect it from a Docker container with host.docker.internal; includes tool-calling checks and error fixes.
+- [Analyze a CSV File with AI: Clean Data and Build a Report](https://aiagentterminal.vercel.app/analyze-csv/): Inspect a messy orders export, clean a copy with a Python script the agent writes and produce a repeatable summary report.
+- [Generate Documentation from Code with AI: README and Guide](https://aiagentterminal.vercel.app/ai-code-documentation/): Build a module map, a README and a setup guide from real code, then check every command against the sources.
+- [Ollama Multiple GPUs: Memory Use and Performance Tests](https://aiagentterminal.vercel.app/ollama-multi-gpu/): How Ollama spreads layers across graphics cards, how to pick GPUs with CUDA_VISIBLE_DEVICES and how to measure the difference.
+- [LLM API Pricing Calculator and Ways to Cut Token Usage](https://aiagentterminal.vercel.app/llm-api-cost/): Estimate the cost of a call, a task and a month from input and output tokens, and cut usage with fewer tools, shorter history and scripts.
 
 ## Русский
 
-- [Локальный ИИ-агент в Docker с Ollama — AI Agent Terminal](https://aiagentterminal.vercel.app/ru/): Бесплатный ИИ-агент с открытым кодом в одном Docker-контейнере. Подключите Ollama или свой API: 37 встроенных инструментов, браузер и отчёты в Telegram.
-- [Установка ИИ-агента на Windows, Mac, Linux и WSL 2](https://aiagentterminal.vercel.app/ru/install/): Установите AI Agent Terminal через Docker Compose на Windows, macOS и Linux или запустите установщик для Windows. Требования, обновления и решение ошибок.
-- [ИИ-агент Ollama в Docker: настройка без мощной видеокарты](https://aiagentterminal.vercel.app/ru/ollama/): Как подключить Ollama к ИИ-агенту в Docker через host.docker.internal. Выбор локальной нейросети для видеокарты 4 ГБ, ПК без GPU и удалённого сервера.
-- [ИИ-агент по расписанию: автоматические отчёты в Telegram](https://aiagentterminal.vercel.app/ru/cron/): Настройте личного ИИ-агента в Telegram и автоматические отчёты по cron. Примеры задач для Ollama и других моделей, часовые пояса и ограничения доступа.
-- [Локальный ИИ-агент для программирования в Docker](https://aiagentterminal.vercel.app/ru/coding/): ИИ-агент для кодинга в Docker: читает файлы проекта, вносит точечные правки, запускает тесты и показывает изменения Git. Работает с Ollama и своим API.
-- [Ollama на HiveOS с P106-100: установка и сброс nvtool](https://aiagentterminal.vercel.app/ru/hiveos/): Запуск Ollama на майнинг-ферме HiveOS: сброс разгона P106-100 и фиксации памяти nvtool, запуск через screen и подключение ИИ-агента по локальной сети.
-- [Локальный ИИ-агент или облачный агент: что выбрать](https://aiagentterminal.vercel.app/ru/vs-cloud/): Честное сравнение локального и облачного ИИ-агента: где хранятся данные, сколько стоит, что работает без интернета, и гибридный вариант.
+- [Автоматизация рутинных задач с помощью ИИ: примеры](https://aiagentterminal.vercel.app/ru/): Практические примеры: разложить файлы по папкам, обработать таблицу, описать проект и сохранить удачный сценарий для повторного запуска.
+- [Как перенести Docker на другой компьютер и сохранить данные](https://aiagentterminal.vercel.app/ru/docker-volume-backup/): Бэкап томов Docker Compose, восстановление на новом компьютере и проверка истории чатов, файлов и настроек.
+- [LM Studio агент: подключение локального сервера к Docker](https://aiagentterminal.vercel.app/ru/lm-studio/): Запуск локального сервера LM Studio, подключение из Docker и проверка, что модель вызывает инструменты.
+- [Нейросеть для анализа таблиц: обработка CSV и отчёт](https://aiagentterminal.vercel.app/ru/analyze-csv/): Проверка выгрузки, очистка копии скриптом и сводный отчёт, который повторяется на новых данных.
+- [Документация кода с помощью нейросети: README и описание](https://aiagentterminal.vercel.app/ru/ai-code-documentation/): Карта модулей, README и инструкция запуска по реальному коду и проверка выдуманных команд.
+- [Ollama на нескольких видеокартах: память и скорость](https://aiagentterminal.vercel.app/ru/ollama-multi-gpu/): Распределение слоёв между картами, выбор GPU и замеры скорости на одной и двух картах.
+- [Калькулятор стоимости токенов LLM и снижение расходов](https://aiagentterminal.vercel.app/ru/llm-api-cost/): Цена вызова, задачи и месяца по входящим и исходящим токенам и способы сократить расход.
 
 ## Source
 
 - [GitHub](https://github.com/Matros777/ai-agent-terminal)
+- [Official site](https://aiagentterminal.space/)

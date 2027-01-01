@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="yandex-verification" content="f9a4da86b57d22e4">
+<meta name="google-site-verification" content="oKhuTw3lmnser1nHF2ng8H0zmpjZRAQXAAU7uoxns_s">
+<title>Калькулятор стоимости токенов LLM и снижение расходов</title>
+<meta name="description" content="Рассчитайте месячные расходы на API по входящим и исходящим токенам, числу шагов и запусков. Узнайте, какие части задачи расходуют больше всего токенов.">
+<meta name="theme-color" content="#11120f">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://aiagentterminal.vercel.app/ru/llm-api-cost/">
+<link rel="alternate" hreflang="en" href="https://aiagentterminal.vercel.app/llm-api-cost/">
+<link rel="alternate" hreflang="ru" href="https://aiagentterminal.vercel.app/ru/llm-api-cost/">
+<link rel="alternate" hreflang="x-default" href="https://aiagentterminal.vercel.app/llm-api-cost/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Agent Terminal">
+<meta property="og:title" content="Калькулятор стоимости токенов LLM и снижение расходов">
+<meta property="og:description" content="Рассчитайте месячные расходы на API по входящим и исходящим токенам, числу шагов и запусков. Узнайте, какие части задачи расходуют больше всего токенов.">
+<meta property="og:url" content="https://aiagentterminal.vercel.app/ru/llm-api-cost/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://aiagentterminal.vercel.app/assets/og-ru.jpg">
+<meta property="og:image:secure_url" content="https://aiagentterminal.vercel.app/assets/og-ru.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Практические сценарии автоматизации для локального ИИ-агента">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Калькулятор стоимости токенов LLM и снижение расходов">
+<meta name="twitter:description" content="Рассчитайте месячные расходы на API по входящим и исходящим токенам, числу шагов и запусков. Узнайте, какие части задачи расходуют больше всего токенов.">
+<meta name="twitter:image" content="https://aiagentterminal.vercel.app/assets/og-ru.jpg">
+<meta name="twitter:image:alt" content="Практические сценарии автоматизации для локального ИИ-агента">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://aiagentterminal.vercel.app/#organization","name":"AI Agent Terminal","url":"https://aiagentterminal.vercel.app/","logo":"https://aiagentterminal.vercel.app/assets/favicon-192.png","sameAs":["https://github.com/Matros777/ai-agent-terminal","https://aiagentterminal.space/"]},{"@type":"WebSite","@id":"https://aiagentterminal.vercel.app/#website","name":"AI Agent Terminal","url":"https://aiagentterminal.vercel.app/","inLanguage":["en","ru"],"publisher":{"@id":"https://aiagentterminal.vercel.app/#organization"}},{"@type":"WebPage","@id":"https://aiagentterminal.vercel.app/ru/llm-api-cost/#webpage","url":"https://aiagentterminal.vercel.app/ru/llm-api-cost/","name":"Калькулятор стоимости токенов LLM и снижение расходов","description":"Рассчитайте месячные расходы на API по входящим и исходящим токенам, числу шагов и запусков. Узнайте, какие части задачи расходуют больше всего токенов.","inLanguage":"ru","isPartOf":{"@id":"https://aiagentterminal.vercel.app/#website"},"dateModified":"2027-01-01"},{"@type":"TechArticle","@id":"https://aiagentterminal.vercel.app/ru/llm-api-cost/#article","headline":"Как рассчитать стоимость токенов LLM и уменьшить их расход","description":"Рассчитайте месячные расходы на API по входящим и исходящим токенам, числу шагов и запусков. Узнайте, какие части задачи расходуют больше всего токенов.","inLanguage":"ru","dateModified":"2027-01-01","mainEntityOfPage":{"@id":"https://aiagentterminal.vercel.app/ru/llm-api-cost/#webpage"},"author":{"@id":"https://aiagentterminal.vercel.app/#organization"},"publisher":{"@id":"https://aiagentterminal.vercel.app/#organization"},"image":"https://aiagentterminal.vercel.app/assets/og-ru.jpg"},{"@type":"BreadcrumbList","@id":"https://aiagentterminal.vercel.app/ru/llm-api-cost/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://aiagentterminal.vercel.app/ru/"},{"@type":"ListItem","position":2,"name":"Руководства","item":"https://aiagentterminal.vercel.app/ru/#guides"},{"@type":"ListItem","position":3,"name":"Как рассчитать стоимость токенов LLM и уменьшить их расход","item":"https://aiagentterminal.vercel.app/ru/llm-api-cost/"}]},{"@type":"WebPage","@id":"https://aiagentterminal.vercel.app/ru/llm-api-cost/#webpage","url":"https://aiagentterminal.vercel.app/ru/llm-api-cost/","name":"Калькулятор стоимости токенов LLM и снижение расходов","description":"Рассчитайте месячные расходы на API по входящим и исходящим токенам, числу шагов и запусков. Узнайте, какие части задачи расходуют больше всего токенов.","inLanguage":"ru","isPartOf":{"@id":"https://aiagentterminal.vercel.app/#website"},"about":{"@id":"https://aiagentterminal.vercel.app/#software"},"dateModified":"2027-01-01","breadcrumb":{"@id":"https://aiagentterminal.vercel.app/ru/llm-api-cost/#breadcrumb"}},{"@type":"SoftwareApplication","@id":"https://aiagentterminal.vercel.app/#software","name":"AI Agent Terminal","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","softwareVersion":"0.1.170","description":"Self-hosted AI agent in one Docker container that runs practical automation tasks with tools, MCP and skills.","url":"https://aiagentterminal.space/","license":"https://www.gnu.org/licenses/agpl-3.0.html","isAccessibleForFree":true,"publisher":{"@id":"https://aiagentterminal.vercel.app/#organization"}},{"@type":"FAQPage","@id":"https://aiagentterminal.vercel.app/ru/llm-api-cost/#faq-schema","inLanguage":"ru","mainEntity":[{"@type":"Question","name":"Цены актуальные?","acceptedAnswer":{"@type":"Answer","text":"Нет. Числа в примере только для иллюстрации. Провайдеры меняют цены и названия; берите цену за миллион входных и исходящих токенов со страницы цен вашего провайдера."}},{"@type":"Question","name":"Кэш или повторные запросы стоят дешевле?","acceptedAnswer":{"@type":"Answer","text":"Некоторые провайдеры дают кэширование и берут меньше за повторяющуюся часть. Смотрите условия провайдера; калькулятор выше считает по обычным ценам за токен."}},{"@type":"Question","name":"Почему вызов агента больше моего вопроса?","acceptedAnswer":{"@type":"Answer","text":"Потому что с каждым шагом отправляются системный запрос, описания инструментов и история чата. Задача из десяти шагов десять раз отправляет растущую историю."}},{"@type":"Question","name":"Есть ли в приложении ограничение бюджета?","acceptedAnswer":{"@type":"Answer","text":"Нет. Расходом управляют настройки аккаунта провайдера и привычки из статьи: меньше инструментов, короче история, скрипты для повторяющейся работы."}}]}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/display.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-lat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=20270101">
+<script src="/assets/app.js?v=20270101" defer></script>
+<script src="/assets/calc.js?v=20270101" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/ru/"><img src="/assets/logo-mark.png" width="36" height="36" alt=""><span>AI Agent <span class="brand-light">Terminal</span></span></a>
+    <nav class="desktop-nav" aria-label="Основная навигация"><a href="/ru/#examples">Примеры</a><a href="/ru/#guides">Руководства</a><a href="/ru/llm-api-cost/">Стоимость API</a><a href="https://aiagentterminal.space/ru/install/">Установка</a></nav>
+    <div class="header-actions">
+      <nav class="lang" aria-label="Язык"><a href="/llm-api-cost/" lang="en" hreflang="en" aria-label="EN — English">EN</a><a href="/ru/llm-api-cost/" lang="ru" hreflang="ru" aria-current="true" aria-label="RU — Русский">RU</a></nav>
+      <a class="header-gh" href="https://github.com/Matros777/ai-agent-terminal">GitHub<svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+    </div>
+  </div>
+  <nav class="mobile-nav wrap" aria-label="Мобильная навигация"><a href="/ru/#examples">Примеры</a><a href="/ru/#guides">Руководства</a><a href="/ru/llm-api-cost/">Стоимость API</a><a href="https://aiagentterminal.space/ru/install/">Установка</a></nav>
+</header>
+<main id="main" tabindex="-1">
+<section class="guide-hero">
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol>
+      <li><a href="/ru/">Главная</a></li>
+      <li><a href="/ru/#guides">Руководства</a></li>
+      <li aria-current="page">Калькулятор стоимости токенов</li>
+    </ol></nav>
+    <p class="eyebrow">Руководство / практический сценарий</p>
+    <h1>Как рассчитать стоимость токенов LLM и уменьшить их расход</h1>
+    <p class="lead">Рассчитайте месячные расходы на API по входящим и исходящим токенам, числу шагов и запусков. Узнайте, какие части задачи расходуют больше всего токенов.</p>
+  </div>
+</section>
+<div class="wrap guide-layout">
+  <aside class="toc"><nav aria-label="На этой странице"><p class="eyebrow">На этой странице</p><ol><li><a href="#formula">Формула и пример расчёта</a></li><li><a href="#calculator">Калькулятор</a></li><li><a href="#tokens">Откуда берутся токены</a></li><li><a href="#reduce">Как уменьшить расход</a></li><li><a href="#month">Бюджет на месяц</a></li></ol></nav></aside>
+  <article class="prose">
+<section id="formula"><h2>Формула стоимости одного вызова</h2>
+<p>Провайдеры считают два направления отдельно: токены, которые вы отправили (входные), и токены, которые модель написала в ответ (исходящие). Исходящие обычно стоят в несколько раз дороже, поэтому длинный ответ — не бесплатный.</p>
+<div class="code"><div class="code-bar"><span>формула</span><button type="button" class="copy" data-copy="code-formula" hidden aria-label="Скопировать формулу">Copy</button></div><pre tabindex="0"><code id="code-formula">цена вызова = входные токены  / 1 000 000 * цена за 1M входа
+             + исходящие токены / 1 000 000 * цена за 1M выхода
+
+цена задачи  = цена вызова * число вызовов на задачу
+цена месяца  = цена задачи * число задач в месяц</code></pre></div>
+<h3>Пример расчёта</h3>
+<p>Допустим, задача отправляет 8 000 входных токенов и получает 500 исходящих за вызов, при условных ценах 1.00 за миллион входных токенов и 3.00 за миллион исходящих:</p>
+<ul>
+<li>вход: 8 000 / 1 000 000 × 1.00 = <strong>0.008</strong></li>
+<li>выход: 500 / 1 000 000 × 3.00 = <strong>0.0015</strong></li>
+<li>один вызов: <strong>0.0095</strong></li>
+<li>задача из 10 вызовов: <strong>0.095</strong></li>
+<li>100 задач в месяц: <strong>9.50</strong></li>
+</ul>
+<p>Цены здесь условные, это не тариф. Возьмите настоящие цифры со страницы цен вашего провайдера и подставьте ниже.</p>
+</section>
+
+<section id="calculator"><h2>Калькулятор</h2>
+<p>Укажите токены на вызов, цены за миллион токенов, число вызовов на задачу и задач в месяц. Расчёт идёт в браузере, ничего никуда не отправляется.</p>
+<form class="calc" id="llm-calc" novalidate>
+  <div class="calc-grid">
+    <label class="calc-field">Входных токенов на вызов
+      <input type="number" id="calcIn" name="calcIn" min="0" step="100" value="8000" inputmode="numeric"></label>
+    <label class="calc-field">Исходящих токенов на вызов
+      <input type="number" id="calcOut" name="calcOut" min="0" step="50" value="500" inputmode="numeric"></label>
+    <label class="calc-field">Цена за 1M входных токенов
+      <input type="number" id="calcInPrice" name="calcInPrice" min="0" step="0.01" value="1.00" inputmode="decimal"></label>
+    <label class="calc-field">Цена за 1M исходящих токенов
+      <input type="number" id="calcOutPrice" name="calcOutPrice" min="0" step="0.01" value="3.00" inputmode="decimal"></label>
+    <label class="calc-field">Вызовов на задачу
+      <input type="number" id="calcCalls" name="calcCalls" min="0" step="1" value="10" inputmode="numeric"></label>
+    <label class="calc-field">Задач в месяц
+      <input type="number" id="calcTasks" name="calcTasks" min="0" step="1" value="100" inputmode="numeric"></label>
+  </div>
+  <div class="calc-out" aria-live="polite">
+    <p>Один вызов: <strong id="calcCall">—</strong></p>
+    <p>Одна задача: <strong id="calcTask">—</strong></p>
+    <p>За месяц: <strong id="calcMonth">—</strong></p>
+  </div>
+  <p class="calc-note">Суммы в той же валюте, что и введённые цены. Значения по умолчанию совпадают с примером выше.</p>
+</form>
+</section>
+
+<section id="tokens"><h2>Откуда берутся токены</h2>
+<p>У агента на вход идёт не один вопрос. На каждом шаге отправляется целый пакет, и каждая повторная попытка добавляет ещё один. Обычно пакет состоит из частей:</p>
+<div class="table-wrap" role="region" aria-label="Из чего складываются входные токены задачи" tabindex="0"><table><thead><tr><th scope="col">Часть</th><th scope="col">Что содержит</th><th scope="col">Как растёт</th></tr></thead><tbody>
+<tr><td>Системный запрос</td><td>Инструкции, правила, заметки о безопасности</td><td>Фиксирован на вызов, считается каждый раз</td></tr>
+<tr><td>Описания инструментов</td><td>Имена, параметры и справка включённых инструментов</td><td>С числом включённых инструментов</td></tr>
+<tr><td>История чата</td><td>Последние сообщения, которые видит модель</td><td>С каждым шагом задачи</td></tr>
+<tr><td>Результаты инструментов</td><td>Содержимое файлов, вывод команд, текст страниц</td><td>С большими файлами и длинными логами</td></tr>
+<tr><td>Повторные попытки</td><td>Тот же запрос заново после ошибки</td><td>С каждым неудачным шагом</td></tr>
+</tbody></table></div>
+<p>Задача из десяти шагов десять раз пересылает историю: входные токены растут на каждом шаге, а исходящие с одного шага невелики. Поэтому цена задачи определяется входом, а не длиной финального ответа.</p>
+</section>
+
+<section id="reduce"><h2>Как уменьшить расход токенов</h2>
+<ul>
+<li><strong>Отключите ненужные инструменты.</strong> Каждый включённый инструмент добавляет описание в каждый вызов. Если для задачи не нужны браузер или календарь — выключите их на этот чат.</li>
+<li><strong>Ограничьте контекст диалога.</strong> Отправлять 50 сообщений истории дороже, чем последние пять, которые нужны для задачи.</li>
+<li><strong>Используйте скрипт для повторяющейся работы.</strong> Если одна и та же конвертация идёт каждую неделю на новых файлах, напишите скрипт один раз и запускайте — не вызывайте модель на одинаковых шагах.</li>
+<li><strong>Просите короткие ответы.</strong> Сводка на 5 строк вместо 50 дешевле и её легче проверить.</li>
+<li><strong>Чистите логи перед отправкой.</strong> Лог сборки на 2000 строк часто заменяется последними 50 строками вокруг ошибки.</li>
+<li><strong>Выбирайте модель под задачу.</strong> Для переименований и сводок достаточно маленькой дешёвой модели; большую держите для сложных рассуждений.</li>
+</ul>
+<div class="callout">Встроенного ограничения бюджета для облачного провайдера в AI Agent Terminal нет. Расходом управляют эти привычки плюс панель и лимиты самого провайдера — загляните туда после первой недели работы.</div>
+</section>
+
+<section id="month"><h2>Бюджет на месяц на одной странице</h2>
+<ol>
+<li>Выпишите три задачи, которые вы действительно запускаете часто.</li>
+<li>Сделайте каждую по одному разу и посмотрите, сколько токенов показал интерфейс за запуск.</li>
+<li>Подставьте числа в калькулятор выше с ценами провайдера.</li>
+<li>Умножьте на то, как часто планируете запускать. Это ваш месячный потолок, а не догадка.</li>
+<li>Пересчитайте после смены модели или числа инструментов — оба фактора сильно меняют цифру.</li>
+</ol>
+<p>Если месячная сумма меньше подписки, которую вы уже платите, вопрос решается арифметикой, а не мнениями.</p>
+</section>
+
+<div class="article-end"><p>Локальная модель не тратит токенов вовсе.</p><a class="button primary" href="/ru/lm-studio/">Подключить LM Studio<svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </article>
+</div>
+<section class="section faq" id="faq" aria-labelledby="faq-title"><div class="wrap split"><div class="section-intro"><p class="eyebrow">Вопросы</p><h2 id="faq-title">Частые вопросы</h2><p>Остались вопросы? <a href="https://github.com/Matros777/ai-agent-terminal/issues">Спросите на GitHub</a>.</p></div><div class="faq-list"><details><summary><h3>Цены актуальные?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>Нет. Числа в примере только для иллюстрации. Провайдеры меняют цены и названия; берите цену за миллион входных и исходящих токенов со страницы цен вашего провайдера.</p></div></details><details><summary><h3>Кэш или повторные запросы стоят дешевле?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>Некоторые провайдеры дают кэширование и берут меньше за повторяющуюся часть. Смотрите условия провайдера; калькулятор выше считает по обычным ценам за токен.</p></div></details><details><summary><h3>Почему вызов агента больше моего вопроса?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>Потому что с каждым шагом отправляются системный запрос, описания инструментов и история чата. Задача из десяти шагов десять раз отправляет растущую историю.</p></div></details><details><summary><h3>Есть ли в приложении ограничение бюджета?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>Нет. Расходом управляют настройки аккаунта провайдера и привычки из статьи: меньше инструментов, короче история, скрипты для повторяющейся работы.</p></div></details></div></div></section>
+<section class="section related" aria-labelledby="related-title"><div class="wrap">
+<h2 id="related-title">Другие руководства</h2>
+<ul class="guide-list compact"><li><a href="/ru/lm-studio/"><span><h3>LM Studio агент</h3><p>Локальный сервер на порту 1234, подключение из Docker через host.docker.internal и проверка вызова инструментов.</p></span><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li><li><a href="/ru/ollama-multi-gpu/"><span><h3>Ollama и несколько GPU</h3><p>Как слои делятся между картами, как выбрать видеокарты через CUDA_VISIBLE_DEVICES и как измерить разницу.</p></span><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li></ul>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-cta">
+      <p>Поручить рутину ИИ<br><em>на своих условиях.</em></p>
+      <a class="button primary" href="/ru/#examples">Смотреть примеры<svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/ru/"><img src="/assets/logo-mark.png" width="36" height="36" alt=""><span>AI Agent <span class="brand-light">Terminal</span></span></a>
+        <p>Практические сценарии автоматизации для локального ИИ-агента в одном Docker-контейнере.</p>
+      </div>
+      <nav aria-label="Руководства"><h2>Руководства</h2><ul><li><a href="/ru/docker-volume-backup/">Бэкап Docker volumes</a></li><li><a href="/ru/lm-studio/">LM Studio агент</a></li><li><a href="/ru/analyze-csv/">Анализ CSV нейросетью</a></li><li><a href="/ru/ai-code-documentation/">Документация кода нейросетью</a></li><li><a href="/ru/ollama-multi-gpu/">Ollama и несколько GPU</a></li><li><a href="/ru/llm-api-cost/">Калькулятор стоимости токенов</a></li></ul></nav>
+      <nav aria-label="Проект"><h2>Проект</h2><ul><li><a href="https://aiagentterminal.space/ru/install/">Установка (основной сайт)</a></li><li><a href="https://github.com/Matros777/ai-agent-terminal">GitHub</a></li><li><a href="https://github.com/Matros777/ai-agent-terminal/releases">Релизы</a></li><li><a href="https://github.com/Matros777/ai-agent-terminal/blob/main/LICENSE">Лицензия AGPL-3.0</a></li><li><a href="https://aiagentterminal.space/ru/">Основной сайт</a></li><li><a href="https://x402-ai-agent.space/">x402 AI Agent</a></li></ul></nav>
+      <nav aria-label="Язык"><h2>Язык</h2><ul><li><a href="/" lang="en" hreflang="en">English</a></li><li><a href="/ru/" lang="ru" hreflang="ru">Русский</a></li></ul></nav>
+    </div>
+    <div class="footer-bottom"><p>© 2026 AI Agent Terminal · AGPL-3.0</p><p>v0.1.170 · Без аналитики и файлов cookie.</p></div>
+  </div>
+</footer>
+<div class="sr-only" id="live-status" role="status" aria-live="polite"></div>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

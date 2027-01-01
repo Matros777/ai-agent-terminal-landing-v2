@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="yandex-verification" content="f9a4da86b57d22e4">
 <meta name="google-site-verification" content="oKhuTw3lmnser1nHF2ng8H0zmpjZRAQXAAU7uoxns_s">
-<title>Локальный ИИ-агент в Docker с Ollama — AI Agent Terminal</title>
-<meta name="description" content="Бесплатный ИИ-агент с открытым кодом в одном Docker-контейнере. Подключите Ollama или свой API: 37 встроенных инструментов, браузер и отчёты в Telegram.">
+<title>Автоматизация рутинных задач с помощью ИИ: примеры</title>
+<meta name="description" content="Практические примеры: разложить файлы по папкам, обработать таблицу, описать проект и сохранить удачный сценарий для повторного запуска.">
 <meta name="theme-color" content="#11120f">
 <meta name="color-scheme" content="dark">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -16,8 +16,8 @@
 <link rel="alternate" hreflang="x-default" href="https://aiagentterminal.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AI Agent Terminal">
-<meta property="og:title" content="Локальный ИИ-агент в Docker с Ollama — AI Agent Terminal">
-<meta property="og:description" content="Бесплатный ИИ-агент с открытым кодом в одном Docker-контейнере. Подключите Ollama или свой API: 37 встроенных инструментов, браузер и отчёты в Telegram.">
+<meta property="og:title" content="Автоматизация рутинных задач с помощью ИИ: примеры">
+<meta property="og:description" content="Практические примеры: разложить файлы по папкам, обработать таблицу, описать проект и сохранить удачный сценарий для повторного запуска.">
 <meta property="og:url" content="https://aiagentterminal.vercel.app/ru/">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:locale:alternate" content="en_US">
@@ -26,258 +26,147 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="AI Agent Terminal — локальный ИИ-агент в одном Docker-контейнере">
+<meta property="og:image:alt" content="Практические сценарии автоматизации для локального ИИ-агента">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Локальный ИИ-агент в Docker с Ollama — AI Agent Terminal">
-<meta name="twitter:description" content="Бесплатный ИИ-агент с открытым кодом в одном Docker-контейнере. Подключите Ollama или свой API: 37 встроенных инструментов, браузер и отчёты в Telegram.">
+<meta name="twitter:title" content="Автоматизация рутинных задач с помощью ИИ: примеры">
+<meta name="twitter:description" content="Практические примеры: разложить файлы по папкам, обработать таблицу, описать проект и сохранить удачный сценарий для повторного запуска.">
 <meta name="twitter:image" content="https://aiagentterminal.vercel.app/assets/og-ru.jpg">
-<meta name="twitter:image:alt" content="AI Agent Terminal — локальный ИИ-агент в одном Docker-контейнере">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://aiagentterminal.vercel.app/#organization","name":"AI Agent Terminal","url":"https://aiagentterminal.vercel.app/","logo":"https://aiagentterminal.vercel.app/assets/favicon-192.png","sameAs":["https://github.com/Matros777/ai-agent-terminal"]},{"@type":"WebSite","@id":"https://aiagentterminal.vercel.app/#website","name":"AI Agent Terminal","url":"https://aiagentterminal.vercel.app/","inLanguage":["en","ru"],"publisher":{"@id":"https://aiagentterminal.vercel.app/#organization"}},{"@type":"SoftwareApplication","@id":"https://aiagentterminal.vercel.app/#software","name":"AI Agent Terminal","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","softwareVersion":"0.1.159","description":"Бесплатный ИИ-агент с открытым кодом в одном Docker-контейнере. Подключите Ollama или свой API: 37 встроенных инструментов, браузер и отчёты в Telegram.","url":"https://aiagentterminal.vercel.app/ru/","downloadUrl":"https://github.com/Matros777/ai-agent-terminal/releases/latest","license":"https://www.gnu.org/licenses/agpl-3.0.html","isAccessibleForFree":true,"inLanguage":["en","ru"],"image":"https://aiagentterminal.vercel.app/assets/og-ru.jpg","screenshot":"https://aiagentterminal.vercel.app/assets/interface-2-1600.webp","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://aiagentterminal.vercel.app/#organization"}},{"@type":"WebPage","@id":"https://aiagentterminal.vercel.app/ru/#webpage","url":"https://aiagentterminal.vercel.app/ru/","name":"Локальный ИИ-агент в Docker с Ollama — AI Agent Terminal","description":"Бесплатный ИИ-агент с открытым кодом в одном Docker-контейнере. Подключите Ollama или свой API: 37 встроенных инструментов, браузер и отчёты в Telegram.","inLanguage":"ru","isPartOf":{"@id":"https://aiagentterminal.vercel.app/#website"},"about":{"@id":"https://aiagentterminal.vercel.app/#software"},"dateModified":"2026-12-30"},{"@type":"FAQPage","@id":"https://aiagentterminal.vercel.app/ru/#faq-schema","inLanguage":"ru","mainEntity":[{"@type":"Question","name":"AI Agent Terminal действительно бесплатный?","acceptedAnswer":{"@type":"Answer","text":"Да. Программа бесплатная, исходный код открыт под лицензией AGPL-3.0, подписки нет. Если вы подключите платную облачную модель, её провайдер может брать плату за API. Для локальной модели через Ollama, LM Studio или vLLM облачный ключ не нужен."}},{"@type":"Question","name":"Чем локальный ИИ-агент отличается от чат-бота?","acceptedAnswer":{"@type":"Answer","text":"Чат-бот в основном отвечает текстом. AI Agent Terminal ещё и выполняет действия: читает и редактирует файлы, запускает команды в терминале, ищет информацию в интернете, работает с браузером и сохраняет результат. Вы описываете задачу обычными словами, а агент сам выбирает инструменты."}},{"@type":"Question","name":"Какие данные покидают мой компьютер?","acceptedAnswer":{"@type":"Answer","text":"Чаты, память, ключи и созданные файлы хранятся на вашем компьютере, а само приложение не собирает телеметрию. Запросы получает выбранный вами провайдер модели. Если модель облачная, эти запросы уходят её провайдеру. Поиск в интернете, Telegram и внешние MCP-серверы тоже обращаются к сети, когда вы ими пользуетесь."}},{"@type":"Question","name":"Можно ли запустить агента без видеокарты?","acceptedAnswer":{"@type":"Answer","text":"Да. Ollama может запускать модели на процессоре, но медленнее, чем на видеокарте. Можно также подключить облачный API. Проект проверяли на старом ноутбуке с 2,2 ГБ ОЗУ: агент работал с облачной моделью, хотя локальная модель на этом ноутбуке не запускалась."}},{"@type":"Question","name":"Обязательно использовать все 37 инструментов?","acceptedAnswer":{"@type":"Answer","text":"Нет. Ненужные инструменты отключаются в разделе Settings → Tools. Так промпт становится короче, и небольшим моделям проще выбрать подходящий инструмент. Некоторым инструментам нужны дополнительные ключи: например, поиску Exa требуется ключ Exa."}},{"@type":"Question","name":"Как агент работает с длинной перепиской?","acceptedAnswer":{"@type":"Answer","text":"В настройках контекста диалога вы выбираете, сколько последних сообщений получает модель. Старые сообщения остаются в базе данных, и агент может найти их инструментом chat_history."}},{"@type":"Question","name":"Можно ли установить агента на сервер?","acceptedAnswer":{"@type":"Answer","text":"Да, на Linux-сервере с Docker и Docker Compose. Не открывайте незащищённый экземпляр посторонним. Docker Compose публикует порт 8020 на хосте, поэтому ограничьте доступ межсетевым экраном или частной сетью и при необходимости включите дополнительную авторизацию."}}]}]}</script>
+<meta name="twitter:image:alt" content="Практические сценарии автоматизации для локального ИИ-агента">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://aiagentterminal.vercel.app/#organization","name":"AI Agent Terminal","url":"https://aiagentterminal.vercel.app/","logo":"https://aiagentterminal.vercel.app/assets/favicon-192.png","sameAs":["https://github.com/Matros777/ai-agent-terminal","https://aiagentterminal.space/"]},{"@type":"WebSite","@id":"https://aiagentterminal.vercel.app/#website","name":"AI Agent Terminal","url":"https://aiagentterminal.vercel.app/","inLanguage":["en","ru"],"publisher":{"@id":"https://aiagentterminal.vercel.app/#organization"}},{"@type":"WebPage","@id":"https://aiagentterminal.vercel.app/ru/#webpage","url":"https://aiagentterminal.vercel.app/ru/","name":"Автоматизация рутинных задач с помощью ИИ: примеры","description":"Практические примеры: разложить файлы по папкам, обработать таблицу, описать проект и сохранить удачный сценарий для повторного запуска.","inLanguage":"ru","isPartOf":{"@id":"https://aiagentterminal.vercel.app/#website"},"dateModified":"2027-01-01"},{"@type":"CollectionPage","@id":"https://aiagentterminal.vercel.app/ru/#collection","name":"Автоматизация рутинных задач на компьютере с помощью ИИ","description":"Практические примеры: разложить файлы по папкам, обработать таблицу, описать проект и сохранить удачный сценарий для повторного запуска.","inLanguage":"ru","isPartOf":{"@id":"https://aiagentterminal.vercel.app/#website"},"url":"https://aiagentterminal.vercel.app/ru/","dateModified":"2027-01-01","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"Бэкап Docker volumes","url":"https://aiagentterminal.vercel.app/ru/docker-volume-backup/"},{"@type":"ListItem","position":2,"name":"LM Studio агент","url":"https://aiagentterminal.vercel.app/ru/lm-studio/"},{"@type":"ListItem","position":3,"name":"Анализ CSV нейросетью","url":"https://aiagentterminal.vercel.app/ru/analyze-csv/"},{"@type":"ListItem","position":4,"name":"Документация кода нейросетью","url":"https://aiagentterminal.vercel.app/ru/ai-code-documentation/"},{"@type":"ListItem","position":5,"name":"Ollama и несколько GPU","url":"https://aiagentterminal.vercel.app/ru/ollama-multi-gpu/"},{"@type":"ListItem","position":6,"name":"Калькулятор стоимости токенов","url":"https://aiagentterminal.vercel.app/ru/llm-api-cost/"}]}},{"@type":"BreadcrumbList","@id":"https://aiagentterminal.vercel.app/ru/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://aiagentterminal.vercel.app/ru/"}]},{"@type":"FAQPage","@id":"https://aiagentterminal.vercel.app/ru/#faq-schema","inLanguage":"ru","mainEntity":[{"@type":"Question","name":"Что можно автоматизировать с помощью ИИ?","acceptedAnswer":{"@type":"Answer","text":"Задачи с понятными шагами и проверяемым результатом: разобрать файлы, почистить таблицу, описать проект, сделать бэкап, повторить отчёт. Начинайте с того, что можно проверить за минуту."}},{"@type":"Question","name":"Можно ли доверить агенту разбор файлов?","acceptedAnswer":{"@type":"Answer","text":"Да, если работать с копией, сначала просить план, вести журнал перемещений и сверять количество файлов до и после. Агент перемещает файлы без корзины, поэтому копия и журнал — то, что делает задачу безопасной."}},{"@type":"Question","name":"Нужна ли облачная модель для автоматизации рутины?","acceptedAnswer":{"@type":"Answer","text":"Нет. Примеры работают и с локальной моделью, и с облачным ключом API, набор инструментов один и тот же. Локальная модель держит файлы на компьютере, облачная обычно быстрее на слабом железе."}},{"@type":"Question","name":"Можно ли запускать тот же сценарий по расписанию?","acceptedAnswer":{"@type":"Answer","text":"Да. Когда запрос отлажен, его сохраняют навыком и запускают по расписанию. Расписание и отчёты в Telegram описаны на основном сайте."}},{"@type":"Question","name":"Что если ИИ ошибётся?","acceptedAnswer":{"@type":"Answer","text":"Это видно на шаге проверки: план, журнал и цифры. Восстановите из копии или запустите скрипт отмены, который написал агент. Поэтому первый запуск всегда на копии."}},{"@type":"Question","name":"Какие модели подходят?","acceptedAnswer":{"@type":"Answer","text":"Любой OpenAI-совместимый провайдер: локальный через Ollama или LM Studio либо облачный ключ API. Модель выбирается в Настройках → Провайдеры."}}]}]}</script>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/display.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="/assets/fonts/inter-cyr.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=da8f696346">
-<script src="/assets/app.js?v=6246724510" defer></script>
+<link rel="preload" href="/assets/fonts/inter-lat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=20270101">
+<script src="/assets/app.js?v=20270101" defer></script>
+
 </head>
 <body>
 <a class="skip" href="#main">Перейти к содержанию</a>
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/ru/"><img src="/assets/logo-mark.png" width="36" height="36" alt=""><span>AI Agent <span class="brand-light">Terminal</span></span></a>
-    <nav class="desktop-nav" aria-label="Основная навигация"><a href="/ru/#features">Возможности</a><a href="/ru/ollama/">Ollama</a><a href="/ru/#guides">Руководства</a><a href="/ru/install/">Установка</a></nav>
+    <nav class="desktop-nav" aria-label="Основная навигация"><a href="/ru/#examples">Примеры</a><a href="/ru/#guides">Руководства</a><a href="/ru/llm-api-cost/">Стоимость API</a><a href="https://aiagentterminal.space/ru/install/">Установка</a></nav>
     <div class="header-actions">
-      <nav class="lang" aria-label="Язык"><a href="/" lang="en" hreflang="en" aria-label="EN — English">EN</a><a href="/ru/" lang="ru" hreflang="ru" aria-label="RU — Русский" aria-current="true">RU</a></nav>
+      <nav class="lang" aria-label="Язык"><a href="/" lang="en" hreflang="en" aria-label="EN — English">EN</a><a href="/ru/" lang="ru" hreflang="ru" aria-current="true" aria-label="RU — Русский">RU</a></nav>
       <a class="header-gh" href="https://github.com/Matros777/ai-agent-terminal">GitHub<svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
     </div>
   </div>
-  <nav class="mobile-nav wrap" aria-label="Мобильная навигация"><a href="/ru/#features">Возможности</a><a href="/ru/ollama/">Ollama</a><a href="/ru/#guides">Руководства</a><a href="/ru/install/">Установка</a></nav>
+  <nav class="mobile-nav wrap" aria-label="Мобильная навигация"><a href="/ru/#examples">Примеры</a><a href="/ru/#guides">Руководства</a><a href="/ru/llm-api-cost/">Стоимость API</a><a href="https://aiagentterminal.space/ru/install/">Установка</a></nav>
 </header>
 <main id="main" tabindex="-1">
-
-<section class="hero" aria-labelledby="hero-title">
+<section class="guide-hero">
   <div class="wrap">
-    <div class="hero-top">
-      <p class="release"><span class="status-dot" aria-hidden="true"></span>v0.1.159<span class="sep" aria-hidden="true">/</span>Бесплатно, открытый код<span class="sep license" aria-hidden="true">/</span><span class="license">AGPL-3.0</span></p>
-      <p class="hero-os">Windows · macOS · Linux</p>
-    </div>
-    <div class="hero-grid">
-      <div class="hero-main">
-        <h1 id="hero-title">
-          <span class="h1-label">AI Agent Terminal: локальный ИИ-агент на ПК в Docker</span>
-          <span class="display">Локальный</span>
-          <span class="display">ИИ-агент</span>
-          <span class="display"><em>в Docker.</em></span>
-        </h1>
-      </div>
-      <div class="hero-aside">
-        <p class="lead">Поручайте ему дела, а не только вопросы. Он пишет код, работает с файлами, открывает сайты и присылает отчёты в Telegram — из одного Docker-контейнера.</p>
-        <div class="buttons">
-          <a class="button primary" href="#install">Установить агента<svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="button ghost" href="https://github.com/Matros777/ai-agent-terminal">Исходный код<svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-        </div>
-        <p class="micro">Без аккаунта. Без подписки. Без телеметрии.</p>
-      </div>
-    </div>
-    <div class="hero-stage">
-      <div class="orbit" aria-hidden="true"></div>
-      <figure class="shot"><div class="shot-window"><div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>localhost:8020</span><span class="window-end" aria-hidden="true">AI AGENT TERMINAL</span></div><div class="shot-link"><img src="/assets/interface-2-1600.webp" srcset="/assets/interface-2-800.webp 800w, /assets/interface-2-1600.webp 1600w" sizes="(max-width: 1280px) 100vw, 1200px" width="1600" height="847" alt="AI Agent Terminal: отчёт в чате, блок кода, файлы рабочей папки и встроенный терминал" loading="eager" fetchpriority="high" decoding="async"></div></div><figcaption>Реальный интерфейс (доступен на русском). В отчёте использованы демонстрационные данные.</figcaption></figure>
-      <div class="stage-note note-left">
-        <span class="note-icon"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg></span>
-        <span><strong>Хранится на вашем устройстве</strong><small>Чаты, память, файлы и ключи API</small></span>
-      </div>
-      <div class="stage-note note-right">
-        <code>0 9 * * *</code>
-        <span><strong>Ежедневные отчёты по расписанию</strong><small>Встроенный cron → Telegram</small></span>
-      </div>
-    </div>
-    <dl class="facts">
-      <div><dt>Docker-контейнер для всей системы</dt><dd>01</dd></div>
-      <div><dt>встроенных инструментов для работы</dt><dd>37</dd></div>
-      <div><dt>команды для запуска</dt><dd>04</dd></div>
-      <div><dt>языка интерфейса: русский и английский</dt><dd>02</dd></div>
-    </dl>
+    <p class="eyebrow">Практическое руководство / автоматизация</p>
+    <h1>Автоматизация рутинных задач на компьютере с помощью ИИ</h1>
+    <p class="lead">Практические примеры: разложить файлы по папкам, обработать таблицу, описать проект и сохранить удачный сценарий для повторного запуска.</p>
+    <div class="buttons"><a class="button primary" href="#examples">Смотреть примеры<svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="button ghost" href="#guides">Все руководства</a></div>
   </div>
 </section>
-
-<section class="providers" aria-labelledby="providers-title">
-  <div class="wrap providers-inner">
-    <h2 id="providers-title">Работает с моделями на ваш выбор</h2>
-    <ul><li>Ollama</li><li>LM Studio</li><li>vLLM</li><li>OpenRouter</li><li>DeepSeek</li><li>Groq</li><li>OpenAI</li></ul>
-  </div>
+<div class="wrap guide-layout">
+  <aside class="toc"><nav aria-label="На этой странице"><p class="eyebrow">На этой странице</p><ol><li><a href="#examples">Что можно автоматизировать</a></li><li><a href="#walkthrough">Пример: порядок в папке</a></li><li><a href="#skills">Сохранить сценарий навыком</a></li><li><a href="#check">Проверка перед автоматизацией</a></li><li><a href="#guides">Руководства</a></li><li><a href="#tool">Чем это запускается</a></li></ol></nav></aside>
+  <article class="prose">
+<section id="examples"><h2>Что можно автоматизировать с помощью ИИ</h2>
+<p>ИИ полезен там, где работа повторяется: шаги понятны, результат можно описать словами и его легко проверить. В таблице — задачи, которые уже отдают агентам, что нужно на входе и как убедиться, что всё сделано правильно.</p>
+<div class="table-wrap" role="region" aria-label="Задачи для автоматизации и способы проверки" tabindex="0"><table><thead><tr><th scope="col">Задача</th><th scope="col">Что на входе</th><th scope="col">Пример запроса</th><th scope="col">Что получаете</th><th scope="col">Как проверить</th></tr></thead><tbody>
+<tr><td>Разобрать захламлённую папку</td><td>Копия папки с разными файлами</td><td>«Разложи файлы по типу и по месяцам. Сначала покажи только план, ничего не трогай».</td><td>План сортировки, потом папки с файлами</td><td>Сравнить число файлов до и после, прочитать <code>moves.log</code></td></tr>
+<tr><td>Почистить выгрузку CSV</td><td><code>orders.csv</code> с пропусками и дублями</td><td>«Найди пустые значения и дубли, очисти копию и напиши <code>report.md</code>».</td><td>Очищенный CSV и короткий отчёт</td><td>Сверить число строк и суммы по колонкам с исходником</td></tr>
+<tr><td>Описать код проекта</td><td>Папка с проектом</td><td>«Прочитай проект и напиши README: модули, запуск и реальные команды».</td><td><code>README.md</code> и карта модулей</td><td>Найти в коде каждую команду, упомянутую в README</td></tr>
+<tr><td>Сделать бэкап томов Docker</td><td>Работающее приложение на Docker Compose</td><td>«Перечисли тома из этого compose-файла и упакуй их архивом с датой в имени».</td><td>Скрипт восстановления и архив <code>.tar.gz</code></td><td>Восстановить архив в тестовый том и посмотреть файлы</td></tr>
+<tr><td>Повторять недельный отчёт</td><td>Файлы, которые приходят по расписанию</td><td>«Каждый понедельник в 9:00 проверяй папку и присылай сводку».</td><td>Сохранённый сценарий на расписании</td><td>Один раз запустить руками и сравнить с запуском по расписанию</td></tr>
+</tbody></table></div>
+<p>Три вида работы лучше оставлять за собой: удаление данных без копии, отправку сообщений другим людям и любые траты. Агент может подготовить всё — черновик письма, список на удаление, форму оплаты, — но последний клик остаётся за вами.</p>
 </section>
 
-<section class="section" id="features" aria-labelledby="features-title">
-  <div class="wrap">
-    <div class="section-head">
-      <div><p class="eyebrow">01 / Возможности</p>
-      <h2 id="features-title">Не просто чат.<br><em>Рабочая среда.</em></h2></div>
-      <p>Инструменты уже подключены. Выберите модель, откройте интерфейс в браузере и опишите задачу. Если понадобится больше возможностей, добавьте MCP-серверы.</p>
-    </div>
-    <div class="bento">
-      <article class="feature feature-code">
-        <div class="feature-top"><span class="feature-icon"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18"/></svg></span><span class="tag">Code mode</span></div>
-        <h3>ИИ-агент для кодинга, который проверяет себя</h3>
-        <p>В режиме Code агент сначала читает проект, затем точечно редактирует файлы, запускает тесты и показывает изменения.</p>
-        <ol class="flow" aria-label="Порядок работы в режиме Code">
-          <li><span>read_file</span>Изучить проект</li>
-          <li><span>edit_file</span>Исправить код</li>
-          <li><span>shell</span>Запустить тесты</li>
-          <li><span>git_diff</span>Проверить изменения</li>
-        </ol>
-        <a class="text-link" href="/ru/coding/">Локальный ИИ-агент для программирования<span aria-hidden="true"> →</span></a>
-      </article>
-      <article class="feature feature-auto">
-        <div class="feature-top"><span class="feature-icon"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 3-6.5 18-4-7.5L3 9.5 21 3Z"/><path d="m10.5 13.5 5-5"/></svg></span><span class="tag">Cron + Telegram</span></div>
-        <h3>Дела по вашему расписанию</h3>
-        <p>Один раз попросите присылать утренний отчёт. Каждый запуск сохраняется в отдельном чате, а результат может прийти в ваш Telegram-бот.</p>
-        <blockquote class="prompt"><span>Пример задачи</span><p>«Каждый день в 9:00 присылай мне короткий отчёт о BTC в Telegram».</p></blockquote>
-        <a class="text-link" href="/ru/cron/">Настроить отчёты в Telegram по расписанию<span aria-hidden="true"> →</span></a>
-      </article>
-      <article class="feature">
-        <div class="feature-top"><span class="feature-icon"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></span><span class="tag">Playwright</span></div>
-        <h3>Браузер для агента</h3>
-        <p>Playwright MCP уже предустановлен. Агент открывает страницы, нажимает кнопки, заполняет формы и делает скриншоты в headless Chromium внутри контейнера.</p>
-      </article>
-      <article class="feature">
-        <div class="feature-top"><span class="feature-icon"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 3v5m6-5v5M6 8h12v3a6 6 0 0 1-12 0V8Zm6 9v4"/></svg></span><span class="tag">MCP</span></div>
-        <h3>Расширение через MCP</h3>
-        <p>Подключайте MCP-серверы через stdio или streamable HTTP и отключайте отдельные инструменты. Если попросить агента добавить сервер, он дождётся вашего подтверждения.</p>
-      </article>
-      <article class="feature">
-        <div class="feature-top"><span class="feature-icon"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/></svg></span><span class="tag">Рабочая папка</span></div>
-        <h3>Файлы, память и навыки</h3>
-        <p>Просматривайте результаты во встроенном просмотрщике, пользуйтесь мини-терминалом и сохраняйте инструкции в виде навыков Markdown, которые агент загружает по мере необходимости.</p>
-      </article>
-    </div>
-    <div class="tools" id="tools">
-      <div class="tools-head">
-        <h3>Все 37 встроенных инструментов</h3>
-        <p>Ненужные инструменты можно отключить, а новые — добавить через MCP.</p>
-      </div>
-      <div class="tool-grid"><div class="tool-group"><h4>Терминал и файлы <span>08</span></h4><ul><li><code>shell</code></li><li><code>read_file</code></li><li><code>write_file</code></li><li><code>edit_file</code></li><li><code>list_dir</code></li><li><code>search_text</code></li><li><code>glob</code></li><li><code>file_info</code></li></ul></div><div class="tool-group"><h4>Веб и поиск <span>06</span></h4><ul><li><code>web_fetch</code></li><li><code>http_get</code></li><li><code>exa_search</code></li><li><code>news_search</code></li><li><code>crypto_news</code></li><li><code>semantic_core</code></li></ul></div><div class="tool-group"><h4>Аналитика Bitcoin <span>05</span></h4><ul><li><code>btc_price</code></li><li><code>btc_report</code></li><li><code>btc_klines</code></li><li><code>btc_etf</code></li><li><code>btc_forecast</code></li></ul></div><div class="tool-group"><h4>Память и история <span>04</span></h4><ul><li><code>remember</code></li><li><code>recall</code></li><li><code>forget</code></li><li><code>chat_history</code></li></ul></div><div class="tool-group"><h4>Git и туннели <span>04</span></h4><ul><li><code>git_status</code></li><li><code>git_diff</code></li><li><code>git_commit</code></li><li><code>ssh_tunnel</code></li></ul></div><div class="tool-group"><h4>MCP, навыки и cron <span>05</span></h4><ul><li><code>propose_mcp</code></li><li><code>remove_mcp</code></li><li><code>skills_list</code></li><li><code>skill_view</code></li><li><code>cronjob_manage</code></li></ul></div><div class="tool-group"><h4>Медиа, утилиты и браузер <span>05</span></h4><ul><li><code>generate_image</code></li><li><code>art_search</code></li><li><code>datetime</code></li><li><code>calculate</code></li><li><code>browser</code></li></ul></div></div>
-    </div>
-  </div>
+<section id="walkthrough"><h2>Разбор: навести порядок в папке и ничего не потерять</h2>
+<p>Чаще всего начинают с папки загрузок, где сотни файлов. Цель не в том, чтобы дать ИИ свободу, а в том, чтобы получить план, проверить его и только потом выполнить на копиях.</p>
+<ol class="steps">
+<li><h3>Работаем с копией</h3><p>Скопируйте папку в рабочую папку агента и попросите трогать только копию. Оригинал остаётся нетронутым до конца задачи.</p></li>
+<li><h3>Просим план, а не действие</h3><p>В первом запросе запретите что-либо перемещать. Нужна таблица: что куда поедет — до того, как файл сдвинут с места.</p></li>
+<li><h3>Проверяем план</h3><p>Ищите правила, которые дадут конфликт: одинаковые имена, незнакомые расширения, пустые папки, скрытые файлы и даты, которые в разных странах читаются по-разному.</p></li>
+<li><h3>Запускаем с журналом</h3><p>Попросите агента записывать каждое перемещение в <code>moves.log</code>. Если что-то не так, журнал и есть ваш скрипт отмены.</p></li>
+<li><h3>Проверяем результат</h3><p>Сравните количество файлов и общий размер до и после, выборочно откройте десяток файлов в разложенных папках.</p></li>
+</ol>
+<p>Запрос 1 — только план:</p>
+<div class="code"><div class="code-bar"><span>запрос</span><button type="button" class="copy" data-copy="code-plan" hidden aria-label="Скопировать запрос">Copy</button></div><pre tabindex="0"><code id="code-plan">В папке inbox-copy лежат файлы разных типов: документы, картинки,
+архивы и установщики. Пока ничего не перемещай.
+Сначала покажи таблицу: тип файла, сколько таких файлов, общий размер.
+Затем предложи правила сортировки по типу и по месяцу.
+Отдельно перечисли, что может вызвать конфликт: одинаковые имена,
+незнакомые расширения, файлы без даты изменения. Запиши план в plan.md.</code></pre></div>
+<p>Запрос 2 — перемещение, когда план прочитан и согласован:</p>
+<div class="code"><div class="code-bar"><span>запрос</span><button type="button" class="copy" data-copy="code-move" hidden aria-label="Скопировать запрос">Copy</button></div><pre tabindex="0"><code id="code-move">Действуй по правилам из plan.md. Перемещай только файлы из inbox-copy,
+имена сохраняй, каждое перемещение дописывай в moves.log в формате:
+источник - назначение.
+Ничего не удаляй. В конце напечатай, сколько файлов в каждой папке, и
+сравни с числами из plan.md.</code></pre></div>
+<p>Запрос 3 — проверка и отмена, если понадобится:</p>
+<div class="code"><div class="code-bar"><span>запрос</span><button type="button" class="copy" data-copy="code-undo" hidden aria-label="Скопировать запрос">Copy</button></div><pre tabindex="0"><code id="code-undo">Сравни количество файлов и общий размер в inbox-copy с числами, которые
+ты напечатал до перемещения. Затем прочитай moves.log и напиши undo.sh,
+который вернёт файлы на прежние места. Сам undo.sh не запускай.</code></pre></div>
+<div class="callout">План в Markdown не гарантирует, что перенос прошёл правильно. Проверка — это число файлов, размеры и журнал. Смотрите на них, а не на отчёт агента.</div>
 </section>
 
-<section class="section paper" id="privacy" aria-labelledby="privacy-title">
-  <div class="wrap">
-    <div class="section-head">
-      <div><p class="eyebrow">02 / Контроль</p>
-      <h2 id="privacy-title">Ваши данные —<br><em>под вашим контролем.</em></h2></div>
-      <p>Один процесс Python и база SQLite. Без регистрации у поставщика и без телеметрии. Данные хранятся в томах Docker и сохраняются при обновлениях.</p>
-    </div>
-    <div class="control-grid">
-      <div class="boundary">
-        <div class="boundary-head"><span>ВАШ КОМПЬЮТЕР ИЛИ СЕРВЕР</span><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg></div>
-        <div class="container-box">
-          <p class="container-title">ai-agent-terminal <span>Docker</span></p>
-          <ul class="volumes">
-            <li><code>aat-data</code><span>Чаты, настройки, ключи API, MCP и cron</span></li>
-            <li><code>aat-workspace</code><span>Файлы, загрузки, навыки и скриншоты</span></li>
-            <li><code>aat-generated</code><span>Созданные медиафайлы</span></li>
-          </ul>
-        </div>
-        <div class="boundary-model"><span>Модель на ваш выбор</span><strong>Локальная Ollama или OpenAI-совместимый API</strong></div>
-      </div>
-      <div class="protections">
-        <article><p class="state">Включено по умолчанию</p><h3>Доступ к файлам только в рабочей папке</h3><p>Файловые инструменты читают и записывают файлы только в рабочей папке агента.</p></article>
-        <article><p class="state">Включено по умолчанию</p><h3>Терминал без лишних прав</h3><p>В Docker команды выполняются от пользователя sandbox, у которого нет доступа к папке с вашими ключами.</p></article>
-        <article><p class="state">Выключено по умолчанию</p><h3>Полный доступ — только с разрешения</h3><p>Вы сами решаете, снимать ли эти ограничения. Если вы выберете облачную модель или сетевые инструменты, они будут получать данные, отправленные им для выполнения задач.</p></article>
-      </div>
-    </div>
-  </div>
+<section id="skills"><h2>Сохранить сценарий навыком</h2>
+<p>Когда задача получилась, её не повторяют вручную — рецепт сохраняют. В AI Agent Terminal навыки лежат в рабочей папке как Markdown-файлы: при каждой задаче агент видит имя и описание, а полные инструкции открывает, когда тема совпала.</p>
+<p>После удачного запуска попросите агента записать навык:</p>
+<div class="code"><div class="code-bar"><span>Markdown</span><button type="button" class="copy" data-copy="code-skill" hidden aria-label="Скопировать текст">Copy</button></div><pre tabindex="0"><code id="code-skill">---
+name: sort-inbox
+description: Разложить смешанную папку загрузок по типу и месяцу: план, журнал и скрипт отмены.
+---
+
+1. Спроси путь к папке. Если это оригинал, сначала сделай копию.
+2. Перечисли файлы, раздели по типу и месяцу, запиши plan.md.
+3. Остановись и покажи план. Жди подтверждения.
+4. Перемести файлы, каждое перемещение дописывай в moves.log (источник - назначение).
+5. Сравни количество до и после, создай undo.sh, но не запускай его.</code></pre></div>
+<p>Файл навыка — обычный текст, его можно править самому. Две практичные детали: описание держите коротким и конкретным, чтобы навык срабатывал на нужную задачу, и обязательно оставляйте шаг «остановись и жди» — иначе в следующий раз агент пропустит подтверждение.</p>
 </section>
 
-<section class="section" id="models" aria-labelledby="models-title">
-  <div class="wrap model-section">
-    <div>
-      <p class="eyebrow">03 / Модели и оборудование</p>
-      <h2 id="models-title">Начните с того,<br><em>что у вас есть.</em></h2>
-      <p class="section-lead">Подключите локальную нейросеть через Ollama или облачный API, если компьютер не тянет собственную модель. Оба варианта можно держать в одном списке моделей.</p>
-      <div class="stack-links">
-        <a class="text-link" href="/ru/ollama/">Подключить Ollama к Docker<span aria-hidden="true"> →</span></a>
-        <a class="text-link" href="/ru/hiveos/">Использовать ферму HiveOS как сервер моделей<span aria-hidden="true"> →</span></a>
-      </div>
-    </div>
-    <div class="hardware">
-      <article><p class="hw-label">GPU · 4 GB</p><div><h3>NVIDIA RTX 3050 Laptop</h3><p>Проверено с моделью <code>qwen3.5:4b</code> — с неё рекомендуется начать на видеокарте с 4 ГБ памяти.</p></div></article>
-      <article><p class="hw-label">CPU · 16 GB RAM</p><div><h3>Intel N97</h3><p>Локальные модели работали на процессоре без дискретной видеокарты, но медленнее, чем на GPU.</p></div></article>
-      <article><p class="hw-label">ОБЛАЧНЫЙ API<br>2.2 GB RAM</p><div><h3>Старый ноутбук · AMD A4-3300M</h3><p>Агент работал с облачной моделью. Для локальной модели памяти этого ноутбука не хватило.</p></div></article>
-    </div>
-  </div>
+<section id="check"><h2>Проверка перед автоматизацией</h2>
+<p>Агент ошибается предсказуемо: придумывает имя файла, пропускает шаг или понимает правило иначе. Короткий список проверок ловит почти всё это до того, как оно что-то сломает.</p>
+<div class="table-wrap" role="region" aria-label="Чек-лист перед доверием к автоматизации" tabindex="0"><table><thead><tr><th scope="col">Проверка</th><th scope="col">Зачем</th></tr></thead><tbody>
+<tr><td>Сначала на копии</td><td>Копия превращает опасную ошибку в потерянную минуту.</td></tr>
+<tr><td>План до действия</td><td>Прочитать таблицу быстрее, чем восстанавливать файлы.</td></tr>
+<tr><td>Числа до и после</td><td>Отчёт агента может ошибаться, цифры — нет.</td></tr>
+<tr><td>Журнал</td><td>Каждое перемещение в файле — это готовый скрипт отмены.</td></tr>
+<tr><td>Деньги и сообщения — вручную</td><td>Платежи, отправка и удаление не должны быть полностью автоматическими.</td></tr>
+</tbody></table></div>
+<p>Если одна и та же проверка не проходит дважды, меняйте запрос или добавляйте шаг в навык, а не повторяйте одно и то же.</p>
 </section>
 
-<section class="section install" id="install" aria-labelledby="install-title">
-  <div class="wrap">
-    <div class="section-head">
-      <div><p class="eyebrow">04 / Установка</p>
-      <h2 id="install-title">Четыре команды —<br><em>и первая задача.</em></h2></div>
-      <p>Понадобятся Git и Docker с Docker Compose. В образ уже входят Python, Node.js и Chromium, поэтому устанавливать их отдельно не придётся.</p>
-    </div>
-    <div class="install-grid">
-      <ol class="steps">
-        <li><h3>Соберите и запустите контейнер</h3><p>Выполните команды в Linux, macOS или Windows через WSL 2. При первой сборке загружаются зависимости, это занимает несколько минут.</p><div class="code"><div class="code-bar"><span>Linux / macOS / WSL 2</span><button type="button" class="copy" data-copy="install-home" hidden aria-label="Скопировать команды">Копировать</button></div><pre tabindex="0"><code id="install-home"><span class="cmd">git</span> clone https://github.com/Matros777/ai-agent-terminal.git
-<span class="cmd">cd</span> ai-agent-terminal
-<span class="cmd">cp</span> .env.example .env
-<span class="cmd">docker</span> compose up -d --build</code></pre></div></li>
-        <li><h3>Откройте интерфейс</h3><p>Перейдите по адресу <code>http://localhost:8020</code>. Язык интерфейса переключается кнопками EN | RU на верхней панели.</p></li>
-        <li><h3>Подключите модель</h3><p>Откройте Settings → Providers, выберите готовый вариант или укажите свой OpenAI-совместимый API, загрузите список моделей и нажмите Use.</p></li>
-      </ol>
-      <aside class="windows-card" aria-labelledby="windows-title">
-        <p class="eyebrow">Windows</p>
-        <h3 id="windows-title">Удобнее через установщик?</h3>
-        <p>Установщик для Windows при необходимости ставит Docker Desktop, собирает агента и создаёт ярлык на рабочем столе.</p>
-        <a class="button primary" href="https://github.com/Matros777/ai-agent-terminal/releases/latest/download/AI-Agent-Terminal-Setup.exe"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M6 13l6 6 6-6"/></svg>Скачать для Windows</a>
-        <p class="small">Установщик пока не имеет цифровой подписи, поэтому Windows SmartScreen может показать предупреждение.</p>
-        <a class="text-link" href="/ru/install/">Полная инструкция по установке<span aria-hidden="true"> →</span></a>
-        <div class="windows-shot"><img src="/assets/interface-3-1600.webp" srcset="/assets/interface-3-800.webp 800w, /assets/interface-3-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 440px" width="1600" height="838" alt="Чат AI Agent Terminal с демонстрационным отчётом и кодом" loading="lazy" decoding="async"></div>
-      </aside>
-    </div>
-  </div>
+<section id="guides"><h2>Практические сценарии по шагам</h2>
+<p>Шесть подробных руководств раскрывают темы из таблицы: бэкап, CSV, документация, LM Studio, несколько видеокарт и стоимость API.</p>
+<ul class="guide-list compact"><li><a href="/ru/docker-volume-backup/"><span><h3>Бэкап Docker volumes</h3><p>Архив томов aat-data, aat-workspace и aat-generated, восстановление на новом компьютере и проверка данных.</p></span><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li><li><a href="/ru/lm-studio/"><span><h3>LM Studio агент</h3><p>Локальный сервер на порту 1234, подключение из Docker через host.docker.internal и проверка вызова инструментов.</p></span><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li><li><a href="/ru/analyze-csv/"><span><h3>Анализ CSV нейросетью</h3><p>Проверка выгрузки заказов, очистка копии скриптом и сводный отчёт, который можно повторить на новых данных.</p></span><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li><li><a href="/ru/ai-code-documentation/"><span><h3>Документация кода нейросетью</h3><p>Карта модулей, README и инструкция запуска по реальному коду и проверка выдуманных команд и секретов.</p></span><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li><li><a href="/ru/ollama-multi-gpu/"><span><h3>Ollama и несколько GPU</h3><p>Как слои делятся между картами, как выбрать видеокарты через CUDA_VISIBLE_DEVICES и как измерить разницу.</p></span><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li><li><a href="/ru/llm-api-cost/"><span><h3>Калькулятор стоимости токенов</h3><p>Цена вызова, задачи и месяца по входящим и исходящим токенам и способы сократить расход.</p></span><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li></ul>
 </section>
 
-<section class="section guides-section" id="guides" aria-labelledby="guides-title">
-  <div class="wrap">
-    <div class="section-head">
-      <div><p class="eyebrow">05 / Руководства</p>
-      <h2 id="guides-title">Практические сценарии —<br><em>шаг за шагом.</em></h2></div>
-      <p>Подробные инструкции для самых распространённых способов запуска и использования агента.</p>
-    </div>
-    <ul class="guide-list"><li><a href="/ru/ollama/"><span class="guide-index">01</span><span><h3>Ollama и слабые ПК</h3><p>Подключение локальной нейросети к Docker: видеокарта на 4 ГБ, компьютер без GPU или другой сервер.</p></span><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li><li><a href="/ru/cron/"><span class="guide-index">02</span><span><h3>Отчёты в Telegram</h3><p>Личный Telegram-бот и отчёты агента по расписанию cron.</p></span><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li><li><a href="/ru/coding/"><span class="guide-index">03</span><span><h3>Программирование</h3><p>Агент читает код, исправляет файлы и запускает тесты в рабочей папке.</p></span><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li><li><a href="/ru/hiveos/"><span class="guide-index">04</span><span><h3>Ollama на HiveOS</h3><p>Как превратить майнинг-ферму HiveOS в сервер локальных моделей и избежать ошибки CUDA Xid 13.</p></span><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li><li><a href="/ru/vs-cloud/"><span class="guide-index">05</span><span><h3>Локальный агент или облако</h3><p>Где локальный агент выигрывает, где облако сильнее и как совместить оба варианта.</p></span><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li><li><a href="https://aiagentterminal.space/ru/best-local-ai-agents/"><span class="guide-index">06</span><span><h3>Лучшие локальные ИИ-агенты 2026</h3><p>Как выбрать локальный ИИ-агент в 2026 году: критерии, сравнение и ссылки на скачивание.</p></span><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li></ul>
-  </div>
+<section id="tool"><h2>Чем это запускается</h2>
+<p>Все примеры на сайте рассчитаны на AI Agent Terminal — локального агента в одном Docker-контейнере с 37 встроенными инструментами: файлы, командная строка, поиск, браузер и другие. Он пишет скрипты, запускает их и складывает результат в рабочую папку вместе с планами и журналами, о которых говорится в руководстве.</p>
+<p>Установка, список инструментов и официальные страницы продукта — на основном сайте: <a href="https://aiagentterminal.space/ru/install/">установить AI Agent Terminal</a>. Для проверок и скриншотов хватает инструментов файлов и командной строки; данные никуда не отправляются, пока вы сами не подключите облачную модель.</p>
 </section>
-<section class="section faq" id="faq" aria-labelledby="faq-title"><div class="wrap split"><div class="section-intro"><p class="eyebrow">Вопросы и ответы</p><h2 id="faq-title">Перед тем как начать</h2><p>Остались вопросы? <a href="https://github.com/Matros777/ai-agent-terminal/issues">Спросите на GitHub</a>.</p></div><div class="faq-list"><details><summary><h3>AI Agent Terminal действительно бесплатный?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>Да. Программа бесплатная, исходный код открыт под лицензией AGPL-3.0, подписки нет. Если вы подключите платную облачную модель, её провайдер может брать плату за API. Для локальной модели через Ollama, LM Studio или vLLM облачный ключ не нужен.</p></div></details><details><summary><h3>Чем локальный ИИ-агент отличается от чат-бота?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>Чат-бот в основном отвечает текстом. AI Agent Terminal ещё и выполняет действия: читает и редактирует файлы, запускает команды в терминале, ищет информацию в интернете, работает с браузером и сохраняет результат. Вы описываете задачу обычными словами, а агент сам выбирает инструменты.</p></div></details><details><summary><h3>Какие данные покидают мой компьютер?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>Чаты, память, ключи и созданные файлы хранятся на вашем компьютере, а само приложение не собирает телеметрию. Запросы получает выбранный вами провайдер модели. Если модель облачная, эти запросы уходят её провайдеру. Поиск в интернете, Telegram и внешние MCP-серверы тоже обращаются к сети, когда вы ими пользуетесь.</p></div></details><details><summary><h3>Можно ли запустить агента без видеокарты?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>Да. Ollama может запускать модели на процессоре, но медленнее, чем на видеокарте. Можно также подключить облачный API. Проект проверяли на старом ноутбуке с 2,2 ГБ ОЗУ: агент работал с облачной моделью, хотя локальная модель на этом ноутбуке не запускалась.</p></div></details><details><summary><h3>Обязательно использовать все 37 инструментов?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>Нет. Ненужные инструменты отключаются в разделе Settings → Tools. Так промпт становится короче, и небольшим моделям проще выбрать подходящий инструмент. Некоторым инструментам нужны дополнительные ключи: например, поиску Exa требуется ключ Exa.</p></div></details><details><summary><h3>Как агент работает с длинной перепиской?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>В настройках контекста диалога вы выбираете, сколько последних сообщений получает модель. Старые сообщения остаются в базе данных, и агент может найти их инструментом <code>chat_history</code>.</p></div></details><details><summary><h3>Можно ли установить агента на сервер?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>Да, на Linux-сервере с Docker и Docker Compose. Не открывайте незащищённый экземпляр посторонним. Docker Compose публикует порт 8020 на хосте, поэтому ограничьте доступ межсетевым экраном или частной сетью и при необходимости включите дополнительную авторизацию.</p></div></details></div></div></section>
 
+  </article>
+</div>
+<section class="section faq" id="faq" aria-labelledby="faq-title"><div class="wrap split"><div class="section-intro"><p class="eyebrow">Вопросы</p><h2 id="faq-title">Частые вопросы</h2><p>Остались вопросы? <a href="https://github.com/Matros777/ai-agent-terminal/issues">Спросите на GitHub</a>.</p></div><div class="faq-list"><details><summary><h3>Что можно автоматизировать с помощью ИИ?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>Задачи с понятными шагами и проверяемым результатом: разобрать файлы, почистить таблицу, описать проект, сделать бэкап, повторить отчёт. Начинайте с того, что можно проверить за минуту.</p></div></details><details><summary><h3>Можно ли доверить агенту разбор файлов?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>Да, если работать с копией, сначала просить план, вести журнал перемещений и сверять количество файлов до и после. Агент перемещает файлы без корзины, поэтому копия и журнал — то, что делает задачу безопасной.</p></div></details><details><summary><h3>Нужна ли облачная модель для автоматизации рутины?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>Нет. Примеры работают и с локальной моделью, и с облачным ключом API, набор инструментов один и тот же. Локальная модель держит файлы на компьютере, облачная обычно быстрее на слабом железе.</p></div></details><details><summary><h3>Можно ли запускать тот же сценарий по расписанию?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>Да. Когда запрос отлажен, его сохраняют навыком и запускают по расписанию. Расписание и отчёты в Telegram описаны на основном сайте.</p></div></details><details><summary><h3>Что если ИИ ошибётся?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>Это видно на шаге проверки: план, журнал и цифры. Восстановите из копии или запустите скрипт отмены, который написал агент. Поэтому первый запуск всегда на копии.</p></div></details><details><summary><h3>Какие модели подходят?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>Любой OpenAI-совместимый провайдер: локальный через Ollama или LM Studio либо облачный ключ API. Модель выбирается в Настройках → Провайдеры.</p></div></details></div></div></section>
 </main>
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-cta">
-      <p>Запустите ИИ-агента<br><em>на своих условиях.</em></p>
-      <a class="button primary" href="/ru/install/">Начать установку<svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <p>Поручить рутину ИИ<br><em>на своих условиях.</em></p>
+      <a class="button primary" href="/ru/#examples">Смотреть примеры<svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="brand" href="/ru/"><img src="/assets/logo-mark.png" width="36" height="36" alt=""><span>AI Agent <span class="brand-light">Terminal</span></span></a>
-        <p>Бесплатный локальный ИИ-агент в одном Docker-контейнере.</p>
+        <p>Практические сценарии автоматизации для локального ИИ-агента в одном Docker-контейнере.</p>
       </div>
-      <nav aria-label="Руководства"><h2>Руководства</h2><ul><li><a href="/ru/ollama/">Ollama и слабые ПК</a></li><li><a href="/ru/cron/">Отчёты в Telegram</a></li><li><a href="/ru/coding/">Программирование</a></li><li><a href="/ru/hiveos/">Ollama на HiveOS</a></li><li><a href="/ru/vs-cloud/">Локальный агент или облако</a></li></ul></nav>
-      <nav aria-label="Ссылки на проект"><h2>Проект</h2><ul>
-        <li><a href="/ru/install/">Установка</a></li>
-        <li><a href="https://github.com/Matros777/ai-agent-terminal">GitHub</a></li>
-        <li><a href="https://github.com/Matros777/ai-agent-terminal/releases">Релизы</a></li>
-        <li><a href="https://github.com/Matros777/ai-agent-terminal/blob/main/LICENSE">Лицензия AGPL-3.0</a></li>
-        <li><a href="https://aiagentterminal.space/ru/">Основной сайт</a></li>
-        <li><a href="https://x402-ai-agent.space/">x402 AI Agent</a></li>
-      </ul></nav>
-      <nav aria-label="Выбор языка"><h2>Язык</h2><ul>
-        <li><a href="/" lang="en" hreflang="en">English</a></li>
-        <li><a href="/ru/" lang="ru" hreflang="ru">Русский</a></li>
-      </ul></nav>
+      <nav aria-label="Руководства"><h2>Руководства</h2><ul><li><a href="/ru/docker-volume-backup/">Бэкап Docker volumes</a></li><li><a href="/ru/lm-studio/">LM Studio агент</a></li><li><a href="/ru/analyze-csv/">Анализ CSV нейросетью</a></li><li><a href="/ru/ai-code-documentation/">Документация кода нейросетью</a></li><li><a href="/ru/ollama-multi-gpu/">Ollama и несколько GPU</a></li><li><a href="/ru/llm-api-cost/">Калькулятор стоимости токенов</a></li></ul></nav>
+      <nav aria-label="Проект"><h2>Проект</h2><ul><li><a href="https://aiagentterminal.space/ru/install/">Установка (основной сайт)</a></li><li><a href="https://github.com/Matros777/ai-agent-terminal">GitHub</a></li><li><a href="https://github.com/Matros777/ai-agent-terminal/releases">Релизы</a></li><li><a href="https://github.com/Matros777/ai-agent-terminal/blob/main/LICENSE">Лицензия AGPL-3.0</a></li><li><a href="https://aiagentterminal.space/ru/">Основной сайт</a></li><li><a href="https://x402-ai-agent.space/">x402 AI Agent</a></li></ul></nav>
+      <nav aria-label="Язык"><h2>Язык</h2><ul><li><a href="/" lang="en" hreflang="en">English</a></li><li><a href="/ru/" lang="ru" hreflang="ru">Русский</a></li></ul></nav>
     </div>
-    <div class="footer-bottom"><p>© 2026 AI Agent Terminal · AGPL-3.0</p><p>v0.1.159 · Без аналитики и файлов cookie.</p></div>
+    <div class="footer-bottom"><p>© 2026 AI Agent Terminal · AGPL-3.0</p><p>v0.1.170 · Без аналитики и файлов cookie.</p></div>
   </div>
 </footer>
 <div class="sr-only" id="live-status" role="status" aria-live="polite"></div>

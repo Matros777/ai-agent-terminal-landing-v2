@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="yandex-verification" content="f9a4da86b57d22e4">
+<meta name="google-site-verification" content="oKhuTw3lmnser1nHF2ng8H0zmpjZRAQXAAU7uoxns_s">
+<title>Нейросеть для анализа таблиц: обработка CSV и отчёт</title>
+<meta name="description" content="Разберите выгрузку CSV: найдите пропуски и дубликаты, посчитайте сводные показатели и сохраните сценарий для следующих файлов.">
+<meta name="theme-color" content="#11120f">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://aiagentterminal.vercel.app/ru/analyze-csv/">
+<link rel="alternate" hreflang="en" href="https://aiagentterminal.vercel.app/analyze-csv/">
+<link rel="alternate" hreflang="ru" href="https://aiagentterminal.vercel.app/ru/analyze-csv/">
+<link rel="alternate" hreflang="x-default" href="https://aiagentterminal.vercel.app/analyze-csv/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Agent Terminal">
+<meta property="og:title" content="Нейросеть для анализа таблиц: обработка CSV и отчёт">
+<meta property="og:description" content="Разберите выгрузку CSV: найдите пропуски и дубликаты, посчитайте сводные показатели и сохраните сценарий для следующих файлов.">
+<meta property="og:url" content="https://aiagentterminal.vercel.app/ru/analyze-csv/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://aiagentterminal.vercel.app/assets/og-ru.jpg">
+<meta property="og:image:secure_url" content="https://aiagentterminal.vercel.app/assets/og-ru.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Практические сценарии автоматизации для локального ИИ-агента">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Нейросеть для анализа таблиц: обработка CSV и отчёт">
+<meta name="twitter:description" content="Разберите выгрузку CSV: найдите пропуски и дубликаты, посчитайте сводные показатели и сохраните сценарий для следующих файлов.">
+<meta name="twitter:image" content="https://aiagentterminal.vercel.app/assets/og-ru.jpg">
+<meta name="twitter:image:alt" content="Практические сценарии автоматизации для локального ИИ-агента">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://aiagentterminal.vercel.app/#organization","name":"AI Agent Terminal","url":"https://aiagentterminal.vercel.app/","logo":"https://aiagentterminal.vercel.app/assets/favicon-192.png","sameAs":["https://github.com/Matros777/ai-agent-terminal","https://aiagentterminal.space/"]},{"@type":"WebSite","@id":"https://aiagentterminal.vercel.app/#website","name":"AI Agent Terminal","url":"https://aiagentterminal.vercel.app/","inLanguage":["en","ru"],"publisher":{"@id":"https://aiagentterminal.vercel.app/#organization"}},{"@type":"WebPage","@id":"https://aiagentterminal.vercel.app/ru/analyze-csv/#webpage","url":"https://aiagentterminal.vercel.app/ru/analyze-csv/","name":"Нейросеть для анализа таблиц: обработка CSV и отчёт","description":"Разберите выгрузку CSV: найдите пропуски и дубликаты, посчитайте сводные показатели и сохраните сценарий для следующих файлов.","inLanguage":"ru","isPartOf":{"@id":"https://aiagentterminal.vercel.app/#website"},"dateModified":"2027-01-01"},{"@type":"TechArticle","@id":"https://aiagentterminal.vercel.app/ru/analyze-csv/#article","headline":"Как проанализировать CSV-файл с помощью нейросети","description":"Разберите выгрузку CSV: найдите пропуски и дубликаты, посчитайте сводные показатели и сохраните сценарий для следующих файлов.","inLanguage":"ru","dateModified":"2027-01-01","mainEntityOfPage":{"@id":"https://aiagentterminal.vercel.app/ru/analyze-csv/#webpage"},"author":{"@id":"https://aiagentterminal.vercel.app/#organization"},"publisher":{"@id":"https://aiagentterminal.vercel.app/#organization"},"image":"https://aiagentterminal.vercel.app/assets/og-ru.jpg"},{"@type":"BreadcrumbList","@id":"https://aiagentterminal.vercel.app/ru/analyze-csv/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://aiagentterminal.vercel.app/ru/"},{"@type":"ListItem","position":2,"name":"Руководства","item":"https://aiagentterminal.vercel.app/ru/#guides"},{"@type":"ListItem","position":3,"name":"Как проанализировать CSV-файл с помощью нейросети","item":"https://aiagentterminal.vercel.app/ru/analyze-csv/"}]},{"@type":"WebPage","@id":"https://aiagentterminal.vercel.app/ru/analyze-csv/#webpage","url":"https://aiagentterminal.vercel.app/ru/analyze-csv/","name":"Нейросеть для анализа таблиц: обработка CSV и отчёт","description":"Разберите выгрузку CSV: найдите пропуски и дубликаты, посчитайте сводные показатели и сохраните сценарий для следующих файлов.","inLanguage":"ru","isPartOf":{"@id":"https://aiagentterminal.vercel.app/#website"},"about":{"@id":"https://aiagentterminal.vercel.app/#software"},"dateModified":"2027-01-01","breadcrumb":{"@id":"https://aiagentterminal.vercel.app/ru/analyze-csv/#breadcrumb"}},{"@type":"SoftwareApplication","@id":"https://aiagentterminal.vercel.app/#software","name":"AI Agent Terminal","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","softwareVersion":"0.1.170","description":"Self-hosted AI agent in one Docker container that runs practical automation tasks with tools, MCP and skills.","url":"https://aiagentterminal.space/","license":"https://www.gnu.org/licenses/agpl-3.0.html","isAccessibleForFree":true,"publisher":{"@id":"https://aiagentterminal.vercel.app/#organization"}},{"@type":"FAQPage","@id":"https://aiagentterminal.vercel.app/ru/analyze-csv/#faq-schema","inLanguage":"ru","mainEntity":[{"@type":"Question","name":"Заменяет ли нейросеть таблицы вроде Excel?","acceptedAnswer":{"@type":"Answer","text":"Она заменяет ручную часть: находит пропуски, дубли и странные форматы и пишет скрипт. Решение, что делать с находками, и проверка сумм остаются за вами."}},{"@type":"Question","name":"Что если в файле точка с запятой или табуляция вместо запятой?","acceptedAnswer":{"@type":"Answer","text":"Скажите разделитель в запросе или попросите его определить. В скрипте это аргумент sep в pandas либо csv.DictReader с нужным разделителем."}},{"@type":"Question","name":"Уходят ли мои данные в облако?","acceptedAnswer":{"@type":"Answer","text":"Только если подключена облачная модель. С локальной моделью файл остаётся на компьютере; с облачной строки, которые вы отправили, покидают его — поэтому персональные колонки лучше убрать заранее."}},{"@type":"Question","name":"Как убедиться, что цифры верные?","acceptedAnswer":{"@type":"Answer","text":"Сравнить число строк до и после, посчитать одну и ту же колонку двумя способами и сверить с исходным файлом. Для примера в статье ожидаемые числа указаны."}}]}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/display.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-lat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=20270101">
+<script src="/assets/app.js?v=20270101" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/ru/"><img src="/assets/logo-mark.png" width="36" height="36" alt=""><span>AI Agent <span class="brand-light">Terminal</span></span></a>
+    <nav class="desktop-nav" aria-label="Основная навигация"><a href="/ru/#examples">Примеры</a><a href="/ru/#guides">Руководства</a><a href="/ru/llm-api-cost/">Стоимость API</a><a href="https://aiagentterminal.space/ru/install/">Установка</a></nav>
+    <div class="header-actions">
+      <nav class="lang" aria-label="Язык"><a href="/analyze-csv/" lang="en" hreflang="en" aria-label="EN — English">EN</a><a href="/ru/analyze-csv/" lang="ru" hreflang="ru" aria-current="true" aria-label="RU — Русский">RU</a></nav>
+      <a class="header-gh" href="https://github.com/Matros777/ai-agent-terminal">GitHub<svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+    </div>
+  </div>
+  <nav class="mobile-nav wrap" aria-label="Мобильная навигация"><a href="/ru/#examples">Примеры</a><a href="/ru/#guides">Руководства</a><a href="/ru/llm-api-cost/">Стоимость API</a><a href="https://aiagentterminal.space/ru/install/">Установка</a></nav>
+</header>
+<main id="main" tabindex="-1">
+<section class="guide-hero">
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol>
+      <li><a href="/ru/">Главная</a></li>
+      <li><a href="/ru/#guides">Руководства</a></li>
+      <li aria-current="page">Анализ CSV нейросетью</li>
+    </ol></nav>
+    <p class="eyebrow">Руководство / практический сценарий</p>
+    <h1>Как проанализировать CSV-файл с помощью нейросети</h1>
+    <p class="lead">Разберите выгрузку CSV: найдите пропуски и дубликаты, посчитайте сводные показатели и сохраните сценарий для следующих файлов.</p>
+  </div>
+</section>
+<div class="wrap guide-layout">
+  <aside class="toc"><nav aria-label="На этой странице"><p class="eyebrow">На этой странице</p><ol><li><a href="#sample">Таблица для работы</a></li><li><a href="#inspect">Шаг 1: сначала проверка</a></li><li><a href="#clean">Шаг 2: скрипт очистки</a></li><li><a href="#report">Шаг 3: сводный отчёт</a></li><li><a href="#reuse">Шаг 4: повторный запуск</a></li></ol></nav></aside>
+  <article class="prose">
+<section id="sample"><h2>Небольшая «грязная» таблица для работы</h2>
+<p>Сохраните этот файл как <code>orders.csv</code> в рабочей папке агента. Он специально неидеальный: в двух строках нет суммы, одна строка продублирована, даты записаны в разных форматах, а одна сумма указана с запятой внутри кавычек.</p>
+<div class="code"><div class="code-bar"><span>orders.csv</span><button type="button" class="copy" data-copy="code-csv" hidden aria-label="Скопировать CSV">Copy</button></div><pre tabindex="0"><code id="code-csv">id,date,customer,amount,status
+1001,2026-11-02,Anna,1200.00,paid
+1002,03.11.2026,Boris,,paid
+1003,2026-11-05,Anna,540.50,paid
+1004,2026-11-07,Dmitri,780.00,refunded
+1003,2026-11-05,Anna,540.50,paid
+1005,08.11.2026,Elena,2100.00,paid
+1006,2026-11-11,Boris,,pending
+1007,2026-11-12,Dmitri,"1,250.00",paid
+1008,2026-11-13,Elena,300.00,paid</code></pre></div>
+<p>Девять строк. Правильный анализ — не «заполнить пропуски и сложить всё», а сначала показать проблемы и только потом очистить копию.</p>
+</section>
+
+<section id="inspect"><h2>Шаг 1: просим проверку, а не изменения</h2>
+<div class="code"><div class="code-bar"><span>запрос</span><button type="button" class="copy" data-copy="code-insp" hidden aria-label="Скопировать запрос">Copy</button></div><pre tabindex="0"><code id="code-insp">Прочитай orders.csv. Файл не меняй.
+Напиши inspect.md и включи туда:
+1. колонки и число строк;
+2. строки с пустыми значениями и их id;
+3. дубликаты по id;
+4. какие форматы дат встречаются и по одному примеру каждого;
+5. суммы, которые не выглядят обычным числом.
+Потом двумя предложениями скажи, что нужно почистить.</code></pre></div>
+<p>В ответе должны появиться: девять строк, id с пустой суммой (1002 и 1006), повторяющийся id (1003), два формата даты и сумма в кавычках. Если агент угадывает вместо того, чтобы читать файл, модель слабовата для работы с данными — возьмите другую.</p>
+</section>
+
+<section id="clean"><h2>Шаг 2: пусть агент напишет скрипт очистки</h2>
+<p>Просите не готовый файл, а скрипт на Python. Скрипт можно проверить, запустить заново и применить в следующем месяце, а руками правленный файл — нет.</p>
+<div class="code"><div class="code-bar"><span>запрос</span><button type="button" class="copy" data-copy="code-clean" hidden aria-label="Скопировать запрос">Copy</button></div><pre tabindex="0"><code id="code-clean">Напиши clean.py только на стандартной библиотеке Python.
+Скрипт читает orders.csv и пишет orders_clean.csv:
+- дубликаты по id убрать (оставить первый);
+- даты привести к YYYY-MM-DD (форматов два);
+- сумму привести к числу с точкой, пустые суммы оставить пустыми;
+- добавить колонку amount_ok: yes или no.
+Пропущенные суммы не придумывай. Напечатай, сколько строк прочитано,
+сколько удалено и сколько записано.
+Запусти скрипт и покажи вывод.</code></pre></div>
+<p>Ожидаемый вывод: прочитано 9 строк, удалена 1 дублирующаяся, записано 8, из них 2 строки с <code>amount_ok: no</code>. Если числа другие — попросите агента объяснить расхождение, прежде чем идти дальше.</p>
+</section>
+
+<section id="report"><h2>Шаг 3: сводный отчёт, который можно повторить</h2>
+<div class="code"><div class="code-bar"><span>запрос</span><button type="button" class="copy" data-copy="code-rep" hidden aria-label="Скопировать запрос">Copy</button></div><pre tabindex="0"><code id="code-rep">Теперь добавь report.py: он читает orders_clean.csv и пишет report.md:
+1) суммы по статусам, только строки с amount_ok: yes;
+2) список id с пустой суммой;
+3) топ-3 клиента по сумме.
+Запусти и покажи report.md. Потом пересчитай суммы независимо:
+напечатай сумму paid двумя способами (groupby и цикл) и сравни.</code></pre></div>
+<p>Правильный результат для этого файла: восемь уникальных заказов, у двух нет суммы (id 1002 и 1006), paid — 5390.50, refunded — 780.00. Эти две суммы и есть ваша проверка: если paid другой, значит очистка изменила данные.</p>
+<div class="callout">Прежде чем отправлять выгрузку с клиентами в облачную модель, уберите или замените колонку <code>customer</code>. Имена и почта — персональные данные, а анализу они обычно не нужны.</div>
+</section>
+
+<section id="reuse"><h2>Шаг 4: запуск на файле следующего месяца</h2>
+<p>После первого запуска процесс зафиксирован в коде, и для нового файла модель уже не нужна:</p>
+<div class="code"><div class="code-bar"><span>bash</span><button type="button" class="copy" data-copy="code-run" hidden aria-label="Скопировать команды">Copy</button></div><pre tabindex="0"><code id="code-run"><span class="cmd">python3</span> clean.py orders_2026_12.csv
+<span class="cmd">python3</span> report.py</code></pre></div>
+<p>Попросите агента сделать имя файла аргументом командной строки и сохранить рецепт навыком в рабочей папке. Тогда следующий месяц — это один запрос, а не новый анализ. Если отчёт нужен по расписанию, руководство по cron и Telegram есть на основном сайте: <a href="https://aiagentterminal.space/ru/cron/">отчёты по расписанию</a>.</p>
+</section>
+
+<div class="article-end"><p>Нужен отчёт по расписанию?</p><a class="button primary" href="https://aiagentterminal.space/ru/cron/">Cron и Telegram<svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </article>
+</div>
+<section class="section faq" id="faq" aria-labelledby="faq-title"><div class="wrap split"><div class="section-intro"><p class="eyebrow">Вопросы</p><h2 id="faq-title">Частые вопросы</h2><p>Остались вопросы? <a href="https://github.com/Matros777/ai-agent-terminal/issues">Спросите на GitHub</a>.</p></div><div class="faq-list"><details><summary><h3>Заменяет ли нейросеть таблицы вроде Excel?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>Она заменяет ручную часть: находит пропуски, дубли и странные форматы и пишет скрипт. Решение, что делать с находками, и проверка сумм остаются за вами.</p></div></details><details><summary><h3>Что если в файле точка с запятой или табуляция вместо запятой?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>Скажите разделитель в запросе или попросите его определить. В скрипте это аргумент sep в pandas либо csv.DictReader с нужным разделителем.</p></div></details><details><summary><h3>Уходят ли мои данные в облако?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>Только если подключена облачная модель. С локальной моделью файл остаётся на компьютере; с облачной строки, которые вы отправили, покидают его — поэтому персональные колонки лучше убрать заранее.</p></div></details><details><summary><h3>Как убедиться, что цифры верные?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>Сравнить число строк до и после, посчитать одну и ту же колонку двумя способами и сверить с исходным файлом. Для примера в статье ожидаемые числа указаны.</p></div></details></div></div></section>
+<section class="section related" aria-labelledby="related-title"><div class="wrap">
+<h2 id="related-title">Другие руководства</h2>
+<ul class="guide-list compact"><li><a href="/ru/ai-code-documentation/"><span><h3>Документация кода нейросетью</h3><p>Карта модулей, README и инструкция запуска по реальному коду и проверка выдуманных команд и секретов.</p></span><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li><li><a href="/ru/llm-api-cost/"><span><h3>Калькулятор стоимости токенов</h3><p>Цена вызова, задачи и месяца по входящим и исходящим токенам и способы сократить расход.</p></span><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li></ul>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-cta">
+      <p>Поручить рутину ИИ<br><em>на своих условиях.</em></p>
+      <a class="button primary" href="/ru/#examples">Смотреть примеры<svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/ru/"><img src="/assets/logo-mark.png" width="36" height="36" alt=""><span>AI Agent <span class="brand-light">Terminal</span></span></a>
+        <p>Практические сценарии автоматизации для локального ИИ-агента в одном Docker-контейнере.</p>
+      </div>
+      <nav aria-label="Руководства"><h2>Руководства</h2><ul><li><a href="/ru/docker-volume-backup/">Бэкап Docker volumes</a></li><li><a href="/ru/lm-studio/">LM Studio агент</a></li><li><a href="/ru/analyze-csv/">Анализ CSV нейросетью</a></li><li><a href="/ru/ai-code-documentation/">Документация кода нейросетью</a></li><li><a href="/ru/ollama-multi-gpu/">Ollama и несколько GPU</a></li><li><a href="/ru/llm-api-cost/">Калькулятор стоимости токенов</a></li></ul></nav>
+      <nav aria-label="Проект"><h2>Проект</h2><ul><li><a href="https://aiagentterminal.space/ru/install/">Установка (основной сайт)</a></li><li><a href="https://github.com/Matros777/ai-agent-terminal">GitHub</a></li><li><a href="https://github.com/Matros777/ai-agent-terminal/releases">Релизы</a></li><li><a href="https://github.com/Matros777/ai-agent-terminal/blob/main/LICENSE">Лицензия AGPL-3.0</a></li><li><a href="https://aiagentterminal.space/ru/">Основной сайт</a></li><li><a href="https://x402-ai-agent.space/">x402 AI Agent</a></li></ul></nav>
+      <nav aria-label="Язык"><h2>Язык</h2><ul><li><a href="/" lang="en" hreflang="en">English</a></li><li><a href="/ru/" lang="ru" hreflang="ru">Русский</a></li></ul></nav>
+    </div>
+    <div class="footer-bottom"><p>© 2026 AI Agent Terminal · AGPL-3.0</p><p>v0.1.170 · Без аналитики и файлов cookie.</p></div>
+  </div>
+</footer>
+<div class="sr-only" id="live-status" role="status" aria-live="polite"></div>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

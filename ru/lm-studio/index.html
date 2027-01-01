@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="yandex-verification" content="f9a4da86b57d22e4">
+<meta name="google-site-verification" content="oKhuTw3lmnser1nHF2ng8H0zmpjZRAQXAAU7uoxns_s">
+<title>LM Studio агент: подключение локального сервера к Docker</title>
+<meta name="description" content="Запустите локальный сервер LM Studio, подключите его из контейнера Docker и проверьте, выполняет ли модель действия с файлами.">
+<meta name="theme-color" content="#11120f">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://aiagentterminal.vercel.app/ru/lm-studio/">
+<link rel="alternate" hreflang="en" href="https://aiagentterminal.vercel.app/lm-studio/">
+<link rel="alternate" hreflang="ru" href="https://aiagentterminal.vercel.app/ru/lm-studio/">
+<link rel="alternate" hreflang="x-default" href="https://aiagentterminal.vercel.app/lm-studio/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AI Agent Terminal">
+<meta property="og:title" content="LM Studio агент: подключение локального сервера к Docker">
+<meta property="og:description" content="Запустите локальный сервер LM Studio, подключите его из контейнера Docker и проверьте, выполняет ли модель действия с файлами.">
+<meta property="og:url" content="https://aiagentterminal.vercel.app/ru/lm-studio/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://aiagentterminal.vercel.app/assets/og-ru.jpg">
+<meta property="og:image:secure_url" content="https://aiagentterminal.vercel.app/assets/og-ru.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Практические сценарии автоматизации для локального ИИ-агента">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LM Studio агент: подключение локального сервера к Docker">
+<meta name="twitter:description" content="Запустите локальный сервер LM Studio, подключите его из контейнера Docker и проверьте, выполняет ли модель действия с файлами.">
+<meta name="twitter:image" content="https://aiagentterminal.vercel.app/assets/og-ru.jpg">
+<meta name="twitter:image:alt" content="Практические сценарии автоматизации для локального ИИ-агента">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://aiagentterminal.vercel.app/#organization","name":"AI Agent Terminal","url":"https://aiagentterminal.vercel.app/","logo":"https://aiagentterminal.vercel.app/assets/favicon-192.png","sameAs":["https://github.com/Matros777/ai-agent-terminal","https://aiagentterminal.space/"]},{"@type":"WebSite","@id":"https://aiagentterminal.vercel.app/#website","name":"AI Agent Terminal","url":"https://aiagentterminal.vercel.app/","inLanguage":["en","ru"],"publisher":{"@id":"https://aiagentterminal.vercel.app/#organization"}},{"@type":"WebPage","@id":"https://aiagentterminal.vercel.app/ru/lm-studio/#webpage","url":"https://aiagentterminal.vercel.app/ru/lm-studio/","name":"LM Studio агент: подключение локального сервера к Docker","description":"Запустите локальный сервер LM Studio, подключите его из контейнера Docker и проверьте, выполняет ли модель действия с файлами.","inLanguage":"ru","isPartOf":{"@id":"https://aiagentterminal.vercel.app/#website"},"dateModified":"2027-01-01"},{"@type":"TechArticle","@id":"https://aiagentterminal.vercel.app/ru/lm-studio/#article","headline":"Как подключить LM Studio к ИИ-агенту в Docker","description":"Запустите локальный сервер LM Studio, подключите его из контейнера Docker и проверьте, выполняет ли модель действия с файлами.","inLanguage":"ru","dateModified":"2027-01-01","mainEntityOfPage":{"@id":"https://aiagentterminal.vercel.app/ru/lm-studio/#webpage"},"author":{"@id":"https://aiagentterminal.vercel.app/#organization"},"publisher":{"@id":"https://aiagentterminal.vercel.app/#organization"},"image":"https://aiagentterminal.vercel.app/assets/og-ru.jpg"},{"@type":"BreadcrumbList","@id":"https://aiagentterminal.vercel.app/ru/lm-studio/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://aiagentterminal.vercel.app/ru/"},{"@type":"ListItem","position":2,"name":"Руководства","item":"https://aiagentterminal.vercel.app/ru/#guides"},{"@type":"ListItem","position":3,"name":"Как подключить LM Studio к ИИ-агенту в Docker","item":"https://aiagentterminal.vercel.app/ru/lm-studio/"}]},{"@type":"WebPage","@id":"https://aiagentterminal.vercel.app/ru/lm-studio/#webpage","url":"https://aiagentterminal.vercel.app/ru/lm-studio/","name":"LM Studio агент: подключение локального сервера к Docker","description":"Запустите локальный сервер LM Studio, подключите его из контейнера Docker и проверьте, выполняет ли модель действия с файлами.","inLanguage":"ru","isPartOf":{"@id":"https://aiagentterminal.vercel.app/#website"},"about":{"@id":"https://aiagentterminal.vercel.app/#software"},"dateModified":"2027-01-01","breadcrumb":{"@id":"https://aiagentterminal.vercel.app/ru/lm-studio/#breadcrumb"}},{"@type":"SoftwareApplication","@id":"https://aiagentterminal.vercel.app/#software","name":"AI Agent Terminal","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","softwareVersion":"0.1.170","description":"Self-hosted AI agent in one Docker container that runs practical automation tasks with tools, MCP and skills.","url":"https://aiagentterminal.space/","license":"https://www.gnu.org/licenses/agpl-3.0.html","isAccessibleForFree":true,"publisher":{"@id":"https://aiagentterminal.vercel.app/#organization"}},{"@type":"FAQPage","@id":"https://aiagentterminal.vercel.app/ru/lm-studio/#faq-schema","inLanguage":"ru","mainEntity":[{"@type":"Question","name":"Важен ли ключ API в LM Studio?","acceptedAnswer":{"@type":"Answer","text":"Нет. Локальный сервер его не проверяет, но клиенту нужно непустое поле. Отправьте любую строку, например lm-studio."}},{"@type":"Question","name":"Какой порт использует LM Studio?","acceptedAnswer":{"@type":"Answer","text":"По умолчанию 1234. Его можно сменить в настройках сервера, тогда поменяйте и базовый URL в агенте."}},{"@type":"Question","name":"Почему host.docker.internal, а не localhost?","acceptedAnswer":{"@type":"Answer","text":"Внутри контейнера localhost — это сам контейнер. host.docker.internal указывает на ваш компьютер, где слушает LM Studio."}},{"@type":"Question","name":"Можно ли обойтись без интернета?","acceptedAnswer":{"@type":"Answer","text":"Да, если модель уже скачана. Агент и модель работают на вашем компьютере; в сеть выходят только включённые вами инструменты, например веб-поиск."}}]}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/display.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-lat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=20270101">
+<script src="/assets/app.js?v=20270101" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/ru/"><img src="/assets/logo-mark.png" width="36" height="36" alt=""><span>AI Agent <span class="brand-light">Terminal</span></span></a>
+    <nav class="desktop-nav" aria-label="Основная навигация"><a href="/ru/#examples">Примеры</a><a href="/ru/#guides">Руководства</a><a href="/ru/llm-api-cost/">Стоимость API</a><a href="https://aiagentterminal.space/ru/install/">Установка</a></nav>
+    <div class="header-actions">
+      <nav class="lang" aria-label="Язык"><a href="/lm-studio/" lang="en" hreflang="en" aria-label="EN — English">EN</a><a href="/ru/lm-studio/" lang="ru" hreflang="ru" aria-current="true" aria-label="RU — Русский">RU</a></nav>
+      <a class="header-gh" href="https://github.com/Matros777/ai-agent-terminal">GitHub<svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+    </div>
+  </div>
+  <nav class="mobile-nav wrap" aria-label="Мобильная навигация"><a href="/ru/#examples">Примеры</a><a href="/ru/#guides">Руководства</a><a href="/ru/llm-api-cost/">Стоимость API</a><a href="https://aiagentterminal.space/ru/install/">Установка</a></nav>
+</header>
+<main id="main" tabindex="-1">
+<section class="guide-hero">
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol>
+      <li><a href="/ru/">Главная</a></li>
+      <li><a href="/ru/#guides">Руководства</a></li>
+      <li aria-current="page">LM Studio агент</li>
+    </ol></nav>
+    <p class="eyebrow">Руководство / практический сценарий</p>
+    <h1>Как подключить LM Studio к ИИ-агенту в Docker</h1>
+    <p class="lead">Запустите локальный сервер LM Studio, подключите его из контейнера Docker и проверьте, выполняет ли модель действия с файлами.</p>
+  </div>
+</section>
+<div class="wrap guide-layout">
+  <aside class="toc"><nav aria-label="На этой странице"><p class="eyebrow">На этой странице</p><ol><li><a href="#what">Что LM Studio даёт агенту</a></li><li><a href="#server">Запуск локального сервера</a></li><li><a href="#docker">Подключение из Docker</a></li><li><a href="#settings">Настройка в AI Agent Terminal</a></li><li><a href="#test">Проверка вызова инструментов</a></li><li><a href="#problems">Ошибки и решения</a></li></ol></nav></aside>
+  <article class="prose">
+<section id="what"><h2>Что LM Studio даёт агенту</h2>
+<p>LM Studio запускает модель на вашем компьютере и умеет отдавать её как локальный HTTP-сервер, совместимый с OpenAI. Агенту больше ничего и не нужно: адрес, поле для ключа и имя модели. Сам интерфейс LM Studio отдельный — агент в него не кликает, он общается только с локальным сервером.</p>
+<ul>
+<li>Адрес по умолчанию: <code>http://localhost:1234/v1</code> (адрес и порт показываются на вкладке сервера).</li>
+<li>Ключ: локально LM Studio его не проверяет, подойдёт любая непустая строка, например <code>lm-studio</code>.</li>
+<li>Модель: та, что загружена в LM Studio; сервер отдаёт её список по <code>/v1/models</code>.</li>
+</ul>
+<div class="callout">У локального сервера нет пароля: он принимает запросы от любого, кто дотянется до порта. Держите его на этом компьютере или в доверенной локальной сети.</div>
+</section>
+
+<section id="server"><h2>Запустите локальный сервер LM Studio</h2>
+<ol>
+<li>Откройте LM Studio и загрузите инструктивную модель, которая поддерживает инструменты (например, инструктивные версии Qwen, Llama или Mistral с function calling).</li>
+<li>Откройте раздел локального сервера (в свежих версиях — вкладка Developer) и нажмите Start Server.</li>
+<li>Посмотрите адрес на панели: по умолчанию <code>http://localhost:1234</code>, путь API — <code>/v1</code>.</li>
+<li>Если подключаться будете из Docker на этом же компьютере, разрешите подключения из локальной сети в настройках сервера. Только в доверенной сети.</li>
+<li>Проверьте из другого терминала: <code>curl http://localhost:1234/v1/models</code> должен вернуть id модели.</li>
+</ol>
+</section>
+
+<section id="docker"><h2>Как достучаться из контейнера Docker</h2>
+<p>Именно здесь чаще всего ломается настройка. Внутри контейнера <code>localhost</code> — это сам контейнер, а не ваш компьютер. Хост находится по другому адресу:</p>
+<div class="table-wrap" role="region" aria-label="Как достучаться до хоста из контейнера" tabindex="0"><table><thead><tr><th scope="col">Где работает Docker</th><th scope="col">Адрес для LM Studio</th><th scope="col">Что менять</th></tr></thead><tbody>
+<tr><td>Docker Desktop (Windows, macOS)</td><td><code>http://host.docker.internal:1234/v1</code></td><td>Ничего — имя работает сразу</td></tr>
+<tr><td>Docker Engine в Linux или внутри WSL 2</td><td><code>http://host.docker.internal:1234/v1</code></td><td>Добавить <code>extra_hosts</code> в <code>docker-compose.yml</code></td></tr>
+<tr><td>Любой Linux без правки compose</td><td><code>http://172.17.0.1:1234/v1</code></td><td>Использовать адрес шлюза docker-сети вместо имени</td></tr>
+</tbody></table></div>
+<p>Для Docker в Linux или WSL 2 добавьте сервису <code>agent</code> в <code>docker-compose.yml</code> пару строк и пересоздайте контейнер:</p>
+<div class="code"><div class="code-bar"><span>yaml</span><button type="button" class="copy" data-copy="code-hosts" hidden aria-label="Скопировать код">Copy</button></div><pre tabindex="0"><code id="code-hosts"><span class="cmd">extra_hosts</span>:
+  - "host.docker.internal:host-gateway"</code></pre></div>
+<div class="code"><div class="code-bar"><span>bash</span><button type="button" class="copy" data-copy="code-recreate" hidden aria-label="Скопировать команды">Copy</button></div><pre tabindex="0"><code id="code-recreate"><span class="cmd">docker</span> compose up -d</code></pre></div>
+<p>Проверьте связь из работающего контейнера до любых настроек:</p>
+<div class="code"><div class="code-bar"><span>bash</span><button type="button" class="copy" data-copy="code-probe" hidden aria-label="Скопировать команды">Copy</button></div><pre tabindex="0"><code id="code-probe"><span class="cmd">docker</span> compose exec agent curl -s http://host.docker.internal:1234/v1/models</code></pre></div>
+<p>Если в ответе есть ваша модель, с сетью всё хорошо. Если ошибка соединения — дело в адресе или в настройке сервера LM Studio, а не в агенте.</p>
+</section>
+
+<section id="settings"><h2>Подключение в AI Agent Terminal</h2>
+<ol>
+<li>Откройте интерфейс по адресу <code>http://localhost:8020</code>.</li>
+<li>Зайдите в Настройки → Провайдеры и выберите пресет OpenAI-совместимого провайдера.</li>
+<li>Базовый URL: <code>http://host.docker.internal:1234/v1</code>. Ключ: <code>lm-studio</code>.</li>
+<li>Нажмите «Получить модели», выберите загруженную модель и нажмите «Использовать».</li>
+</ol>
+<p>Если приложение ещё не установлено, инструкция на основном сайте: <a href="https://aiagentterminal.space/ru/install/">установка AI Agent Terminal</a>.</p>
+</section>
+
+<section id="test"><h2>Проверьте, что модель вызывает инструменты</h2>
+<p>Ответа в чате мало: агенту нужно, чтобы модель вызвала инструмент с корректными аргументами. Отправьте такую задачу в новом чате:</p>
+<div class="code"><div class="code-bar"><span>запрос</span><button type="button" class="copy" data-copy="code-test" hidden aria-label="Скопировать запрос">Copy</button></div><pre tabindex="0"><code id="code-test">Создай в рабочей папке файл lm-test.txt с одной строкой
+"hello from LM Studio", потом прочитай его и покажи содержимое.</code></pre></div>
+<p>При рабочей настройке будет вызов инструмента (write_file или shell), затем содержимое файла. Загляните в файл и в панели файлов: модель может рассказать о файле, который на самом деле не создан.</p>
+</section>
+
+<section id="problems"><h2>Ошибки LM Studio и что они значат</h2>
+<div class="table-wrap" role="region" aria-label="Проблемы подключения LM Studio" tabindex="0"><table><thead><tr><th scope="col">Симптом</th><th scope="col">Причина</th><th scope="col">Решение</th></tr></thead><tbody>
+<tr><td>Connection refused</td><td>Локальный сервер не запущен</td><td>Нажмите Start Server в LM Studio и проверьте <code>curl http://localhost:1234/v1/models</code> на хосте</td></tr>
+<tr><td>Connection refused только из контейнера</td><td>Сервер принимает только локальные подключения</td><td>Разрешите доступ из локальной сети в LM Studio или возьмите другой адрес из таблицы выше</td></tr>
+<tr><td>Список моделей пуст</td><td>В базовом URL нет <code>/v1</code> или модель не загружена</td><td>Введите полный URL и снова нажмите «Получить модели»</td></tr>
+<tr><td>Модель отвечает, но не вызывает инструменты</td><td>Модель без поддержки инструментов или слишком маленький контекст</td><td>Загрузите инструктивную модель с вызовом инструментов и увеличьте размер контекста</td></tr>
+<tr><td>Запрос завершается по таймауту</td><td>Модель слишком тяжёлая для этого компьютера</td><td>Возьмите меньшую квантизацию или модель полегче</td></tr>
+</tbody></table></div>
+</section>
+
+<div class="article-end"><p>Дальше: как Ollama распределяет модель между несколькими видеокартами.</p><a class="button primary" href="/ru/ollama-multi-gpu/">Руководство по нескольким GPU<svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </article>
+</div>
+<section class="section faq" id="faq" aria-labelledby="faq-title"><div class="wrap split"><div class="section-intro"><p class="eyebrow">Вопросы</p><h2 id="faq-title">Частые вопросы</h2><p>Остались вопросы? <a href="https://github.com/Matros777/ai-agent-terminal/issues">Спросите на GitHub</a>.</p></div><div class="faq-list"><details><summary><h3>Важен ли ключ API в LM Studio?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>Нет. Локальный сервер его не проверяет, но клиенту нужно непустое поле. Отправьте любую строку, например lm-studio.</p></div></details><details><summary><h3>Какой порт использует LM Studio?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>По умолчанию 1234. Его можно сменить в настройках сервера, тогда поменяйте и базовый URL в агенте.</p></div></details><details><summary><h3>Почему host.docker.internal, а не localhost?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>Внутри контейнера localhost — это сам контейнер. host.docker.internal указывает на ваш компьютер, где слушает LM Studio.</p></div></details><details><summary><h3>Можно ли обойтись без интернета?</h3><span class="plus" aria-hidden="true"></span></summary><div class="answer"><p>Да, если модель уже скачана. Агент и модель работают на вашем компьютере; в сеть выходят только включённые вами инструменты, например веб-поиск.</p></div></details></div></div></section>
+<section class="section related" aria-labelledby="related-title"><div class="wrap">
+<h2 id="related-title">Другие руководства</h2>
+<ul class="guide-list compact"><li><a href="/ru/ollama-multi-gpu/"><span><h3>Ollama и несколько GPU</h3><p>Как слои делятся между картами, как выбрать видеокарты через CUDA_VISIBLE_DEVICES и как измерить разницу.</p></span><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li><li><a href="/ru/llm-api-cost/"><span><h3>Калькулятор стоимости токенов</h3><p>Цена вызова, задачи и месяца по входящим и исходящим токенам и способы сократить расход.</p></span><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a></li></ul>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-cta">
+      <p>Поручить рутину ИИ<br><em>на своих условиях.</em></p>
+      <a class="button primary" href="/ru/#examples">Смотреть примеры<svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/ru/"><img src="/assets/logo-mark.png" width="36" height="36" alt=""><span>AI Agent <span class="brand-light">Terminal</span></span></a>
+        <p>Практические сценарии автоматизации для локального ИИ-агента в одном Docker-контейнере.</p>
+      </div>
+      <nav aria-label="Руководства"><h2>Руководства</h2><ul><li><a href="/ru/docker-volume-backup/">Бэкап Docker volumes</a></li><li><a href="/ru/lm-studio/">LM Studio агент</a></li><li><a href="/ru/analyze-csv/">Анализ CSV нейросетью</a></li><li><a href="/ru/ai-code-documentation/">Документация кода нейросетью</a></li><li><a href="/ru/ollama-multi-gpu/">Ollama и несколько GPU</a></li><li><a href="/ru/llm-api-cost/">Калькулятор стоимости токенов</a></li></ul></nav>
+      <nav aria-label="Проект"><h2>Проект</h2><ul><li><a href="https://aiagentterminal.space/ru/install/">Установка (основной сайт)</a></li><li><a href="https://github.com/Matros777/ai-agent-terminal">GitHub</a></li><li><a href="https://github.com/Matros777/ai-agent-terminal/releases">Релизы</a></li><li><a href="https://github.com/Matros777/ai-agent-terminal/blob/main/LICENSE">Лицензия AGPL-3.0</a></li><li><a href="https://aiagentterminal.space/ru/">Основной сайт</a></li><li><a href="https://x402-ai-agent.space/">x402 AI Agent</a></li></ul></nav>
+      <nav aria-label="Язык"><h2>Язык</h2><ul><li><a href="/" lang="en" hreflang="en">English</a></li><li><a href="/ru/" lang="ru" hreflang="ru">Русский</a></li></ul></nav>
+    </div>
+    <div class="footer-bottom"><p>© 2026 AI Agent Terminal · AGPL-3.0</p><p>v0.1.170 · Без аналитики и файлов cookie.</p></div>
+  </div>
+</footer>
+<div class="sr-only" id="live-status" role="status" aria-live="polite"></div>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

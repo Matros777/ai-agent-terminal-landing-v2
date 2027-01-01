@@ -1,6 +1,127 @@
 {
   "trailingSlash": true,
-  "redirects": [],
+  "redirects": [
+    {
+      "source": "/install",
+      "destination": "/docker-volume-backup/",
+      "permanent": true
+    },
+    {
+      "source": "/install/",
+      "destination": "/docker-volume-backup/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/install",
+      "destination": "/ru/docker-volume-backup/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/install/",
+      "destination": "/ru/docker-volume-backup/",
+      "permanent": true
+    },
+    {
+      "source": "/ollama",
+      "destination": "/lm-studio/",
+      "permanent": true
+    },
+    {
+      "source": "/ollama/",
+      "destination": "/lm-studio/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/ollama",
+      "destination": "/ru/lm-studio/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/ollama/",
+      "destination": "/ru/lm-studio/",
+      "permanent": true
+    },
+    {
+      "source": "/cron",
+      "destination": "/analyze-csv/",
+      "permanent": true
+    },
+    {
+      "source": "/cron/",
+      "destination": "/analyze-csv/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/cron",
+      "destination": "/ru/analyze-csv/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/cron/",
+      "destination": "/ru/analyze-csv/",
+      "permanent": true
+    },
+    {
+      "source": "/coding",
+      "destination": "/ai-code-documentation/",
+      "permanent": true
+    },
+    {
+      "source": "/coding/",
+      "destination": "/ai-code-documentation/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/coding",
+      "destination": "/ru/ai-code-documentation/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/coding/",
+      "destination": "/ru/ai-code-documentation/",
+      "permanent": true
+    },
+    {
+      "source": "/hiveos",
+      "destination": "/ollama-multi-gpu/",
+      "permanent": true
+    },
+    {
+      "source": "/hiveos/",
+      "destination": "/ollama-multi-gpu/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/hiveos",
+      "destination": "/ru/ollama-multi-gpu/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/hiveos/",
+      "destination": "/ru/ollama-multi-gpu/",
+      "permanent": true
+    },
+    {
+      "source": "/vs-cloud",
+      "destination": "/llm-api-cost/",
+      "permanent": true
+    },
+    {
+      "source": "/vs-cloud/",
+      "destination": "/llm-api-cost/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/vs-cloud",
+      "destination": "/ru/llm-api-cost/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/vs-cloud/",
+      "destination": "/ru/llm-api-cost/",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
